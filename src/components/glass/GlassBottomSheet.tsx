@@ -70,7 +70,7 @@ export function GlassBottomSheet({
           <motion.div
             key="scrim"
             aria-hidden
-            className="absolute inset-0 bg-[rgb(70_60_46/0.34)] backdrop-blur-[3px]"
+            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -89,7 +89,7 @@ export function GlassBottomSheet({
               "rounded-t-[36px] text-ink",
               className,
             )}
-            style={{ boxShadow: "0 -14px 40px rgb(70 56 40 / 0.26), inset 0 2px 0 var(--neu-hi)" }}
+            style={{ boxShadow: "var(--sheet-shadow), inset 0 2px 0 var(--neu-hi)" }}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}

@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { GlassBottomSheet, GlassButton, PlusIcon, springs } from "@/components/glass";
 import { createDetector, lookupBarcode, type PackagedFood } from "./barcode";
 import type { NewEntry } from "./store";
+import { useT } from "@/lib/i18n";
 
 type Phase = "scan" | "looking" | "found" | "missing" | "error";
 
@@ -18,8 +19,9 @@ export function BarcodeSheet({
   onClose: () => void;
   onLog: (entry: NewEntry) => void;
 }) {
+  const t = useT();
   return (
-    <GlassBottomSheet open={open} onClose={onClose} title="Scan a barcode">
+    <GlassBottomSheet open={open} onClose={onClose} title={t("Scan a barcode")}>
       <Scanner onLog={onLog} />
     </GlassBottomSheet>
   );
@@ -27,13 +29,14 @@ export function BarcodeSheet({
 
 /** Mounted only while the sheet is open, so every open starts fresh and the camera always stops on close. */
 function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
+  const t = useT();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>("scan");
   const [food, setFood] = useState<PackagedFood | null>(null);
   const [manual, setManual] = useState("");
   const [cameraNote, setCameraNote] = useState(() =>
     typeof window !== "undefined" && (!createDetector() || !navigator.mediaDevices?.getUserMedia)
-      ? "This browser can't scan barcodes. Type the number under the bars instead."
+      ? t("This browser can't scan barcodes. Type the number under the bars instead.")
       : "",
   );
   const lookingRef = useRef(false);
@@ -89,7 +92,7 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
         };
         raf = requestAnimationFrame(tick);
       } catch {
-        setCameraNote("Camera isn't available. Type the number under the bars instead.");
+        setCameraNote(t("Camera isn't available. Type the number under the bars instead."));
       }
     })();
     return () => {
@@ -97,7 +100,7 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
       cancelAnimationFrame(raf);
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [phase]);
+  }, [phase, t]);
 
   const add = () => {
     if (!food) return;
@@ -147,17 +150,17 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
                 value={manual}
                 onChange={(e) => setManual(e.target.value.replace(/\D/g, "").slice(0, 14))}
                 inputMode="numeric"
-                placeholder="Barcode number"
-                aria-label="Barcode number"
+                placeholder={t("Barcode number")}
+                aria-label={t("Barcode number")}
                 className="h-11 min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-mute/70 tnum"
               />
-              <GlassButton type="submit" variant="primary" size="sm" disabled={manual.length < 8}>Look up</GlassButton>
+              <GlassButton type="submit" variant="primary" size="sm" disabled={manual.length < 8}>{t("Look up")}</GlassButton>
             </form>
           </>
         )}
 
         {phase === "looking" && (
-          <div className="neu-shimmer h-40 rounded-[28px]" role="status" aria-label="Looking up product" />
+          <div className="neu-shimmer h-40 rounded-[28px]" role="status" aria-label={t("Looking up product")} />
         )}
 
         {phase === "found" && food && (
@@ -167,16 +170,16 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
               {food.brand && <p className="text-[14px] font-medium text-mute">{food.brand}</p>}
               <p className="mt-3 font-round text-[44px] font-extrabold leading-none track-display text-protein tnum">
                 {food.protein}
-                <span className="ml-1 text-[20px] text-mute">g protein</span>
+                <span className="ml-1 text-[20px] text-mute">{t("g protein")}</span>
               </p>
               <p className="mt-1 text-[13px] font-medium text-mute tnum">
-                {food.calories} kcal · per {food.basis.label}
+                {food.calories} {t("kcal")} · {t("per")} {food.basis.label}
               </p>
             </div>
             <GlassButton variant="primary" size="lg" className="w-full" onClick={add}>
-              <PlusIcon className="size-5" /> Log it
+              <PlusIcon className="size-5" /> {t("Log it")}
             </GlassButton>
-            <GlassButton size="md" className="w-full" onClick={() => setPhase("scan")}>Scan another</GlassButton>
+            <GlassButton size="md" className="w-full" onClick={() => setPhase("scan")}>{t("Scan another")}</GlassButton>
           </motion.div>
         )}
 
@@ -184,10 +187,10 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
           <div className="space-y-3 text-center">
             <p className="neu-inset rounded-[22px] px-4 py-6 text-[15px] text-mute">
               {phase === "missing"
-                ? "That pack isn't in the open database, or has no protein listed. Type it in the log instead."
-                : "Couldn't reach the product database. Check your connection and try again."}
+                ? t("That pack isn't in the open database, or has no protein listed. Type it in the log instead.")
+                : t("Couldn't reach the product database. Check your connection and try again.")}
             </p>
-            <GlassButton size="md" onClick={() => setPhase("scan")}>Try again</GlassButton>
+            <GlassButton size="md" onClick={() => setPhase("scan")}>{t("Try again")}</GlassButton>
           </div>
         )}
       </div>

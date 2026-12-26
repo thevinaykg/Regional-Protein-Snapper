@@ -13,13 +13,15 @@ import {
 } from "@/components/glass";
 import { macroTotals } from "./selectors";
 import { foodGlyph } from "./glyph";
-import { formatQty, PORTION_OPTIONS } from "@/features/logger/portion";
+import { PORTION_OPTIONS } from "@/features/logger/portion";
 import type { FoodEntry } from "@/features/logger/types";
+import { useFormatQty, useT } from "@/lib/i18n";
 
 function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number) => void }) {
+  const t = useT();
   const uid = useId();
   return (
-    <div role="group" aria-label="Portion size" className="neu-inset flex gap-1 rounded-full p-1">
+    <div role="group" aria-label={t("Portion size")} className="neu-inset flex gap-1 rounded-full p-1">
       {PORTION_OPTIONS.map((m) => {
         const on = portion === m;
         return (
@@ -55,12 +57,13 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
 }
 
 function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
+  const t = useT();
   const hasMacros = entry.carbs !== undefined && entry.fat !== undefined;
   return (
     <>
       <div className={big ? "grid grid-cols-2 gap-3" : "flex items-baseline gap-4"}>
         <div className={big ? "neu-inset rounded-3xl p-4" : ""}>
-          {big && <p className="text-[13px] font-medium text-mute">Protein</p>}
+          {big && <p className="text-[13px] font-medium text-mute">{t("Protein")}</p>}
           <p
             className={
               big
@@ -73,7 +76,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
           </p>
         </div>
         <div className={big ? "neu-inset rounded-3xl p-4" : ""}>
-          {big && <p className="text-[13px] font-medium text-mute">Calories</p>}
+          {big && <p className="text-[13px] font-medium text-mute">{t("Calories")}</p>}
           <p
             className={
               big
@@ -82,13 +85,13 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
             }
           >
             <AnimatedNumber value={entry.calories} />
-            <span className="ml-1 text-base font-semibold text-mute">kcal</span>
+            <span className="ml-1 text-base font-semibold text-mute">{t("kcal")}</span>
           </p>
         </div>
       </div>
       {hasMacros && (
         <p className="text-[15px] text-mute">
-          <AnimatedNumber value={entry.carbs!} decimals={1} />g carbs, <AnimatedNumber value={entry.fat!} decimals={1} />g fat
+          <AnimatedNumber value={entry.carbs!} decimals={1} />g {t("carbs")}, <AnimatedNumber value={entry.fat!} decimals={1} />g {t("fat")}
         </p>
       )}
     </>
@@ -103,6 +106,7 @@ const CONFETTI = [
 
 /** The reward moment: a raised pill with the protein you just snapped, and a small burst of confetti. */
 function SnappedHero({ total, calories }: { total: number; calories: number }) {
+  const t = useT();
   return (
     <div className="relative flex flex-col items-center pt-1">
       {CONFETTI.map(([x, y, color], i) => (
@@ -123,14 +127,14 @@ function SnappedHero({ total, calories }: { total: number; calories: number }) {
         className="neu-lg flex flex-col items-center rounded-[40px] px-9 py-3.5"
       >
         <p className="inline-flex items-center gap-1.5 font-round text-[15px] font-bold text-ink">
-          <SparkIcon className="size-4 text-protein" /> Protein snapped!
+          <SparkIcon className="size-4 text-protein" /> {t("Protein snapped!")}
         </p>
         <p className="font-round text-[44px] leading-none font-bold track-display tnum text-protein">
           +<AnimatedNumber value={total} decimals={1} />g
         </p>
       </motion.div>
       <p className="mt-2 text-[14px] text-mute tnum">
-        {total.toFixed(1)}g protein, {Math.round(calories)} kcal
+        {total.toFixed(1)}g {t("protein")}, {Math.round(calories)} {t("kcal")}
       </p>
     </div>
   );
@@ -152,6 +156,8 @@ export function PortionSheet({
   onDelete: (id: string) => void;
 }) {
   const single = entries.length === 1 ? entries[0] : undefined;
+  const t = useT();
+  const fq = useFormatQty();
   const totalProtein = entries.reduce((s, e) => s + e.protein, 0);
   const totalCalories = entries.reduce((s, e) => s + e.calories, 0);
   const macroSum = macroTotals(entries);
@@ -160,22 +166,22 @@ export function PortionSheet({
     <GlassBottomSheet
       open={entries.length > 0}
       onClose={onClose}
-      title={single ? single.name : `Review ${entries.length} items`}
+      title={single ? t(single.name) : t("Review {n} items", { n: entries.length })}
     >
       {single && (
         <div className="space-y-6">
           <p className="-mt-1 text-sm text-mute">
-            {formatQty(single.qty, single.unit)}
-            {lowConfidence(single) && <span className="ml-2 text-flame">Rough estimate, check the portion</span>}
+            {fq(single.qty, single.unit)}
+            {lowConfidence(single) && <span className="ml-2 text-flame">{t("Rough estimate, check the portion")}</span>}
           </p>
           <Macros entry={single} big />
           <PortionPills portion={single.portion ?? 1} onPick={(m) => onPortion(single.id, m)} />
           <div className="flex gap-3">
             <GlassButton onClick={() => onPin(single)} className="flex-1">
-              <PinIcon className="size-5" /> Pin as usual
+              <PinIcon className="size-5" /> {t("Pin as usual")}
             </GlassButton>
-            <GlassButton onClick={() => onDelete(single.id)} aria-label="Delete meal" className="text-flame">
-              <TrashIcon className="size-5" /> Delete
+            <GlassButton onClick={() => onDelete(single.id)} aria-label={t("Delete meal")} className="text-flame">
+              <TrashIcon className="size-5" /> {t("Delete")}
             </GlassButton>
           </div>
         </div>
@@ -195,10 +201,10 @@ export function PortionSheet({
                 </span>
                 <div className="min-w-0 flex-1 space-y-2">
                   <div>
-                    <p className="truncate font-round text-[16px] font-bold leading-tight">{e.name}</p>
+                    <p className="truncate font-round text-[16px] font-bold leading-tight">{t(e.name)}</p>
                     <p className="text-[13px] text-mute">
-                      {formatQty(e.qty, e.unit)}
-                      {lowConfidence(e) && <span className="ml-1.5 text-flame">Rough guess</span>}
+                      {fq(e.qty, e.unit)}
+                      {lowConfidence(e) && <span className="ml-1.5 text-flame">{t("Rough guess")}</span>}
                     </p>
                   </div>
                   <PortionPills portion={e.portion ?? 1} onPick={(m) => onPortion(e.id, m)} />
@@ -208,11 +214,11 @@ export function PortionSheet({
                     <AnimatedNumber value={e.protein} decimals={1} />
                     <span className="text-[14px] font-semibold text-protein">g</span>
                   </p>
-                  <p className="text-[12px] text-mute">protein</p>
+                  <p className="text-[12px] text-mute">{t("protein")}</p>
                   <button
                     type="button"
                     onClick={() => onDelete(e.id)}
-                    aria-label={`Remove ${e.name}`}
+                    aria-label={t("Remove {name}", { name: e.name })}
                     className="neu-sm neu-press -mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
                   >
                     <TrashIcon className="size-[18px]" />
@@ -224,17 +230,17 @@ export function PortionSheet({
           {/* Pinned so Confirm is always reachable, however many items the AI found. */}
           <div className="sticky bottom-0 z-10 -mx-6 -mb-1 space-y-3 bg-base px-6 pb-1 pt-3 shadow-[0_-12px_12px_-6px_var(--color-base)]">
           <p className="text-center text-[14px] font-medium text-ink tnum">
-            Total: <AnimatedNumber value={totalProtein} decimals={1} />g protein
+            {t("Total")}: <AnimatedNumber value={totalProtein} decimals={1} />g {t("protein")}
             {macroSum && (
               <>
-                , {Math.round(macroSum.carbs)}g carbs, {Math.round(macroSum.fat)}g fat
+                , {Math.round(macroSum.carbs)}g {t("carbs")}, {Math.round(macroSum.fat)}g {t("fat")}
               </>
             )}
           </p>
           <GlassButton variant="primary" size="lg" className="w-full justify-center gap-2" onClick={onClose}>
-            Confirm &amp; Log
+            {t("Confirm & Log")}
             <span className="rounded-full bg-black/15 px-2.5 py-0.5 text-[14px] tnum">
-              {totalProtein.toFixed(1)}g protein
+              {totalProtein.toFixed(1)}g {t("protein")}
             </span>
           </GlassButton>
           </div>

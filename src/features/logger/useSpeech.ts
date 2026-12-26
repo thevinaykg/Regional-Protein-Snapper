@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrefs } from "@/lib/prefs";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // The Web Speech API isn't in lib.dom for every TS version, so type the slice we use.
@@ -31,8 +32,8 @@ function getCtor(): RecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-/** Hindi phones get Hindi recognition (it also copes with Hinglish); everyone else gets Indian English. */
-const speechLang = () => (typeof navigator !== "undefined" && /^hi\b/i.test(navigator.language) ? "hi-IN" : "en-IN");
+/** The app language decides: Hindi recognition also copes with Hinglish; otherwise Indian English. */
+const speechLang = (lang: "en" | "hi") => (lang === "hi" ? "hi-IN" : "en-IN");
 
 const subscribeNoop = () => () => {};
 
@@ -54,6 +55,7 @@ export function useSpeech(opts: { onFinal: (text: string) => void; onError: (mes
   const [transcript, setTranscript] = useState("");
   const recRef = useRef<Recognition | null>(null);
   const finalRef = useRef("");
+  const appLang = usePrefs().lang;
   const optsRef = useRef(opts);
   useEffect(() => {
     optsRef.current = opts;
@@ -67,7 +69,7 @@ export function useSpeech(opts: { onFinal: (text: string) => void; onError: (mes
     const Ctor = getCtor();
     if (!Ctor || recRef.current) return;
     const rec = new Ctor();
-    rec.lang = speechLang();
+    rec.lang = speechLang(appLang);
     rec.continuous = false;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
@@ -103,7 +105,7 @@ export function useSpeech(opts: { onFinal: (text: string) => void; onError: (mes
       recRef.current = null;
       setListening(false);
     }
-  }, []);
+  }, [appLang]);
 
   return { supported, listening, transcript, start, stop };
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CloseIcon, GlassButton, ShareIcon, springs } from "@/components/glass";
+import { useT } from "@/lib/i18n";
 
 const KEY = "proteinsnap:a2hs-dismissed";
 
@@ -19,6 +20,7 @@ type Mode = "ios" | "android";
  * Hidden when already installed, on desktop, or after dismissal.
  */
 export function InstallBanner() {
+  const t = useT();
   const [mode, setMode] = useState<Mode | null>(null);
   const deferred = useRef<BeforeInstallPromptEvent | null>(null);
 
@@ -80,7 +82,7 @@ export function InstallBanner() {
         <motion.aside
           key="a2hs"
           role="region"
-          aria-label="Install ProteinSnap"
+          aria-label={t("Install ProteinSnap")}
           initial={{ height: 0, opacity: 0, overflow: "hidden" }}
           animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
           exit={{ height: 0, opacity: 0, overflow: "hidden" }}
@@ -90,27 +92,26 @@ export function InstallBanner() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-192.png" alt="" className="relative size-10 shrink-0 rounded-xl shadow-[3px_3px_7px_var(--neu-lo),-3px_-3px_7px_var(--neu-hi)]" />
             <div className="relative min-w-0 flex-1">
-              <p className="font-round text-[15px] font-bold leading-tight">Install ProteinSnap</p>
+              <p className="font-round text-[15px] font-bold leading-tight">{t("Install ProteinSnap")}</p>
               <p className="mt-0.5 text-[13px] leading-snug text-mute">
                 {mode === "ios" ? (
                   <>
-                    Tap <ShareIcon className="-mt-0.5 inline size-4 align-middle" aria-label="Share" /> then
-                    &ldquo;Add to Home Screen&rdquo;
+                    {t("Tap")} <ShareIcon className="-mt-0.5 inline size-4 align-middle" aria-label={t("Share")} /> {t("then “Add to Home Screen”")}
                   </>
                 ) : (
-                  "One tap to open, works offline."
+                  t("One tap to open, works offline.")
                 )}
               </p>
             </div>
             {mode === "android" && (
               <GlassButton variant="primary" size="sm" onClick={install} className="relative shrink-0">
-                Install
+                {t("Install")}
               </GlassButton>
             )}
             <button
               type="button"
               onClick={dismiss}
-              aria-label="Dismiss"
+              aria-label={t("Dismiss")}
               className="neu-sm neu-press relative grid size-11 shrink-0 place-items-center rounded-full text-mute outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
             >
               <CloseIcon className="size-5" />

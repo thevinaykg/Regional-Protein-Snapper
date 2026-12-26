@@ -1,6 +1,7 @@
 import { FOODS, makeEntry, type Food } from "./foods";
 import type { DayKey, FoodEntry, UsualMeal } from "./types";
 import { lastNDayKeys, toDayKey } from "@/lib/date";
+import type { TFn } from "@/lib/i18n";
 
 export type Slot = "breakfast" | "lunch" | "snack" | "dinner" | "late";
 
@@ -158,6 +159,7 @@ function servingsFor(f: Food, grams: number): number {
 export function nudgeFor(
   entries: FoodEntry[],
   target: number,
+  t: TFn,
   now: Date = new Date(),
 ): Nudge | null {
   const hour = hourOf(now);
@@ -167,23 +169,23 @@ export function nudgeFor(
 
   if (entries.length === 0) {
     if (hour < 11) return null;
-    return { kind: "remind", title: "Nothing logged yet", body: "Log what you've eaten so far. It takes a few seconds." };
+    return { kind: "remind", title: t("Nothing logged yet"), body: t("Log what you've eaten so far. It takes a few seconds.") };
   }
   if (remaining <= 0) {
-    return { kind: "done", title: "Target hit", body: `${Math.round(protein)}g in. Anything more is a bonus.` };
+    return { kind: "done", title: t("Target hit"), body: t("{n}g in. Anything more is a bonus.", { n: Math.round(protein) }) };
   }
   // Only nudge once the day is well along or the gap is small enough to close with one item.
   if (hour < 14 && remaining > 40) return null;
   const idea = IDEAS[slot].map(food).find((f): f is Food => !!f && f.base.protein <= remaining + 4);
-  if (!idea) return { kind: "close", title: `${remaining}g to go`, body: "A glass of milk or a bowl of curd gets you closer." };
+  if (!idea) return { kind: "close", title: t("{n}g to go", { n: remaining }), body: t("A glass of milk or a bowl of curd gets you closer.") };
   const servings = servingsFor(idea, Math.min(remaining, 30));
   const entry = makeEntry(idea, servings, "manual");
   const kind = remaining <= 30 ? "close" : "goal";
   return {
     kind,
-    title: `${remaining}g to go`,
-    body: `${entry.name} adds about ${Math.round(entry.protein)}g.`,
-    suggestion: { label: `${entry.qty} ${entry.unit === "g" ? "g" : entry.unit} ${entry.name.toLowerCase()}`.replace(/^1 g /, ""), entry },
+    title: t("{n}g to go", { n: remaining }),
+    body: t("{name} adds about {g}g.", { name: t(entry.name), g: Math.round(entry.protein) }),
+    suggestion: { label: `${entry.qty} ${t(entry.unit)} ${t(entry.name)}`, entry },
   };
 }
 

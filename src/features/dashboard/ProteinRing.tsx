@@ -4,6 +4,7 @@ import { useId } from "react";
 import { motion } from "motion/react";
 import { AnimatedNumber, springs } from "@/components/glass";
 import { proteinProgress } from "./selectors";
+import { useT } from "@/lib/i18n";
 
 export interface ProteinRingProps {
   current: number;
@@ -20,6 +21,7 @@ const STROKE = 16;
  * The arc and its knob settle with one spring, so they always move together.
  */
 export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRingProps) {
+  const t = useT();
   const uid = useId().replace(/:/g, "");
   const progress = proteinProgress(current, goal);
   const done = goal > 0 && current >= goal;
@@ -32,7 +34,7 @@ export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRing
       className="relative"
       style={{ width: size, height: size }}
       role="img"
-      aria-label={`${Math.round(current)} of ${goal} grams of protein`}
+      aria-label={t("{n} of {goal} grams of protein", { n: Math.round(current), goal })}
     >
       {/* plate, groove, centre button: three depths from one material */}
       <div className="neu-lg absolute inset-0 rounded-full" />
@@ -88,9 +90,9 @@ export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRing
           />
           <span className="font-round text-[20px] font-bold text-protein">g</span>
         </div>
-        <span className="mt-1 text-[14px] font-semibold text-mute">of {goal}g protein</span>
+        <span className="mt-1 text-[14px] font-semibold text-mute">{t("of {goal}g protein", { goal })}</span>
         <span className="mt-0.5 text-[13px] font-medium text-protein tnum">
-          {done ? "Goal reached" : `${left}g left`}
+          {done ? t("Goal reached") : t("{n}g left", { n: left })}
         </span>
         {calories !== undefined && (
           <span className="text-[12px] text-mute tnum">{Math.round(calories).toLocaleString()} kcal</span>

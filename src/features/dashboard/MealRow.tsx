@@ -2,8 +2,8 @@
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { TrashIcon, springs } from "@/components/glass";
-import { formatQty } from "@/features/logger/portion";
 import type { FoodEntry } from "@/features/logger/types";
+import { useFormatQty, useLocale, useT } from "@/lib/i18n";
 
 const REVEAL = 88; // px of delete button revealed by a short swipe
 const FLING_DELETE = 150; // px swipe that deletes outright
@@ -18,8 +18,11 @@ export function MealRow({
   onDelete: () => void;
 }) {
   const x = useMotionValue(0);
+  const t = useT();
+  const fq = useFormatQty();
+  const locale = useLocale();
   const deleteOpacity = useTransform(x, [-REVEAL, -24, 0], [1, 0.2, 0]);
-  const time = new Date(entry.loggedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const time = new Date(entry.loggedAt).toLocaleTimeString(locale ?? [], { hour: "numeric", minute: "2-digit" });
 
   const remove = () => {
     // Fly off to the left, then drop the entry (the list closes the gap with a layout animation).
@@ -49,7 +52,7 @@ export function MealRow({
         <button
           type="button"
           onClick={remove}
-          aria-label={`Delete ${entry.name}`}
+          aria-label={t("Delete {name}", { name: entry.name })}
           className="neu-sm neu-press grid size-12 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
         >
           <TrashIcon />
@@ -72,16 +75,16 @@ export function MealRow({
         onTap={() => (x.get() < -10 ? animate(x, 0, springs.snappy) : onOpen())}
         role="button"
         tabIndex={0}
-        aria-label={`${entry.name}, ${formatQty(entry.qty, entry.unit)}, ${entry.protein} grams protein. Open portion editor`}
+        aria-label={t("{name}, {qty}, {g} grams protein. Open portion editor", { name: t(entry.name), qty: fq(entry.qty, entry.unit), g: entry.protein })}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
         className="neu-sm neu-press relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
       >
         <div className="flex items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[17px] font-semibold leading-tight track-body">{entry.name}</p>
+            <p className="truncate text-[17px] font-semibold leading-tight track-body">{t(entry.name)}</p>
             <p className="mt-0.5 truncate text-[13px] text-mute">
-              {formatQty(entry.qty, entry.unit)}
-              {entry.portion && entry.portion !== 1 ? ` at ${entry.portion}x` : ""}, {time}
+              {fq(entry.qty, entry.unit)}
+              {entry.portion && entry.portion !== 1 ? t(" at {n}x", { n: entry.portion }) : ""}, {time}
             </p>
           </div>
           <div className="shrink-0 text-right">
@@ -89,7 +92,7 @@ export function MealRow({
               {entry.protein}
               <span className="text-[14px] font-semibold text-protein">g</span>
             </p>
-            <p className="text-[13px] text-mute tnum">{entry.calories} kcal</p>
+            <p className="text-[13px] text-mute tnum">{entry.calories} {t("kcal")}</p>
           </div>
         </div>
       </motion.div>
