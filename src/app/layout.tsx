@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover", // lets us paint under the notch and use env(safe-area-inset-*)
   interactiveWidget: "resizes-content", // Android Chrome: the keyboard shrinks the layout viewport, so fixed docks ride above it
-  themeColor: "#070b1a",
+  themeColor: "#e6e0d6",
   colorScheme: "dark",
 };
 

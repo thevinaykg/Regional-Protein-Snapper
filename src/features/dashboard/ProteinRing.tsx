@@ -25,7 +25,7 @@ function wavePath(size: number, amp: number, phase: number) {
 }
 
 /**
- * Protein ring as a glass sphere: the water inside rises with your protein, and an
+ * Protein ring as a neu sphere: the water inside rises with your protein, and an
  * aqua-to-violet arc circles the rim. Both settle with springs, and the arc glows at the goal.
  */
 export function ProteinRing({ current, goal, calories, size = 244 }: ProteinRingProps) {
@@ -138,10 +138,10 @@ export function ProteinRing({ current, goal, calories, size = 244 }: ProteinRing
             className="font-round text-[54px] leading-none font-bold track-display tnum"
           />
           <span className="font-round text-[22px] font-bold">g</span>
-          <span className="font-round ml-1 text-[19px] font-semibold text-white/80">/ {goal}g</span>
+          <span className="font-round ml-1 text-[19px] font-semibold text-ink">/ {goal}g</span>
         </div>
-        <span className="mt-1 text-[15px] font-semibold text-white/90">protein</span>
-        <span className="mt-1 text-[13px] font-medium text-white/85 tnum">
+        <span className="mt-1 text-[15px] font-semibold text-ink">protein</span>
+        <span className="mt-1 text-[13px] font-medium text-ink tnum">
           {done ? "Goal reached" : `${left}g left`}
           {calories !== undefined && `, ${Math.round(calories).toLocaleString()} kcal`}
         </span>

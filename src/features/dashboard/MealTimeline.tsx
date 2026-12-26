@@ -17,13 +17,13 @@ export function MealTimeline({
     <section aria-labelledby="timeline-h">
       <div className="mb-2.5 flex items-baseline justify-between px-1">
         <h2 id="timeline-h" className="font-round text-[22px] font-bold track-title">Today&apos;s log</h2>
-        {entries.length > 0 && <p className="text-[13px] text-white/70">Tap to adjust, swipe to delete</p>}
+        {entries.length > 0 && <p className="text-[13px] text-mute">Tap to adjust, swipe to delete</p>}
       </div>
       {entries.length === 0 ? (
-        <div className="glass glass-clear rounded-glass px-5 py-8 text-center">
+        <div className="neu-sm rounded-glass px-5 py-8 text-center">
           <p className="text-[34px]" aria-hidden>🍽️</p>
           <p className="mt-1 font-round text-lg font-bold track-title">Your plate is empty</p>
-          <p className="mt-0.5 text-[15px] text-white/70">Tap a usual meal or type what you ate below.</p>
+          <p className="mt-0.5 text-[15px] text-mute">Tap a usual meal or type what you ate below.</p>
         </div>
       ) : (
         <div className="relative">

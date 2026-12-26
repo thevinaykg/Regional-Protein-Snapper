@@ -213,11 +213,11 @@ export function Dashboard() {
           <img
             src="/icons/icon-192.png"
             alt=""
-            className="size-10 shrink-0 rounded-full ring-1 ring-white/30 shadow-[0_0_18px_-4px_rgb(92_240_220/0.7)]"
+            className="size-10 shrink-0 rounded-full ring-1 ring-protein-soft shadow-[0_0_18px_-4px_rgb(92_240_220/0.7)]"
           />
           <div className="min-w-0">
             <h1 className="font-round text-[22px] leading-tight font-bold track-title">ProteinSnap</h1>
-            <p className="truncate text-[13px] font-medium text-white/70">{ready ? dayLabel(today) : "\u00A0"}</p>
+            <p className="truncate text-[13px] font-medium text-mute">{ready ? dayLabel(today) : "\u00A0"}</p>
           </div>
         </div>
         {ready && (
@@ -230,8 +230,8 @@ export function Dashboard() {
             )}
             <p
               className={
-                "glass glass-clear inline-flex h-8 items-center rounded-full px-2.5 font-round text-[13px] font-bold tnum " +
-                (quota.remaining === 0 ? "text-flame" : "text-white/85")
+                "neu-sm inline-flex h-8 items-center rounded-full px-2.5 font-round text-[13px] font-bold tnum " +
+                (quota.remaining === 0 ? "text-flame" : "text-ink")
               }
               aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
             >

@@ -37,8 +37,8 @@ export function SnapSheet({
       {photoUrl && (
         <div className="space-y-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photoUrl} alt="Photo of your plate" className="h-48 w-full rounded-3xl object-cover ring-1 ring-white/20" />
-          <p className="text-[15px] text-white/75">
+          <img src={photoUrl} alt="Photo of your plate" className="h-48 w-full rounded-3xl object-cover ring-1 ring-protein-soft" />
+          <p className="text-[15px] text-mute">
             Couldn&apos;t read the photo automatically. Tell us what&apos;s on the plate and we&apos;ll do the math.
           </p>
           <input
@@ -49,7 +49,7 @@ export function SnapSheet({
             enterKeyHint="done"
             autoCapitalize="none"
             autoComplete="off"
-            className="glass glass-chrome h-12 w-full rounded-full px-5 text-white outline-none placeholder:text-white/55 focus-visible:ring-2 focus-visible:ring-protein/80"
+            className="neu h-12 w-full rounded-full px-5 text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-protein/80"
           />
           {error && <p role="alert" className="text-sm text-flame">{error}</p>}
           <GlassButton variant="primary" size="lg" className="w-full" onClick={submit} disabled={!text.trim()}>

@@ -24,7 +24,7 @@ const SLOTS = [
 
 /**
  * Full-screen view of the photo while the AI reads it, then the items it found as floating
- * glass labels. The portion sheet slides up over it, so the results appear with no extra wait.
+ * neu labels. The portion sheet slides up over it, so the results appear with no extra wait.
  */
 export function SnapScreen({
   photoUrl,
@@ -54,7 +54,7 @@ export function SnapScreen({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={springs.smooth}
-          className="fixed inset-0 z-[45] overflow-hidden bg-ink"
+          className="fixed inset-0 z-[45] overflow-hidden bg-base"
         >
           <div className="relative mx-auto h-full w-full max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,7 +69,7 @@ export function SnapScreen({
             )}
 
             <div className="absolute inset-x-4 top-[max(1rem,env(safe-area-inset-top))]">
-              <div className="glass glass-chrome flex items-center gap-3 rounded-3xl px-4 py-3">
+              <div className="neu flex items-center gap-3 rounded-3xl px-4 py-3">
                 <SparkIcon className="size-6 shrink-0 text-protein" />
                 <div className="min-w-0 flex-1">
                   <p className="font-round text-[15px] font-bold">{parsing ? "AI parsing meal…" : "Meal parsed"}</p>
@@ -93,7 +93,7 @@ export function SnapScreen({
               <button
                 type="button"
                 onClick={onContinue}
-                className="glass glass-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-[#031f27] outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="neu-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Review portions
               </button>
@@ -106,7 +106,7 @@ export function SnapScreen({
                   initial={{ opacity: 0, scale: 0.7, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ ...springs.bouncy, delay: 0.08 * i }}
-                  className={`glass glass-chrome absolute max-w-[60%] rounded-2xl px-3 py-2 ${SLOTS[i]}`}
+                  className={`neu absolute max-w-[60%] rounded-2xl px-3 py-2 ${SLOTS[i]}`}
                 >
                   <p className="truncate text-[14px] font-semibold leading-tight">{it.name}</p>
                   <p className="font-round text-[13px] font-bold text-protein tnum">{it.protein.toFixed(1)}g protein</p>
