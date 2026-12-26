@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GlassBottomSheet, GlassButton } from "@/components/neu";
+import { GlassBottomSheet, GlassButton } from "@/components/glass";
 import { parseMeal } from "./parse";
 import type { NewEntry } from "./store";
 

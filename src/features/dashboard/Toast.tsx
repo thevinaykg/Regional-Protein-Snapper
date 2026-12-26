@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { springs } from "@/components/neu";
+import { springs } from "@/components/glass";
 
 export interface ToastMsg {
   id: number;

@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassBottomSheet, GlassButton, PinIcon } from "@/components/neu";
+import { GlassBottomSheet, GlassButton, PinIcon } from "@/components/glass";
 import { AI_DAILY_LIMIT } from "@/features/logger/aiTypes";
 
 export function AiLimitSheet({

@@ -19,7 +19,7 @@ export interface LiquidNavBarProps {
 }
 
 /**
- * Floating neu tab bar. A "liquid lens" highlight springs between tabs
+ * Floating neumorphic tab bar. A "liquid lens" highlight springs between tabs
  * (shared layout animation). Sits above the iOS home bar via safe-area inset.
  */
 export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNavBarProps) {

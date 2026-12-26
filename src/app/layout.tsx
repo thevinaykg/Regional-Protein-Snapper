@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { MeshBackground } from "@/components/neu";
+import { MeshBackground } from "@/components/glass";
 import { StoreHydrator } from "@/features/logger/StoreHydrator";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { ViewportVars } from "@/components/ViewportVars";

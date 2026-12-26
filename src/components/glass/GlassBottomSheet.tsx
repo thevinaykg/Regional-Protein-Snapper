@@ -20,7 +20,7 @@ export interface GlassBottomSheetProps {
 const subscribe = () => () => {};
 
 /**
- * Draggable neu sheet that springs up from the bottom.
+ * Draggable raised sheet that springs up from the bottom.
  * Drag the handle area down to dismiss; scrim tap and Escape also close.
  * Rendered in a portal so it sits above the nav bar.
  */
@@ -70,7 +70,7 @@ export function GlassBottomSheet({
           <motion.div
             key="scrim"
             aria-hidden
-            className="absolute inset-0 bg-[rgb(3_6_18/0.55)] backdrop-blur-[6px]"
+            className="absolute inset-0 bg-[rgb(70_60_46/0.34)] backdrop-blur-[3px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -85,10 +85,11 @@ export function GlassBottomSheet({
             aria-labelledby={title ? titleId : undefined}
             tabIndex={-1}
             className={cn(
-              "neu-lg flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden outline-none",
-              "rounded-t-[38px] text-ink",
+              "flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden bg-base outline-none",
+              "rounded-t-[36px] text-ink",
               className,
             )}
+            style={{ boxShadow: "0 -14px 40px rgb(70 56 40 / 0.26), inset 0 2px 0 var(--neu-hi)" }}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -105,7 +106,7 @@ export function GlassBottomSheet({
               className="flex shrink-0 cursor-grab touch-none flex-col items-center px-6 pb-2 pt-3 active:cursor-grabbing"
               onPointerDown={(e) => dragControls.start(e)}
             >
-              <span className="h-[5px] w-9 rounded-full bg-white/45" />
+              <span className="neu-inset h-[7px] w-11 rounded-full" />
               {title && (
                 <h2 id={titleId} className="mt-3 w-full font-round text-[22px] font-bold track-title">
                   {title}

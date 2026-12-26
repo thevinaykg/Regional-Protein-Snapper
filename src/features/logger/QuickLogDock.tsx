@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CameraIcon, GlassButton, SendIcon, springs } from "@/components/neu";
+import { CameraIcon, GlassButton, SendIcon, springs } from "@/components/glass";
 
 export interface QuickLogDockProps {
   onText: (text: string) => void;

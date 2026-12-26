@@ -10,7 +10,7 @@ import {
   HomeIcon,
   LiquidNavBar,
   PinIcon,
-} from "@/components/neu";
+} from "@/components/glass";
 
 const NAV = [
   { id: "home", label: "Today", icon: <HomeIcon /> },

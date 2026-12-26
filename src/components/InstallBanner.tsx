@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CloseIcon, GlassButton, ShareIcon, springs } from "@/components/neu";
+import { CloseIcon, GlassButton, ShareIcon, springs } from "@/components/glass";
 
 const KEY = "proteinsnap:a2hs-dismissed";
 

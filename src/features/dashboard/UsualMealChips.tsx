@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassChip } from "@/components/neu";
+import { GlassChip } from "@/components/glass";
 import type { UsualMeal } from "@/features/logger/types";
 import { foodGlyph } from "./glyph";
 

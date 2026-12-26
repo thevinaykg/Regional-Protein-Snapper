@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { GlassCard, springs } from "@/components/neu";
+import { GlassCard, springs } from "@/components/glass";
 
 /** Liquid Glass shimmer placeholder shown while the AI reads a plate or a sentence. */
 export function AnalyzingCard({ previewUrl, label }: { previewUrl?: string; label: string }) {

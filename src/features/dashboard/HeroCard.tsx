@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassCard } from "@/components/neu";
+import { GlassCard } from "@/components/glass";
 import { ProteinRing } from "./ProteinRing";
 
 export interface HeroCardProps {

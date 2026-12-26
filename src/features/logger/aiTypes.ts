@@ -2,7 +2,7 @@
 
 export interface AiMealItem {
   name: string;
-  /** Natural regional unit: roti, katori, piece, scoop, neu, g, ... */
+  /** Natural regional unit: roti, katori, piece, scoop, glass, g, ... */
   regional_unit: string;
   quantity: number;
   /** Totals for the whole `quantity`, not per unit. */
@@ -63,7 +63,7 @@ export const MEAL_ITEMS_SCHEMA = {
           regional_unit: {
             type: "string",
             description:
-              "Singular natural unit: roti, phulka, paratha, katori, idli, dosa, piece, scoop, neu, cup, g.",
+              "Singular natural unit: roti, phulka, paratha, katori, idli, dosa, piece, scoop, glass, cup, g.",
           },
           quantity: { type: "number", description: "How many of regional_unit (0.5 steps are fine)." },
           protein_g: { type: "number", description: "Total grams of protein for the whole quantity." },

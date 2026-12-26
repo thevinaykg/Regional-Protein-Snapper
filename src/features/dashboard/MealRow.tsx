@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { TrashIcon, springs } from "@/components/neu";
+import { TrashIcon, springs } from "@/components/glass";
 import { formatQty } from "@/features/logger/portion";
 import type { FoodEntry } from "@/features/logger/types";
 

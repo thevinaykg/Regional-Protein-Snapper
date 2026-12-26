@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { motion } from "motion/react";
-import { AnimatedNumber, springs } from "@/components/neu";
+import { AnimatedNumber, springs } from "@/components/glass";
 import { proteinProgress } from "./selectors";
 
 export interface ProteinRingProps {

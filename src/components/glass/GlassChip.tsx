@@ -9,7 +9,7 @@ export interface GlassChipProps extends Omit<HTMLMotionProps<"button">, "childre
   onPress?: () => void;
 }
 
-/** One-tap neu capsule. Presses in on touch-down, then springs past 1x and settles (the "bounce"). */
+/** One-tap raised capsule. Presses in on touch-down, then springs past 1x and settles (the "bounce"). */
 export function GlassChip({ children, onPress, className, ...rest }: GlassChipProps) {
   const [scope, animate] = useAnimate<HTMLButtonElement>();
 
@@ -17,17 +17,17 @@ export function GlassChip({ children, onPress, className, ...rest }: GlassChipPr
     <motion.button
       ref={scope}
       type="button"
-      whileTap={{ scale: 0.93 }}
+      whileTap={{ scale: 0.96 }}
       transition={springs.snappy}
       onClick={async () => {
         if ("vibrate" in navigator) navigator.vibrate?.(8);
         onPress?.();
         if (!scope.current) return;
-        await animate(scope.current, { scale: 1.08 }, springs.snappy);
+        await animate(scope.current, { scale: 1.04 }, springs.snappy);
         if (scope.current) animate(scope.current, { scale: 1 }, springs.bouncy);
       }}
       className={cn(
-        "neu-sm shrink-0 snap-start overflow-hidden text-ink",
+        "neu-sm neu-press shrink-0 snap-start text-ink",
         "min-h-12 min-w-[44px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft",
         className,
       )}

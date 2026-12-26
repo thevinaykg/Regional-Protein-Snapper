@@ -10,7 +10,7 @@ import {
   SparkIcon,
   TrashIcon,
   springs,
-} from "@/components/neu";
+} from "@/components/glass";
 import { macroTotals } from "./selectors";
 import { foodGlyph } from "./glyph";
 import { formatQty, PORTION_OPTIONS } from "@/features/logger/portion";

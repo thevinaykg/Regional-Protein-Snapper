@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { SparkIcon, springs } from "@/components/neu";
+import { SparkIcon, springs } from "@/components/glass";
 
 export interface SnapItem {
   name: string;

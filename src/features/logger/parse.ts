@@ -4,7 +4,7 @@ import type { EntrySource } from "./types";
 const WORD_NUMS: Record<string, number> = {
   half: 0.5, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
 };
-const UNIT = "katoris?|bowls?|scoops?|neu(?:es)?|cups?|pcs|pieces?|kg|gms|gm|grams?|g";
+const UNIT = "katoris?|bowls?|scoops?|glass(?:es)?|cups?|pcs|pieces?|kg|gms|gm|grams?|g";
 const SEGMENT = new RegExp(
   `^(\\d+\\s*/\\s*\\d+|\\d+(?:\\.\\d+)?|(?:half|an?|one|two|three|four|five|six)\\b)?\\s*(?:x\\s*)?(?:(${UNIT})\\b)?\\s*(?:of\\s+)?(.*)$`,
   "i",
