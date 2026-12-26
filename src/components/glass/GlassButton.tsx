@@ -5,13 +5,13 @@ import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "@/lib/cn";
 import { springs } from "./springs";
 
-export type GlassButtonVariant = "glass" | "primary" | "ghost";
+export type GlassButtonVariant = "neu" | "primary" | "ghost";
 export type GlassButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClass: Record<GlassButtonVariant, string> = {
-  glass: "glass glass-clear text-white",
-  primary: "glass glass-accent text-[#031f27]",
-  ghost: "text-white/85 hover:bg-white/10",
+  neu: "neu-sm text-ink",
+  primary: "neu-accent text-white",
+  ghost: "text-ink hover:bg-white/10",
 };
 
 const sizeClass: Record<GlassButtonSize, string> = {
@@ -33,7 +33,7 @@ export interface GlassButtonProps extends Omit<HTMLMotionProps<"button">, "ref" 
 
 /** Pill button with an immediate spring press (feedback starts on pointer-down). */
 export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(function GlassButton(
-  { variant = "glass", size = "md", active = false, haptic = true, className, children, onClick, type = "button", ...rest },
+  { variant = "neu", size = "md", active = false, haptic = true, className, children, onClick, type = "button", ...rest },
   ref,
 ) {
   return (
@@ -49,10 +49,10 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
       aria-pressed={active || undefined}
       className={cn(
         "inline-flex select-none items-center justify-center overflow-hidden rounded-full font-round font-semibold track-title",
-        "outline-none focus-visible:ring-2 focus-visible:ring-white/80 disabled:pointer-events-none disabled:opacity-40",
+        "outline-none focus-visible:ring-2 focus-visible:ring-protein-soft disabled:pointer-events-none disabled:opacity-40",
         variantClass[variant],
         sizeClass[size],
-        active && variant === "glass" && "glass-accent text-[#031f27]",
+        active && variant === "neu" && "glass-accent text-white",
         className,
       )}
       {...rest}

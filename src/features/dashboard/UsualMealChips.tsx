@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassChip } from "@/components/glass";
+import { GlassChip } from "@/components/neu";
 import type { UsualMeal } from "@/features/logger/types";
 import { foodGlyph } from "./glyph";
 
@@ -12,7 +12,7 @@ export function UsualMealChips({
   onLog: (meal: UsualMeal) => void;
 }) {
   if (meals.length === 0) {
-    return <p className="text-sm text-white/70">Pin a meal from its detail sheet to log it in one tap.</p>;
+    return <p className="text-sm text-mute">Pin a meal from its detail sheet to log it in one tap.</p>;
   }
   return (
     <div className="no-scrollbar -mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 py-2 [scroll-padding-inline:1rem]">

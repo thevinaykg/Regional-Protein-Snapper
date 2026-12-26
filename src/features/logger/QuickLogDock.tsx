@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CameraIcon, GlassButton, SendIcon, springs } from "@/components/glass";
+import { CameraIcon, GlassButton, SendIcon, springs } from "@/components/neu";
 
 export interface QuickLogDockProps {
   onText: (text: string) => void;
@@ -11,7 +11,7 @@ export interface QuickLogDockProps {
   busy?: boolean;
 }
 
-/** Floating glass dock: [camera] [quick text input]. Camera opens the phone camera directly. */
+/** Floating neu dock: [camera] [quick text input]. Camera opens the phone camera directly. */
 export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
@@ -35,7 +35,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
         initial={{ y: 90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
-        className="glass glass-chrome pointer-events-auto flex w-full max-w-md items-center gap-1.5 rounded-full p-1.5"
+        className="neu pointer-events-auto flex w-full max-w-md items-center gap-1.5 rounded-full p-1.5"
       >
         <input
           ref={fileRef}
@@ -73,7 +73,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
           autoComplete="off"
           autoCorrect="off"
           maxLength={500}
-          className="h-12 min-w-0 flex-1 bg-transparent pl-2 pr-1 text-white outline-none placeholder:text-white/60"
+          className="h-12 min-w-0 flex-1 bg-transparent pl-2 pr-1 text-ink outline-none placeholder:text-mute"
         />
 
         <AnimatePresence initial={false}>

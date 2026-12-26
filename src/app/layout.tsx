@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { MeshBackground } from "@/components/glass";
+import { MeshBackground } from "@/components/neu";
 import { StoreHydrator } from "@/features/logger/StoreHydrator";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { ViewportVars } from "@/components/ViewportVars";
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover", // lets us paint under the notch and use env(safe-area-inset-*)
   interactiveWidget: "resizes-content", // Android Chrome: the keyboard shrinks the layout viewport, so fixed docks ride above it
-  themeColor: "#070b1a",
+  themeColor: "#e6e0d6",
   colorScheme: "dark",
 };
 

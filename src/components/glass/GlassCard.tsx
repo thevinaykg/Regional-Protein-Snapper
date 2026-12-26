@@ -9,9 +9,9 @@ export type GlassCardVariant = "default" | "strong" | "subtle";
 export type GlassCardPadding = "none" | "sm" | "md" | "lg";
 
 const variantClass: Record<GlassCardVariant, string> = {
-  default: "glass",
-  strong: "glass glass-thick",
-  subtle: "glass glass-clear",
+  default: "neu",
+  strong: "neu-lg",
+  subtle: "neu-sm",
 };
 
 const paddingClass: Record<GlassCardPadding, string> = {
@@ -55,7 +55,7 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
       transition={springs.smooth}
       whileTap={interactive ? { scale: 0.975 } : undefined}
       className={cn(
-        "overflow-hidden rounded-glass text-white",
+        "overflow-hidden rounded-glass text-ink",
         variantClass[variant],
         paddingClass[padding],
         interactive && "cursor-pointer",

@@ -10,7 +10,7 @@ import {
   SparkIcon,
   TrashIcon,
   springs,
-} from "@/components/glass";
+} from "@/components/neu";
 import { macroTotals } from "./selectors";
 import { foodGlyph } from "./glyph";
 import { formatQty, PORTION_OPTIONS } from "@/features/logger/portion";
@@ -19,7 +19,7 @@ import type { FoodEntry } from "@/features/logger/types";
 function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number) => void }) {
   const uid = useId();
   return (
-    <div role="group" aria-label="Portion size" className="glass glass-clear flex gap-1 rounded-full p-1">
+    <div role="group" aria-label="Portion size" className="neu-sm flex gap-1 rounded-full p-1">
       {PORTION_OPTIONS.map((m) => {
         const on = portion === m;
         return (
@@ -34,8 +34,8 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
             whileTap={{ scale: 0.94 }}
             transition={springs.snappy}
             className={
-              "relative h-11 min-w-0 flex-1 rounded-full font-round text-[17px] font-bold outline-none focus-visible:ring-2 focus-visible:ring-white/80 " +
-              (on ? "text-[#031f27]" : "text-white/85")
+              "relative h-11 min-w-0 flex-1 rounded-full font-round text-[17px] font-bold outline-none focus-visible:ring-2 focus-visible:ring-protein-soft " +
+              (on ? "text-white" : "text-ink")
             }
           >
             {on && (
@@ -43,7 +43,7 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
                 layoutId={`${uid}-thumb`}
                 transition={springs.bouncy}
                 aria-hidden
-                className="glass glass-accent absolute inset-0 rounded-full"
+                className="neu-accent absolute inset-0 rounded-full"
               />
             )}
             <span className="relative">{m}x</span>
@@ -59,8 +59,8 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
   return (
     <>
       <div className={big ? "grid grid-cols-2 gap-3" : "flex items-baseline gap-4"}>
-        <div className={big ? "glass glass-clear rounded-3xl p-4" : ""}>
-          {big && <p className="text-[13px] font-medium text-white/75">Protein</p>}
+        <div className={big ? "neu-sm rounded-3xl p-4" : ""}>
+          {big && <p className="text-[13px] font-medium text-mute">Protein</p>}
           <p
             className={
               big
@@ -72,22 +72,22 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
             <span className="ml-0.5 text-base font-semibold text-protein/80">g</span>
           </p>
         </div>
-        <div className={big ? "glass glass-clear rounded-3xl p-4" : ""}>
-          {big && <p className="text-[13px] font-medium text-white/75">Calories</p>}
+        <div className={big ? "neu-sm rounded-3xl p-4" : ""}>
+          {big && <p className="text-[13px] font-medium text-mute">Calories</p>}
           <p
             className={
               big
                 ? "mt-0.5 font-round text-[44px] leading-none font-bold track-display tnum"
-                : "font-round text-lg font-bold tnum text-white/90"
+                : "font-round text-lg font-bold tnum text-ink"
             }
           >
             <AnimatedNumber value={entry.calories} />
-            <span className="ml-1 text-base font-semibold text-white/70">kcal</span>
+            <span className="ml-1 text-base font-semibold text-mute">kcal</span>
           </p>
         </div>
       </div>
       {hasMacros && (
-        <p className="text-[15px] text-white/75">
+        <p className="text-[15px] text-mute">
           <AnimatedNumber value={entry.carbs!} decimals={1} />g carbs, <AnimatedNumber value={entry.fat!} decimals={1} />g fat
         </p>
       )}
@@ -101,7 +101,7 @@ const CONFETTI = [
   ["10%", "74%", "#ffd36b"], ["52%", "104%", "#5cf0dc"],
 ] as const;
 
-/** The reward moment: a glass bubble with the protein you just snapped, and a small burst of confetti. */
+/** The reward moment: a neu bubble with the protein you just snapped, and a small burst of confetti. */
 function SnappedHero({ total, calories }: { total: number; calories: number }) {
   return (
     <div className="relative flex flex-col items-center pt-1">
@@ -120,16 +120,16 @@ function SnappedHero({ total, calories }: { total: number; calories: number }) {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={springs.bouncy}
-        className="glass glass-clear flex flex-col items-center rounded-[40px] px-9 py-3.5"
+        className="neu-sm flex flex-col items-center rounded-[40px] px-9 py-3.5"
       >
-        <p className="inline-flex items-center gap-1.5 font-round text-[15px] font-bold text-white/90">
+        <p className="inline-flex items-center gap-1.5 font-round text-[15px] font-bold text-ink">
           <SparkIcon className="size-4 text-protein" /> Protein snapped!
         </p>
         <p className="bg-gradient-to-r from-protein via-white to-violet bg-clip-text font-round text-[44px] leading-none font-bold track-display tnum text-transparent">
           +<AnimatedNumber value={total} decimals={1} />g
         </p>
       </motion.div>
-      <p className="mt-2 text-[14px] text-white/75 tnum">
+      <p className="mt-2 text-[14px] text-mute tnum">
         {total.toFixed(1)}g protein, {Math.round(calories)} kcal
       </p>
     </div>
@@ -164,7 +164,7 @@ export function PortionSheet({
     >
       {single && (
         <div className="space-y-6">
-          <p className="-mt-1 text-sm text-white/75">
+          <p className="-mt-1 text-sm text-mute">
             {formatQty(single.qty, single.unit)}
             {lowConfidence(single) && <span className="ml-2 text-flame">Rough estimate, check the portion</span>}
           </p>
@@ -186,7 +186,7 @@ export function PortionSheet({
           <SnappedHero total={totalProtein} calories={totalCalories} />
           <ul className="space-y-2.5">
             {entries.map((e) => (
-              <li key={e.id} className="glass glass-clear flex items-start gap-3 rounded-3xl p-3">
+              <li key={e.id} className="neu-sm flex items-start gap-3 rounded-3xl p-3">
                 <span
                   aria-hidden
                   className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[26px] shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]"
@@ -196,7 +196,7 @@ export function PortionSheet({
                 <div className="min-w-0 flex-1 space-y-2">
                   <div>
                     <p className="truncate font-round text-[16px] font-bold leading-tight">{e.name}</p>
-                    <p className="text-[13px] text-white/70">
+                    <p className="text-[13px] text-mute">
                       {formatQty(e.qty, e.unit)}
                       {lowConfidence(e) && <span className="ml-1.5 text-flame">Rough guess</span>}
                     </p>
@@ -208,12 +208,12 @@ export function PortionSheet({
                     <AnimatedNumber value={e.protein} decimals={1} />
                     <span className="text-[14px] font-semibold text-protein">g</span>
                   </p>
-                  <p className="text-[12px] text-white/70">protein</p>
+                  <p className="text-[12px] text-mute">protein</p>
                   <button
                     type="button"
                     onClick={() => onDelete(e.id)}
                     aria-label={`Remove ${e.name}`}
-                    className="-mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                    className="-mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
                   >
                     <TrashIcon className="size-[18px]" />
                   </button>
@@ -221,7 +221,7 @@ export function PortionSheet({
               </li>
             ))}
           </ul>
-          <p className="text-center text-[14px] font-medium text-white/80 tnum">
+          <p className="text-center text-[14px] font-medium text-ink tnum">
             Total: <AnimatedNumber value={totalProtein} decimals={1} />g protein
             {macroSum && (
               <>

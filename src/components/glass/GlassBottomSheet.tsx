@@ -20,7 +20,7 @@ export interface GlassBottomSheetProps {
 const subscribe = () => () => {};
 
 /**
- * Draggable glass sheet that springs up from the bottom.
+ * Draggable neu sheet that springs up from the bottom.
  * Drag the handle area down to dismiss; scrim tap and Escape also close.
  * Rendered in a portal so it sits above the nav bar.
  */
@@ -85,8 +85,8 @@ export function GlassBottomSheet({
             aria-labelledby={title ? titleId : undefined}
             tabIndex={-1}
             className={cn(
-              "glass glass-thick flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden outline-none",
-              "rounded-t-[38px] text-white",
+              "neu-lg flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden outline-none",
+              "rounded-t-[38px] text-ink",
               className,
             )}
             initial={{ y: "100%" }}
