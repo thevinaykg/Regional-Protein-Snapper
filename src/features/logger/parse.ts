@@ -21,6 +21,17 @@ function toNumber(raw: string | undefined): number {
   return parseFloat(raw);
 }
 
+const aliasCache = new Map<string, RegExp>();
+/** Unicode-aware whole-word match (`\\b` breaks on Devanagari and other scripts), with an optional plural s. */
+function aliasRegex(alias: string): RegExp {
+  let re = aliasCache.get(alias);
+  if (!re) {
+    re = new RegExp(`(?<![\\p{L}\\p{N}])${alias}s?(?![\\p{L}\\p{N}])`, "u");
+    aliasCache.set(alias, re);
+  }
+  return re;
+}
+
 /** Longest alias wins, so "urad dal" beats "dal" and "paneer bhurji" beats "paneer". */
 export function findFood(text: string): Food | undefined {
   const t = text.toLowerCase();
@@ -29,7 +40,7 @@ export function findFood(text: string): Food | undefined {
     for (const alias of food.aliases) {
       // Whole words only (optional plural s), so "dalia" never matches "dal".
       if (!best || alias.length > best.len) {
-        if (new RegExp(`\\b${alias}s?\\b`).test(t)) best = { food, len: alias.length };
+        if (aliasRegex(alias).test(t)) best = { food, len: alias.length };
       }
     }
   }
