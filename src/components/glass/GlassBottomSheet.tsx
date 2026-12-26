@@ -70,7 +70,7 @@ export function GlassBottomSheet({
           <motion.div
             key="scrim"
             aria-hidden
-            className="absolute inset-0 bg-[rgb(10_4_8/0.5)] backdrop-blur-[6px]"
+            className="absolute inset-0 bg-[rgb(3_6_18/0.55)] backdrop-blur-[6px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
