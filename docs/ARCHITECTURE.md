@@ -1,0 +1,60 @@
+# ProteinSnap architecture
+
+Mobile-first, offline-first PWA for logging regional Indian protein intake in seconds.
+
+## Stack
+- Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 (compiled by `@tailwindcss/turbopack`)
+- `motion` (`motion/react`) for spring physics on cards, sheets and nav
+- Zustand + `persist` (localStorage) for logs and Usual Meals. No backend needed to use the app.
+- PWA: `public/manifest.json`, `public/sw.js` (registered in production), Apple touch icon, `viewport-fit=cover` with `env(safe-area-inset-*)` utilities (`pt-safe`, `pb-safe`, `px-safe`, `p-safe`)
+
+## Folder structure
+```
+src/
+  app/                    routes, layout (mesh background, hydrator, SW registration)
+    kit/                  dev-only component playground (404s in production)
+  components/
+    glass/                design system: GlassCard, GlassButton, GlassBottomSheet,
+                          LiquidNavBar, MeshBackground, springs, icons
+    RegisterServiceWorker.tsx
+  features/
+    logger/               store (Zustand), types, StoreHydrator   [Snap / Quick-Text / Usual Meals land here]
+    dashboard/            pure selectors: totals, remaining, ring progress, 7-day bars, streak
+  lib/                    cn(), date helpers
+```
+Rule: `components/glass` knows nothing about food. Features compose it.
+
+## Glass design language
+Translucent layers (`bg-white/10`, `backdrop-blur-2xl`, `backdrop-saturate-150`), 1px specular border (`border-white/20`), inner top highlight plus soft drop shadow (`shadow-glass`), and a `glass-sheen` gradient. Sits on a fixed deep mesh gradient (drifting blurred blobs, transform-only animation) so the blur has something to refract.
+
+## Motion
+All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`, `gentle`). Sheet is draggable from its handle (dismiss on distance or fling velocity); nav uses a shared `layoutId` lens that springs between tabs. Reduced motion is respected for CSS drift.
+
+## State
+`useProteinStore` persists `{ logs: Record<YYYY-MM-DD, FoodEntry[]>, usualMeals, proteinTarget }` under `proteinsnap:v1`. Hydration is manual (`skipHydration` + `StoreHydrator`) to avoid SSR mismatches. Gate UI on `useStoreHydrated()`. Daily keys use the user's local day. Calories and protein are stored per entry as totals, so the Portion Tweaker can recompute on-device by scaling from the entry's base values.
+
+## Home dashboard (done)
+`features/dashboard/Dashboard.tsx` composes HeroCard (ProteinRing), UsualMealChips, MealTimeline (swipe-left or tap to delete, tap row for PortionSheet) and `features/logger/QuickLogDock` (camera `<input capture="environment">` + quick text).
+- Quick text is parsed on-device by `logger/parse.ts` against the starter table in `logger/foods.ts` (rough per-serving estimates). Unknown items are reported, not guessed.
+- Snap currently opens a sheet with the photo and asks what is on the plate; AI estimation plugs in there later.
+- Portion Tweaker scales from each entry's 1x `base` (`logger/portion.ts`), so 0.5x/1x/1.5x/2x never drift.
+
+## AI meal parsing
+`POST /api/parse-meal` (`src/app/api/parse-meal/route.ts`) takes `{ text?, image?: {media_type, data(base64)} }` and returns `{ items: [{ name, regional_unit, quantity, protein_g, calories, carbs_g, fat_g, confidence }] }`.
+- Calls Gemini 2.5 Flash (`LLM_MODEL` overrides) through the official `@google/genai` SDK with `LLM_API_KEY`, using `responseMimeType: application/json` + `responseJsonSchema` so the reply is schema-valid (thinking off for speed). Values are clamped server-side. Server-only; see `.env.example`.
+- Totals are for the whole `quantity`; the system prompt carries Indian household baselines (katori 150 g, phulka 30 g, ...).
+- Errors are `{ error, message }` with codes `not_configured`, `rate_limited`, `network`, `bad_request`, `too_large`, `refused`, `bad_response`, `server`.
+- Client (`features/logger/ai.ts`): photos are downscaled to 1024px and re-encoded JPEG via canvas (about 100-250 KB, well under Vercel's 4.5 MB body limit). Text that the on-device parser fully understands never hits the network.
+- UI: shimmer `AnalyzingCard` while waiting, results are logged and the Portion Sheet opens in review mode (per-item 0.5x-2x pills). If AI is unavailable, photos fall back to the manual "what's on the plate" sheet.
+
+## Mobile PWA polish and free-tier limit
+- Touch targets are at least 44x44 (checked by script across home, sheets and banner); inputs are 16px+ (global rule plus `max(16px, 1em)`) so iOS Safari never auto-zooms.
+- Keyboard: `interactiveWidget: "resizes-content"` handles Android Chrome; `ViewportVars` reads the Visual Viewport on iOS and sets `--kb-inset` / `--safe-bottom`, which lift the dock, toast and sheets above the keyboard. Layouts use `dvh`, never `vh`.
+- `InstallBanner`: first-time mobile visitors only, hidden when installed or dismissed. Android uses `beforeinstallprompt`, iOS shows Share-sheet steps.
+- 3 AI parses per local day: counter in localStorage (`features/logger/aiQuota.ts`, resets at local midnight) plus a server guard in `/api/parse-meal` (`quota.ts`): HMAC-signed per-day cookie and a best-effort per-IP cap. Only successful parses count. Over the limit, `AiLimitSheet` points to the unlimited on-device parser and Usual Meals. For a hard guarantee (or Pro bypass) move the counter to a KV store keyed by user.
+
+## Next up
+1. 7-day streak chart/heatmap and weekly trends
+2. Voice input; enforce the free tier's 3 AI parses/day (RevenueCat)
+3. Usual Meals management (unpin/reorder)
+4. RevenueCat paywall (3 AI parses/day free)
