@@ -25,6 +25,12 @@
   --animate-drift-b: drift-b 34s ease-in-out infinite alternate;
   --animate-drift-c: drift-c 40s ease-in-out infinite alternate;
 
+  --animate-shimmer: shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
   @keyframes drift-a {
     to { transform: translate3d(18vw, 10vh, 0) scale(1.15); }
   }
@@ -102,6 +108,25 @@ select {
     rgb(255 255 255 / 0.04) 28%,
     transparent 55%
   );
+}
+
+/* Liquid Glass shimmer: a soft specular band sweeping across a glass placeholder. */
+@utility glass-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.08);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 80%
+    );
+    animation: var(--animate-shimmer);
+  }
 }
 
 @utility no-scrollbar {

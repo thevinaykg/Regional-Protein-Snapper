@@ -9,9 +9,13 @@ export interface FoodEntry {
   protein: number; // grams, total for this entry (already scaled by `portion`)
   calories: number; // kcal, total for this entry (already scaled by `portion`)
   /** The entry at 1x. The Portion Tweaker scales from this so repeated tweaks never drift. */
-  base?: { qty: number; protein: number; calories: number };
+  base?: { qty: number; protein: number; calories: number; carbs?: number; fat?: number };
   /** Current portion multiplier (0.5, 1, 1.5, 2). Defaults to 1. */
   portion?: number;
+  carbs?: number; // g, total (AI-parsed entries)
+  fat?: number; // g, total (AI-parsed entries)
+  /** 0..1 model confidence for AI-parsed entries. */
+  confidence?: number;
   source: EntrySource;
   loggedAt: string; // ISO timestamp
 }

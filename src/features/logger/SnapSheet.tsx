@@ -39,7 +39,7 @@ export function SnapSheet({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photoUrl} alt="Photo of your plate" className="h-48 w-full rounded-3xl border border-white/20 object-cover" />
           <p className="text-sm text-white/60">
-            AI estimates are coming soon. For now, tell us what&apos;s on the plate and we&apos;ll do the math.
+            Couldn&apos;t read the photo automatically. Tell us what&apos;s on the plate and we&apos;ll do the math.
           </p>
           <input
             value={text}

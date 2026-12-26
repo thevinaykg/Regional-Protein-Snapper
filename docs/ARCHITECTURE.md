@@ -39,8 +39,16 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 - Snap currently opens a sheet with the photo and asks what is on the plate; AI estimation plugs in there later.
 - Portion Tweaker scales from each entry's 1x `base` (`logger/portion.ts`), so 0.5x/1x/1.5x/2x never drift.
 
+## AI meal parsing
+`POST /api/parse-meal` (`src/app/api/parse-meal/route.ts`) takes `{ text?, image?: {media_type, data(base64)} }` and returns `{ items: [{ name, regional_unit, quantity, protein_g, calories, carbs_g, fat_g, confidence }] }`.
+- Calls Claude Haiku 5.5 (`LLM_MODEL` overrides) through `@anthropic-ai/sdk` with `LLM_API_KEY`, using `output_config.format` JSON Schema so the reply is schema-valid. Values are clamped server-side. Server-only; see `.env.example`.
+- Totals are for the whole `quantity`; the system prompt carries Indian household baselines (katori 150 g, phulka 30 g, ...).
+- Errors are `{ error, message }` with codes `not_configured`, `rate_limited`, `network`, `bad_request`, `too_large`, `refused`, `bad_response`, `server`.
+- Client (`features/logger/ai.ts`): photos are downscaled to 1024px and re-encoded JPEG via canvas (about 100-250 KB, well under Vercel's 4.5 MB body limit). Text that the on-device parser fully understands never hits the network.
+- UI: shimmer `AnalyzingCard` while waiting, results are logged and the Portion Sheet opens in review mode (per-item 0.5x-2x pills). If AI is unavailable, photos fall back to the manual "what's on the plate" sheet.
+
 ## Next up
 1. 7-day streak chart/heatmap and weekly trends
-2. AI photo parsing behind the Snap sheet, voice input
+2. Voice input; enforce the free tier's 3 AI parses/day (RevenueCat)
 3. Usual Meals management (unpin/reorder)
 4. RevenueCat paywall (3 AI parses/day free)

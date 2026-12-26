@@ -7,7 +7,13 @@ export const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** Pure, on-device recalculation: scale an entry to `multiplier` times its 1x base. */
 export function scaleEntry(entry: FoodEntry, multiplier: number): FoodEntry {
-  const base = entry.base ?? { qty: entry.qty, protein: entry.protein, calories: entry.calories };
+  const base = entry.base ?? {
+    qty: entry.qty,
+    protein: entry.protein,
+    calories: entry.calories,
+    carbs: entry.carbs,
+    fat: entry.fat,
+  };
   return {
     ...entry,
     base,
@@ -15,6 +21,8 @@ export function scaleEntry(entry: FoodEntry, multiplier: number): FoodEntry {
     qty: round2(base.qty * multiplier),
     protein: round1(base.protein * multiplier),
     calories: Math.round(base.calories * multiplier),
+    carbs: base.carbs === undefined ? undefined : round1(base.carbs * multiplier),
+    fat: base.fat === undefined ? undefined : round1(base.fat * multiplier),
   };
 }
 
