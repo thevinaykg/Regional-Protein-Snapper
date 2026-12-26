@@ -53,11 +53,20 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 - `InstallBanner`: first-time mobile visitors only, hidden when installed or dismissed. Android uses `beforeinstallprompt`, iOS shows Share-sheet steps.
 - 3 AI parses per local day: counter in localStorage (`features/logger/aiQuota.ts`, resets at local midnight) plus a server guard in `/api/parse-meal` (`quota.ts`): HMAC-signed per-day cookie and a best-effort per-IP cap. Only successful parses count. Over the limit, `AiLimitSheet` points to the unlimited on-device parser and Usual Meals. For a hard guarantee (or Pro bypass) move the counter to a KV store keyed by user.
 
+## Insights, usual meals, voice, barcode (done)
+- `features/insights/`: `stats.ts` (pure day/week stats, best streak, weekly trends), `WeekCard` (animated 7-day bars vs target), `InsightsSheet` (5-week heatmap, weekly trends, share), `GoalSheet` + `goal.ts` (g/kg by goal, rounded to 5 g; saved in `profile`), `shareCard.ts` (canvas PNG, Web Share with download fallback).
+- Usual Meals: `ManageMealsSheet` edits name and portion, drag-reorders (`reorderUsualMeals`), unpins, and pins from recent logs or typed text. `suggest.ts` ranks by time of day (30-day history near this hour, plus slot priors) and badges the pick "Now".
+- Log again: `groupMeals` clusters yesterday's entries (45 min gap) into Breakfast/Lunch/Snack/Dinner cards; one tap re-logs them today.
+- Nudges: `nudgeFor` returns a quiet in-app tip (remaining grams plus a 1-tap food, or a "nothing logged" reminder). Push notifications need a push backend and are not built.
+- Voice: `useSpeech` wraps Web Speech (hi-IN on Hindi phones, else en-IN), streams interim text into the dock input and logs on the final phrase. Chrome/Edge/Safari only.
+- Barcode: native `BarcodeDetector` + Open Food Facts lookup (`barcode.ts`); browsers without the detector get manual digit entry.
+- Food library: 50+ regional dishes added, Hindi/regional aliases, Hindi number words, unicode-aware matching (`\b` does not work for Devanagari).
+- Store is `proteinsnap:v1` at persist version 2 (adds `profile`).
+
 ## Next up
-1. 7-day streak chart/heatmap and weekly trends
-2. Voice input; enforce the free tier's 3 AI parses/day (RevenueCat)
-3. Usual Meals management (unpin/reorder)
-4. RevenueCat paywall (3 AI parses/day free)
+1. Paywall (RevenueCat) and a hard server-side AI limit tied to an account
+2. Accounts and cloud sync
+3. Hindi UI strings and a light/dark choice (after the neumorphic redesign lands)
 
 ## Design system: Liquid Glass, water light
 

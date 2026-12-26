@@ -3,11 +3,14 @@ import type { EntrySource } from "./types";
 
 const WORD_NUMS: Record<string, number> = {
   half: 0.5, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
+  // Hindi, Roman and Devanagari, for voice and typing.
+  ek: 1, do: 2, teen: 3, char: 4, paanch: 5, aadha: 0.5, aadhi: 0.5, dedh: 1.5, dhai: 2.5,
+  "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5, "आधा": 0.5, "आधी": 0.5, "डेढ़": 1.5, "ढाई": 2.5,
 };
-const UNIT = "katoris?|bowls?|scoops?|glass(?:es)?|cups?|pcs|pieces?|kg|gms|gm|grams?|g";
+const UNIT = "katoris?|कटोरी|कटोरा|bowls?|scoops?|glass(?:es)?|cups?|pcs|pieces?|kg|gms|gm|grams?|g";
 const SEGMENT = new RegExp(
-  `^(\\d+\\s*/\\s*\\d+|\\d+(?:\\.\\d+)?|(?:half|an?|one|two|three|four|five|six)\\b)?\\s*(?:x\\s*)?(?:(${UNIT})\\b)?\\s*(?:of\\s+)?(.*)$`,
-  "i",
+  `^(\\d+\\s*/\\s*\\d+|\\d+(?:\\.\\d+)?|(?:half|an?|one|two|three|four|five|six|ek|do|teen|char|paanch|aadha|aadhi|dedh|dhai|एक|दो|तीन|चार|पाँच|पांच|आधा|आधी|डेढ़|ढाई)(?=\\s))?\\s*(?:x\\s*)?(?:(${UNIT})\\b)?\\s*(?:of\\s+)?(.*)$`,
+  "iu",
 );
 
 function toNumber(raw: string | undefined): number {
@@ -60,7 +63,7 @@ export function parseMeal(input: string, source: EntrySource = "text"): ParsedMe
   const entries: ParsedMeal["entries"] = [];
   const unmatched: string[] = [];
 
-  for (const raw of input.split(/,|\+|;|\band\b|\bwith\b|\n/i)) {
+  for (const raw of input.split(/,|\+|;|\band\b|\bwith\b|\baur\b|\bevam\b|\sऔर\s|\sके साथ\s|\n/i)) {
     const seg = raw.trim();
     if (!seg) continue;
     const m = SEGMENT.exec(seg);

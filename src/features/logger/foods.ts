@@ -55,7 +55,91 @@ export const FOODS: Food[] = [
   per100("tofu", "Tofu", ["tofu"], 8, 76),
   per100("peanuts", "Peanuts", ["peanuts", "peanut", "moongphali"], 26, 567),
   per100("roasted-chana", "Roasted chana", ["roasted chana", "bhuna chana"], 20, 370),
+  // Regional dishes, by state/cuisine. Rough per-serving estimates.
+  f("poha", "Poha", ["poha", "pohe", "पोहा"], "katori", 150, 4, 190), // Maharashtra / MP
+  f("upma", "Upma", ["upma", "uppittu", "उपमा"], "katori", 150, 5, 210), // South
+  f("khichdi", "Khichdi", ["khichdi", "khichri", "खिचड़ी"], "katori", 200, 8, 230),
+  f("besan-chilla", "Besan chilla", ["besan chilla", "besan cheela", "chilla", "cheela", "बेसन चीला"], "chilla", 70, 6, 130),
+  f("moong-chilla", "Moong dal chilla", ["moong chilla", "moong dal chilla", "pesarattu"], "chilla", 80, 7, 120), // Andhra
+  f("uttapam", "Uttapam", ["uttapam", "uthappam"], "uttapam", 120, 5, 190), // Tamil Nadu / Karnataka
+  f("appam", "Appam", ["appam", "aappam"], "appam", 60, 2, 120), // Kerala
+  f("puttu-kadala", "Puttu with kadala curry", ["puttu", "kadala curry", "puttu kadala"], "plate", 250, 11, 330), // Kerala
+  f("idiyappam", "Idiyappam", ["idiyappam", "string hopper", "noolputtu"], "piece", 40, 1.5, 70),
+  f("sundal", "Sundal", ["sundal", "chana sundal"], "katori", 100, 9, 150), // Tamil Nadu
+  f("rasam", "Rasam", ["rasam", "saaru"], "katori", 150, 1.5, 40),
+  f("avial", "Avial", ["avial", "aviyal"], "katori", 150, 3, 150),
+  f("thepla", "Thepla", ["thepla", "methi thepla", "थेपला"], "thepla", 50, 3.5, 120), // Gujarat
+  f("dhokla", "Dhokla", ["dhokla", "khaman", "ढोकला"], "piece", 40, 3, 75), // Gujarat
+  f("khandvi", "Khandvi", ["khandvi"], "piece", 20, 1.5, 40),
+  f("kadhi", "Kadhi", ["kadhi", "kadi", "कढ़ी"], "katori", 150, 4, 130),
+  f("misal", "Misal", ["misal", "misal pav", "usal", "मिसल"], "plate", 250, 14, 350), // Maharashtra
+  f("sattu", "Sattu drink", ["sattu", "sattu sharbat", "सत्तू"], "glass", 250, 8, 140), // Bihar / UP
+  f("litti", "Litti chokha", ["litti", "litti chokha", "लिट्टी"], "litti", 100, 7, 240), // Bihar
+  f("egg-bhurji", "Egg bhurji", ["egg bhurji", "anda bhurji", "अंडा भुर्जी"], "egg", 60, 6.5, 110),
+  f("egg-curry", "Egg curry", ["egg curry", "anda curry", "अंडा करी"], "egg", 100, 8, 170),
+  f("omelette", "Omelette", ["omelette", "omelet", "ऑमलेट"], "egg", 60, 6.5, 100),
+  f("chicken-curry", "Chicken curry", ["chicken curry", "murgh curry", "kozhi curry"], "katori", 150, 20, 250),
+  f("tandoori-chicken", "Tandoori chicken", ["tandoori chicken", "chicken tikka", "tikka"], "piece", 100, 24, 190),
+  f("biryani", "Chicken biryani", ["biryani", "chicken biryani", "बिरयानी"], "plate", 300, 22, 480),
+  f("fish-curry", "Fish curry", ["fish curry", "machher jhol", "meen curry", "meen kuzhambu", "macher jhol"], "katori", 150, 18, 200), // Bengal / Kerala
+  f("prawn-curry", "Prawn curry", ["prawn curry", "prawns", "prawn", "shrimp", "chingri"], "katori", 150, 20, 190),
+  per100("mutton", "Mutton", ["mutton", "lamb", "gosht", "मटन"], 25, 230),
+  f("palak-paneer", "Palak paneer", ["palak paneer", "saag paneer", "पालक पनीर"], "katori", 150, 11, 250), // Punjab
+  f("sarson-saag", "Sarson da saag", ["sarson da saag", "sarson saag", "saag"], "katori", 150, 5, 140), // Punjab
+  f("matar-paneer", "Matar paneer", ["matar paneer", "mutter paneer", "मटर पनीर"], "katori", 150, 10, 240),
+  f("kadai-paneer", "Paneer curry", ["kadai paneer", "paneer butter masala", "paneer curry", "shahi paneer", "paneer masala"], "katori", 150, 11, 290),
+  f("paneer-tikka", "Paneer tikka", ["paneer tikka"], "piece", 25, 4.5, 70),
+  f("rajma-chawal", "Rajma chawal", ["rajma chawal", "राजमा चावल"], "plate", 350, 15, 420),
+  f("chole-bhature", "Chole bhature", ["chole bhature", "छोले भटूरे"], "plate", 300, 15, 620),
+  f("dal-makhani", "Dal makhani", ["dal makhani", "दाल मखनी"], "katori", 150, 8, 220),
+  f("tadka-dal", "Tadka dal", ["tadka dal", "dal tadka", "dal fry", "तड़का दाल"], "katori", 150, 7, 160),
+  f("masoor", "Masoor dal", ["masoor dal", "masoor", "मसूर दाल"], "katori", 150, 9, 150),
+  f("toor", "Toor dal", ["toor dal", "arhar dal", "tuvar dal", "तूर दाल", "अरहर दाल"], "katori", 150, 8, 150),
+  f("lobia", "Lobia", ["lobia", "black eyed peas", "chawli", "raungi"], "katori", 150, 8, 150),
+  f("pongal", "Ven pongal", ["pongal", "ven pongal"], "katori", 200, 7, 250),
+  f("curd-rice", "Curd rice", ["curd rice", "thayir sadam", "daddojanam"], "katori", 200, 6, 230),
+  f("lassi", "Lassi", ["lassi", "लस्सी"], "glass", 250, 8, 190),
+  f("raita", "Raita", ["raita", "रायता"], "katori", 100, 3.5, 65),
+  f("oats", "Oats (cooked)", ["oats", "oatmeal", "ओट्स", "daliya", "dalia"], "katori", 200, 6, 170),
+  f("makhana", "Makhana", ["makhana", "fox nuts", "phool makhana", "मखाना"], "g", 30, 4, 100, 30),
+  f("almonds", "Almonds", ["almonds", "almond", "badam", "बादाम"], "g", 30, 6.5, 175, 30),
+  f("protein-bar", "Protein bar", ["protein bar"], "bar", 60, 20, 220),
+  f("tofu-bhurji", "Tofu bhurji", ["tofu bhurji"], "katori", 120, 11, 160),
+  f("soya-chunks-curry", "Soya chunk curry", ["soya curry", "soya chunk curry", "meal maker curry"], "katori", 150, 15, 220),
+  f("tur-roti", "Missi roti", ["missi roti", "besan roti", "makki di roti", "makki roti", "bajra roti", "jowar roti", "bhakri", "ragi roti"], "roti", 50, 4, 120),
+  f("naan", "Naan", ["naan", "kulcha", "नान"], "naan", 90, 8, 260),
+  f("chapati-ghee", "Ghee roti", ["ghee roti", "ghee phulka"], "roti", 45, 3.2, 140),
 ];
+
+/** Hindi (Devanagari) and regional names for the starter foods, so voice and typing work in either script. */
+const EXTRA_ALIASES: Record<string, string[]> = {
+  roti: ["रोटी", "फुल्का", "चपाती", "chapathi"],
+  paratha: ["पराठा", "parota", "porotta"],
+  rice: ["चावल", "bhaat", "sadam", "annam", "choru"],
+  dal: ["दाल", "dhal", "pappu", "paruppu", "varan"],
+  urad: ["उड़द दाल", "ulundu"],
+  moong: ["मूंग दाल", "pasi paruppu"],
+  rajma: ["राजमा"],
+  chole: ["छोले", "chickpea curry"],
+  sambar: ["सांभर", "sambhar"],
+  paneer: ["पनीर", "cottage cheese"],
+  "paneer-bhurji": ["पनीर भुर्जी"],
+  curd: ["दही", "thayir", "perugu", "mosaru"],
+  chaas: ["छाछ", "mattha", "moru", "majjiga"],
+  egg: ["अंडा", "अंडे", "mutta", "guddu"],
+  chicken: ["चिकन", "murgh", "kozhi"],
+  fish: ["मछली", "machhli", "maach", "meen", "macher"],
+  whey: ["व्हे प्रोटीन", "protein shake"],
+  milk: ["दूध", "paal", "paalu"],
+  sprouts: ["अंकुरित", "ankurit", "moong sprouts"],
+  soya: ["सोया चंक्स"],
+  idli: ["इडली"],
+  dosa: ["डोसा", "dose", "dosai"],
+  tofu: ["टोफू"],
+  peanuts: ["मूंगफली", "shengdana", "verkadalai"],
+};
+for (const food of FOODS) food.aliases.push(...(EXTRA_ALIASES[food.key] ?? []));
+
 
 /** Entry for `factor` base servings of `food` at 1x portion. */
 export function makeEntry(food: Food, factor = 1, source: FoodEntry["source"] = "manual") {

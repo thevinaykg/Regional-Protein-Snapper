@@ -14,6 +14,16 @@ import type { FoodEntry } from "@/features/logger/types";
 import { AI_DAILY_LIMIT } from "@/features/logger/aiTypes";
 import { getAiUsed, markAiExhausted, recordAiUse, timeUntilReset, useAiQuota } from "@/features/logger/aiQuota";
 import { InstallBanner } from "@/components/InstallBanner";
+import { BarcodeSheet } from "@/features/logger/BarcodeSheet";
+import { groupMeals, nudgeFor, orderUsualMeals, recentDistinct, suggestUsualMeal, type LoggedMeal } from "@/features/logger/suggest";
+import { bestStreak, recentDays, weekSummary } from "@/features/insights/stats";
+import { WeekCard } from "@/features/insights/WeekCard";
+import { InsightsSheet } from "@/features/insights/InsightsSheet";
+import { GoalSheet } from "@/features/insights/GoalSheet";
+import { lastNDayKeys } from "@/lib/date";
+import { LogAgain } from "./LogAgain";
+import { ManageMealsSheet } from "./ManageMealsSheet";
+import { NudgeCard } from "./NudgeCard";
 import { AiLimitSheet } from "./AiLimitSheet";
 import { AnalyzingCard } from "./AnalyzingCard";
 import { HeroCard } from "./HeroCard";
@@ -60,7 +70,21 @@ export function Dashboard() {
   const entries = (ready && logs[today]) || EMPTY;
   const goal = useProteinStore((s) => s.proteinTarget);
   const usualMeals = useProteinStore((s) => s.usualMeals);
-  const { addEntries, removeEntry, setPortion, pinUsualMeal, logUsualMeal } = useProteinStore.getState();
+  const profile = useProteinStore((s) => s.profile);
+  const { addEntries, removeEntry, setPortion, pinUsualMeal, logUsualMeal, unpinUsualMeal, updateUsualMeal, reorderUsualMeals, setProteinTarget, setProfile } =
+    useProteinStore.getState();
+
+  const [insightsOpen, setInsightsOpen] = useState(false);
+  const [goalOpen, setGoalOpen] = useState(false);
+  const [manageOpen, setManageOpen] = useState(false);
+  const [barcodeOpen, setBarcodeOpen] = useState(false);
+  const [dismissedNudge, setDismissedNudge] = useState("");
+  // Re-evaluate time-of-day suggestions every few minutes while the app stays open.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(new Date()), 5 * 60_000);
+    return () => window.clearInterval(t);
+  }, []);
 
   const [openIds, setOpenIds] = useState<string[]>([]);
   const openEntries = openIds.map((id) => entries.find((e) => e.id === id)).filter((e): e is FoodEntry => !!e);
@@ -95,6 +119,30 @@ export function Dashboard() {
   const totals = useMemo(() => totalsOf(entries), [entries]);
   const macros = useMemo(() => macroTotals(entries), [entries]);
   const streak = useMemo(() => (ready ? proteinStreak(logs, goal) : 0), [ready, logs, goal]);
+
+  const week = useMemo(() => weekSummary(logs, goal, now), [logs, goal, now]);
+  const heat = useMemo(() => recentDays(logs, goal, 35, now), [logs, goal, now]);
+  const best = useMemo(() => bestStreak(logs, goal), [logs, goal]);
+  const suggested = useMemo(() => (ready ? suggestUsualMeal(usualMeals, logs, now) : null), [ready, usualMeals, logs, now]);
+  const orderedMeals = useMemo(() => orderUsualMeals(usualMeals, suggested), [usualMeals, suggested]);
+  const yesterday = useMemo(() => (ready ? groupMeals(logs[lastNDayKeys(2, now)[0]] ?? []) : []), [ready, logs, now]);
+  const recent = useMemo(() => (ready ? recentDistinct(logs, usualMeals, 8, now) : []), [ready, logs, usualMeals, now]);
+  const nudge = useMemo(() => {
+    if (!ready) return null;
+    const n = nudgeFor(entries, goal, now);
+    return n && n.title + n.kind !== dismissedNudge ? n : null;
+  }, [ready, entries, goal, now, dismissedNudge]);
+
+  const logAgain = (m: LoggedMeal) => {
+    const created = addEntries(
+      m.items.map(({ id, loggedAt, source, ...rest }) => {
+        void id; void loggedAt; void source;
+        return { ...rest, source: "usual" as const };
+      }),
+      today,
+    );
+    show(`${m.label} again · +${Math.round(created.reduce((s, e) => s + e.protein, 0))}g protein`);
+  };
 
   const summary = (list: Array<{ protein: number }>) =>
     `Logged +${Math.round(list.reduce((s, e) => s + e.protein, 0))}g protein`;
@@ -223,10 +271,14 @@ export function Dashboard() {
         {ready && (
           <div className="flex shrink-0 items-center gap-1.5">
             {streak > 0 && (
-              <p className="inline-flex h-8 items-center gap-1 rounded-full border border-orange-300/55 bg-orange-400/10 px-2.5 font-round text-[13px] font-bold text-orange-200">
+              <button
+                type="button"
+                onClick={() => setInsightsOpen(true)}
+                aria-label={`${streak}-day streak. Open insights.`}
+                className="inline-flex h-11 items-center gap-1 rounded-full px-2.5 font-round text-[13px] font-bold text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
                 <span aria-hidden>🔥</span>
                 {streak}-day streak
-              </p>
+              </button>
             )}
             <p
               className={
@@ -244,20 +296,42 @@ export function Dashboard() {
       <div className="space-y-6">
         <HeroCard protein={totals.protein} goal={goal} calories={totals.calories} macros={macros} empty={entries.length === 0} />
 
+        <NudgeCard
+          nudge={nudge}
+          onDismiss={() => nudge && setDismissedNudge(nudge.title + nudge.kind)}
+          onAdd={(n) => {
+            if (!n.suggestion) return;
+            const created = addEntries([n.suggestion.entry], today);
+            show(summary(created));
+          }}
+        />
+
         <AnimatePresence>
           {pending && <AnalyzingCard key="analyzing" previewUrl={pending.previewUrl} label={pending.label} />}
         </AnimatePresence>
 
         <section aria-labelledby="usual-h">
-          <h2 id="usual-h" className="px-1 font-round text-[22px] font-bold track-title">Usual meals</h2>
+          <div className="flex items-center justify-between px-1">
+            <h2 id="usual-h" className="font-round text-[22px] font-bold track-title">Usual meals</h2>
+            <button
+              type="button"
+              onClick={() => setManageOpen(true)}
+              className="inline-flex h-11 items-center px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft rounded-full"
+            >
+              Manage
+            </button>
+          </div>
           <UsualMealChips
-            meals={usualMeals}
+            meals={orderedMeals}
+            suggestedId={suggested?.id}
             onLog={(meal) => {
               const created = logUsualMeal(meal.id, today);
               show(`${meal.name} · ${summary(created).replace("Logged ", "")}`);
             }}
           />
         </section>
+
+        {ready && <LogAgain meals={yesterday} onLog={logAgain} />}
 
         {ready && (
           <MealTimeline
@@ -266,6 +340,8 @@ export function Dashboard() {
             onDelete={(id) => removeEntry(today, id)}
           />
         )}
+
+        {ready && <WeekCard days={week.days} target={goal} streak={streak} today={today} onOpen={() => setInsightsOpen(true)} />}
       </div>
 
       <SnapScreen photoUrl={snap?.url ?? null} phase={snap?.phase ?? "parsing"} items={snap?.items ?? []} confidence={snap?.confidence} onContinue={() => revealRef.current?.()} />
@@ -324,8 +400,65 @@ export function Dashboard() {
         }}
       />
 
+      <InsightsSheet
+        open={insightsOpen}
+        onClose={() => setInsightsOpen(false)}
+        heat={heat}
+        week={week}
+        target={goal}
+        streak={streak}
+        best={best}
+        today={today}
+        onGoal={() => {
+          setInsightsOpen(false);
+          window.setTimeout(() => setGoalOpen(true), 250);
+        }}
+      />
+      <GoalSheet
+        open={goalOpen}
+        onClose={() => setGoalOpen(false)}
+        weightKg={profile.weightKg}
+        goal={profile.goal}
+        current={goal}
+        onApply={({ grams, weightKg, goal: kind }) => {
+          setProteinTarget(grams);
+          setProfile({ weightKg, goal: kind });
+          setGoalOpen(false);
+          show(`Daily goal set to ${grams}g`);
+        }}
+      />
+      <ManageMealsSheet
+        open={manageOpen}
+        onClose={() => setManageOpen(false)}
+        meals={usualMeals}
+        recent={recent}
+        onReorder={reorderUsualMeals}
+        onUpdate={updateUsualMeal}
+        onRemove={unpinUsualMeal}
+        onPin={(m) => {
+          pinUsualMeal(m);
+          show(`Pinned ${m.name}`);
+        }}
+        onToast={show}
+      />
+      <BarcodeSheet
+        open={barcodeOpen}
+        onClose={() => setBarcodeOpen(false)}
+        onLog={(entry) => {
+          const [created] = addEntries([entry], today);
+          setBarcodeOpen(false);
+          show(summary([created]));
+        }}
+      />
+
       <Toast toast={toast} />
-      <QuickLogDock onText={onText} onPhoto={onPhoto} busy={!!pending} />
+      <QuickLogDock
+        onText={onText}
+        onPhoto={onPhoto}
+        busy={!!pending}
+        onScan={() => setBarcodeOpen(true)}
+        onVoiceError={(m) => show(m, "warn")}
+      />
     </main>
   );
 }

@@ -3,18 +3,29 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CameraIcon, GlassButton, SendIcon, springs } from "@/components/glass";
+import { BarcodeIcon, MicIcon } from "@/components/FeatureIcons";
+import { useSpeech } from "./useSpeech";
 
 export interface QuickLogDockProps {
   onText: (text: string) => void;
   onPhoto: (file: File) => void;
   /** An analysis is running: disable inputs so requests don't stack. */
   busy?: boolean;
+  /** Open the barcode scanner. */
+  onScan?: () => void;
+  /** Voice problems (blocked mic, offline) are surfaced by the parent as a toast. */
+  onVoiceError?: (message: string) => void;
 }
 
 /** Floating neu dock: [camera] [quick text input]. Camera opens the phone camera directly. */
-export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProps) {
+export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceError }: QuickLogDockProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
+
+  const speech = useSpeech({
+    onFinal: (t) => onText(t),
+    onError: (m) => onVoiceError?.(m),
+  });
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -63,9 +74,10 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
         </GlassButton>
 
         <input
-          value={text}
+          value={speech.listening ? speech.transcript : text}
+          readOnly={speech.listening}
           onChange={(e) => setText(e.target.value)}
-          placeholder="2 phulkas, 1 katori dal..."
+          placeholder={speech.listening ? "Listening… say what you ate" : "2 phulkas, 1 katori dal..."}
           id="quick-text"
           aria-label="Quick text log"
           enterKeyHint="send"
@@ -76,21 +88,63 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
           className="h-12 min-w-0 flex-1 bg-transparent pl-2 pr-1 text-ink outline-none placeholder:text-mute"
         />
 
-        <AnimatePresence initial={false}>
-          {text.trim() && (
+        {onScan && !text.trim() && !speech.listening && (
+          <GlassButton
+            variant="ghost"
+            size="icon"
+            aria-label="Scan a barcode"
+            disabled={busy}
+            onClick={onScan}
+            className="size-11 shrink-0"
+          >
+            <BarcodeIcon className="size-6" />
+          </GlassButton>
+        )}
+
+        <AnimatePresence initial={false} mode="popLayout">
+          {text.trim() && !speech.listening ? (
             <motion.div
               key="send"
-              initial={{ width: 0, opacity: 0, scale: 0.6 }}
-              animate={{ width: 44, opacity: 1, scale: 1 }}
-              exit={{ width: 0, opacity: 0, scale: 0.6 }}
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
               transition={springs.snappy}
-              className="shrink-0 overflow-visible"
+              className="shrink-0"
             >
               <GlassButton type="submit" variant="primary" size="icon" aria-label="Log it" disabled={busy} className="size-11">
                 <SendIcon className="size-5" />
               </GlassButton>
             </motion.div>
-          )}
+          ) : speech.supported ? (
+            <motion.div
+              key="mic"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
+              transition={springs.snappy}
+              className="relative shrink-0"
+            >
+              {speech.listening && (
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-0 rounded-full bg-protein-soft/40"
+                  animate={{ scale: [1, 1.55], opacity: [0.7, 0] }}
+                  transition={{ duration: 1.2, repeat: Infinity, ease: "easeOut" }}
+                />
+              )}
+              <GlassButton
+                variant={speech.listening ? "primary" : "glass"}
+                size="icon"
+                aria-label={speech.listening ? "Stop listening" : "Log by voice"}
+                aria-pressed={speech.listening}
+                disabled={busy}
+                onClick={() => (speech.listening ? speech.stop() : speech.start())}
+                className="relative size-11"
+              >
+                <MicIcon className="size-5" />
+              </GlassButton>
+            </motion.div>
+          ) : null}
         </AnimatePresence>
       </motion.form>
     </nav>

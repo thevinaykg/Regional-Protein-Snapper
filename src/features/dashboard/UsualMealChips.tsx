@@ -6,9 +6,12 @@ import { foodGlyph } from "./glyph";
 
 export function UsualMealChips({
   meals,
+  suggestedId,
   onLog,
 }: {
   meals: UsualMeal[];
+  /** The meal most likely wanted right now; it leads the row with a badge. */
+  suggestedId?: string;
   onLog: (meal: UsualMeal) => void;
 }) {
   if (meals.length === 0) {
@@ -28,6 +31,9 @@ export function UsualMealChips({
             <span aria-hidden className="text-[30px] leading-none">
               {foodGlyph(`${meal.name} ${meal.items[0]?.name ?? ""}`)}
             </span>
+            {meal.id === suggestedId && (
+              <span className="-mb-0.5 rounded-full bg-protein-soft/15 px-2 text-[10px] font-bold uppercase tracking-wide text-protein">Now</span>
+            )}
             <span className="mt-1 line-clamp-2 min-h-[2.1em] text-[13px] font-semibold leading-tight">{meal.name}</span>
             <span className="font-round text-[13px] font-bold text-protein tnum">{protein}g</span>
           </GlassChip>
