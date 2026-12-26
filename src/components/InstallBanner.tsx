@@ -81,19 +81,17 @@ export function InstallBanner() {
           key="a2hs"
           role="region"
           aria-label="Install ProteinSnap"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
+          initial={{ height: 0, opacity: 0, overflow: "hidden" }}
+          animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
+          exit={{ height: 0, opacity: 0, overflow: "hidden" }}
           transition={springs.smooth}
-          className="overflow-hidden"
         >
-          <div className="relative mb-4 mt-3 flex items-center gap-3 overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-2 pl-3 backdrop-blur-2xl shadow-glass">
-            <span aria-hidden className="glass-sheen pointer-events-none absolute inset-0 rounded-[inherit]" />
+          <div className="glass glass-chrome mb-4 mt-3 flex items-center gap-3 rounded-3xl p-2 pl-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-192.png" alt="" className="relative size-10 shrink-0 rounded-xl" />
             <div className="relative min-w-0 flex-1">
-              <p className="text-sm font-semibold leading-tight">Install ProteinSnap</p>
-              <p className="mt-0.5 text-xs leading-snug text-white/60">
+              <p className="font-round text-[15px] font-bold leading-tight">Install ProteinSnap</p>
+              <p className="mt-0.5 text-[13px] leading-snug text-white/75">
                 {mode === "ios" ? (
                   <>
                     Tap <ShareIcon className="-mt-0.5 inline size-4 align-middle" aria-label="Share" /> then
@@ -113,7 +111,7 @@ export function InstallBanner() {
               type="button"
               onClick={dismiss}
               aria-label="Dismiss"
-              className="relative grid size-11 shrink-0 place-items-center rounded-full text-white/60 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="relative grid size-11 shrink-0 place-items-center rounded-full text-white/70 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <CloseIcon className="size-5" />
             </button>

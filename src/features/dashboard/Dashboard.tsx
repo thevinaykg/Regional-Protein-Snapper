@@ -165,16 +165,14 @@ export function Dashboard() {
       <InstallBanner />
       <header className="flex items-end justify-between gap-3 pb-4 pt-5">
         <div>
-          <p className="text-sm font-medium text-white/55">{ready ? dayLabel(today) : "\u00A0"}</p>
-          <h1 className="text-3xl font-semibold tracking-tight">ProteinSnap</h1>
+          <p className="text-[15px] font-medium text-white/70">{ready ? dayLabel(today) : "\u00A0"}</p>
+          <h1 className="font-round text-[30px] leading-tight font-bold track-display">ProteinSnap</h1>
         </div>
         {ready && (
           <p
             className={
-              "mb-1 shrink-0 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums " +
-              (quota.remaining === 0
-                ? "border-flame/40 bg-flame/15 text-flame"
-                : "border-white/20 bg-white/10 text-white/70")
+              "glass glass-clear mb-1 shrink-0 rounded-full px-3.5 py-1.5 font-round text-[13px] font-bold tnum " +
+              (quota.remaining === 0 ? "text-flame" : "text-white/85")
             }
             aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
           >
@@ -191,7 +189,7 @@ export function Dashboard() {
         </AnimatePresence>
 
         <section aria-labelledby="usual-h">
-          <h2 id="usual-h" className="text-lg font-semibold tracking-tight">Usual meals</h2>
+          <h2 id="usual-h" className="px-1 font-round text-[22px] font-bold track-title">Usual meals</h2>
           <UsualMealChips
             meals={usualMeals}
             onLog={(meal) => {

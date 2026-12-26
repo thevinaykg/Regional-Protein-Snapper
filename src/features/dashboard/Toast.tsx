@@ -39,10 +39,8 @@ export function Toast({ toast }: { toast: ToastMsg | null }) {
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={springs.snappy}
             className={
-              "rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-2xl shadow-glass " +
-              (toast.tone === "warn"
-                ? "border-flame/40 bg-flame/20 text-white"
-                : "border-white/25 bg-white/15 text-white")
+              "glass glass-thick rounded-full px-5 py-2.5 text-[15px] font-semibold " +
+              (toast.tone === "warn" ? "text-flame" : "text-white")
             }
           >
             {toast.text}

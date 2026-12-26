@@ -1,45 +1,41 @@
 @import "tailwindcss";
 
-/* ───────────── Design tokens ───────────── */
+/* ───────────── Design tokens ─────────────
+   Palette is taken from the thali: turmeric, chili, beetroot, spinach, on burnt-aubergine ink. */
 @theme {
-  --color-ink: #070716;
-  --color-ink-2: #0d0d26;
-  --color-protein: #5df0b6;
-  --color-protein-deep: #16b981;
-  --color-flame: #ff9f6b;
-  --color-iris: #8b7bff;
+  --color-ink: #10080d;
+  --color-ink-2: #1b0f17;
+  --color-cream: #fff3dc;
+  --color-protein: #ffc24b; /* turmeric: the one accent, used for protein everywhere */
+  --color-protein-deep: #f08a1c;
+  --color-flame: #ff7a59; /* chili: warnings */
+  --color-beet: #d1245f;
+  --color-spinach: #19b87a;
+  --color-done: #46e8a0; /* goal reached */
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  /* SF Pro Rounded where the platform has it (all Apple devices), plain system elsewhere. */
+  --font-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
+    sans-serif;
 
-  --radius-glass: 28px;
-  --radius-glass-sm: 20px;
+  --radius-glass: 30px;
+  --radius-glass-sm: 22px;
 
-  --shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.38),
-    inset 0 -1px 0 0 rgb(255 255 255 / 0.06),
-    inset 0 0 24px 0 rgb(255 255 255 / 0.05), 0 10px 40px -8px rgb(0 0 0 / 0.45);
-  --shadow-glass-pressed: inset 0 1px 0 0 rgb(255 255 255 / 0.2),
-    inset 0 2px 10px 0 rgb(0 0 0 / 0.25), 0 4px 16px -6px rgb(0 0 0 / 0.4);
-
-  --animate-drift-a: drift-a 28s ease-in-out infinite alternate;
-  --animate-drift-b: drift-b 34s ease-in-out infinite alternate;
-  --animate-drift-c: drift-c 40s ease-in-out infinite alternate;
+  --shadow-glass: var(--glass-shadow);
 
   --animate-shimmer: shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-drift-a: drift-a 36s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 44s ease-in-out infinite alternate;
+  --animate-drift-c: drift-c 52s ease-in-out infinite alternate;
 
   @keyframes shimmer {
     from { transform: translateX(-100%); }
     to { transform: translateX(100%); }
   }
-  @keyframes drift-a {
-    to { transform: translate3d(18vw, 10vh, 0) scale(1.15); }
-  }
-  @keyframes drift-b {
-    to { transform: translate3d(-16vw, -12vh, 0) scale(0.9); }
-  }
-  @keyframes drift-c {
-    to { transform: translate3d(-10vw, 14vh, 0) scale(1.2); }
-  }
+  @keyframes drift-a { to { transform: translate3d(14vw, 8vh, 0) scale(1.08); } }
+  @keyframes drift-b { to { transform: translate3d(-12vw, -10vh, 0) scale(0.94); } }
+  @keyframes drift-c { to { transform: translate3d(-8vw, 10vh, 0) scale(1.1); } }
 }
 
 /* ───────────── Safe-area utilities (iOS notch / home bar) ───────────── */
@@ -48,8 +44,7 @@
 @utility pl-safe { padding-left: env(safe-area-inset-left); }
 @utility pr-safe { padding-right: env(safe-area-inset-right); }
 @utility px-safe {
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 @utility p-safe {
   padding-top: env(safe-area-inset-top);
@@ -64,6 +59,26 @@
   /* Set by <ViewportVars/> while the on-screen keyboard is open (iOS Safari does not resize the layout viewport). */
   --kb-inset: 0px;
   --safe-bottom: env(safe-area-inset-bottom);
+
+  /* Liquid Glass material tokens. Components override these, never the utilities below. */
+  --glass-blur: 22px;
+  --glass-fill: linear-gradient(
+    158deg,
+    rgb(255 255 255 / 0.2) 0%,
+    rgb(255 255 255 / 0.07) 42%,
+    rgb(255 255 255 / 0.11) 100%
+  );
+  --glass-rim: linear-gradient(
+    140deg,
+    rgb(255 255 255 / 0.85) 0%,
+    rgb(255 255 255 / 0.18) 22%,
+    rgb(255 255 255 / 0.04) 50%,
+    rgb(255 255 255 / 0.16) 78%,
+    rgb(255 255 255 / 0.6) 100%
+  );
+  --glass-spec: radial-gradient(130% 70% at 18% -12%, rgb(255 255 255 / 0.34), transparent 58%);
+  --glass-shadow: inset 0 0 22px rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.18),
+    0 14px 34px -10px rgb(8 2 6 / 0.6);
 }
 
 html {
@@ -76,8 +91,9 @@ html {
 /* No body background: it would paint over the -z-10 mesh layer. */
 body {
   min-height: 100dvh;
-  color: rgb(255 255 255 / 0.95);
+  color: rgb(255 255 255 / 0.96);
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
@@ -99,35 +115,107 @@ select {
 }
 
 ::selection {
-  background: rgb(93 240 182 / 0.35);
+  background: rgb(255 194 75 / 0.35);
 }
 
-/* ───────────── Glass helpers ───────────── */
-/* Top-edge specular sheen used inside glass surfaces. */
-@utility glass-sheen {
-  background-image: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.22) 0%,
-    rgb(255 255 255 / 0.04) 28%,
-    transparent 55%
+/* Type helpers: rounded face, tracking tightens as size grows (never one fixed value). */
+@utility font-round { font-family: var(--font-round); }
+@utility track-display { letter-spacing: -0.035em; }
+@utility track-title { letter-spacing: -0.02em; }
+@utility track-body { letter-spacing: 0; }
+@utility track-small { letter-spacing: 0.01em; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+/* ───────────── Liquid Glass ─────────────
+   Clear fill + saturating blur so color from behind comes through, a gradient rim light
+   (bright where light would catch the edge: top-left and bottom-right), a top specular
+   bloom, and a soft contact shadow. */
+@utility glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
+  box-shadow: var(--glass-shadow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass-spec);
+    pointer-events: none;
+  }
+}
+/* Thicker slab: hero card, sheets. Heavier blur, deeper shadow, brighter bloom. */
+@utility glass-thick {
+  --glass-blur: 34px;
+  --glass-fill: linear-gradient(
+    158deg,
+    rgb(255 255 255 / 0.24) 0%,
+    rgb(255 255 255 / 0.09) 45%,
+    rgb(255 255 255 / 0.14) 100%
   );
+  --glass-shadow: inset 0 0 36px rgb(255 255 255 / 0.06), 0 2px 2px rgb(0 0 0 / 0.2),
+    0 28px 60px -16px rgb(8 2 6 / 0.7);
+}
+/* Small controls: lighter and clearer. */
+@utility glass-clear {
+  --glass-blur: 16px;
+  --glass-fill: linear-gradient(158deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  --glass-shadow: inset 0 0 12px rgb(255 255 255 / 0.04), 0 8px 20px -8px rgb(8 2 6 / 0.55);
+}
+/* Dark-leaning material for floating chrome that sits over busy content (the dock). */
+@utility glass-chrome {
+  --glass-blur: 28px;
+  --glass-fill: linear-gradient(
+    158deg,
+    rgb(40 22 32 / 0.62) 0%,
+    rgb(24 12 20 / 0.55) 100%
+  );
+}
+/* Turmeric-tinted glass: primary actions. */
+@utility glass-amber {
+  --glass-fill: linear-gradient(
+    158deg,
+    rgb(255 205 100 / 0.72) 0%,
+    rgb(246 150 40 / 0.5) 100%
+  );
+  --glass-spec: radial-gradient(130% 80% at 22% -14%, rgb(255 255 255 / 0.55), transparent 56%);
+  --glass-shadow: inset 0 0 18px rgb(255 235 190 / 0.2), 0 0 26px -6px rgb(255 170 50 / 0.55),
+    0 10px 22px -8px rgb(70 20 0 / 0.6);
+}
+/* Goal-reached glass. */
+@utility glass-done {
+  --glass-fill: linear-gradient(158deg, rgb(110 255 190 / 0.5), rgb(25 184 122 / 0.34));
+  --glass-shadow: inset 0 0 18px rgb(200 255 230 / 0.2), 0 0 28px -6px rgb(70 232 160 / 0.6),
+    0 10px 22px -8px rgb(0 40 20 / 0.6);
 }
 
 /* Liquid Glass shimmer: a soft specular band sweeping across a glass placeholder. */
 @utility glass-shimmer {
   position: relative;
   overflow: hidden;
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.09);
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      100deg,
-      transparent 20%,
-      rgb(255 255 255 / 0.28) 50%,
-      transparent 80%
-    );
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.3) 50%, transparent 80%);
     animation: var(--animate-shimmer);
   }
 }
@@ -137,11 +225,30 @@ select {
   &::-webkit-scrollbar { display: none; }
 }
 
+/* ───────────── Accessibility adaptations ───────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+/* Frostier, near-solid glass for people who ask for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-thick,
+  .glass-clear,
+  .glass-chrome,
+  .glass-amber,
+  .glass-done {
+    --glass-fill: linear-gradient(rgb(58 38 50 / 0.96), rgb(58 38 50 / 0.96));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --glass-rim: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.9));
   }
 }
