@@ -4,6 +4,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { toDayKey } from "@/lib/date";
 import type { DayKey, EntrySource, FoodEntry, UsualMeal } from "./types";
+import { scaleEntry } from "./portion";
+import { SEED_USUAL_MEALS } from "./foods";
 
 export const DEFAULT_PROTEIN_TARGET = 110;
 
@@ -26,6 +28,8 @@ interface ProteinState {
   addEntries: (entries: NewEntry[], day?: DayKey) => FoodEntry[];
   updateEntry: (day: DayKey, id: string, patch: Partial<Omit<FoodEntry, "id">>) => void;
   removeEntry: (day: DayKey, id: string) => void;
+  /** Portion Tweaker: rescale an entry from its 1x base (0.5x, 1x, 1.5x, 2x). */
+  setPortion: (day: DayKey, id: string, multiplier: number) => void;
 
   pinUsualMeal: (meal: Omit<UsualMeal, "id">) => UsualMeal;
   unpinUsualMeal: (id: string) => void;
@@ -39,7 +43,7 @@ export const useProteinStore = create<ProteinState>()(
   persist(
     (set, get) => ({
       logs: {},
-      usualMeals: [],
+      usualMeals: SEED_USUAL_MEALS,
       proteinTarget: DEFAULT_PROTEIN_TARGET,
 
       addEntry: (entry, day = toDayKey()) => get().addEntries([entry], day)[0],
@@ -67,6 +71,14 @@ export const useProteinStore = create<ProteinState>()(
       removeEntry: (day, id) =>
         set((s) => ({
           logs: { ...s.logs, [day]: (s.logs[day] ?? []).filter((e) => e.id !== id) },
+        })),
+
+      setPortion: (day, id, multiplier) =>
+        set((s) => ({
+          logs: {
+            ...s.logs,
+            [day]: (s.logs[day] ?? []).map((e) => (e.id === id ? scaleEntry(e, multiplier) : e)),
+          },
         })),
 
       pinUsualMeal: (meal) => {

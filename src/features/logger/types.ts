@@ -6,8 +6,12 @@ export interface FoodEntry {
   /** Quantity in `unit`s (e.g. 2 rotis, 1.5 katori). */
   qty: number;
   unit: string;
-  protein: number; // grams, total for this entry
-  calories: number; // kcal, total for this entry
+  protein: number; // grams, total for this entry (already scaled by `portion`)
+  calories: number; // kcal, total for this entry (already scaled by `portion`)
+  /** The entry at 1x. The Portion Tweaker scales from this so repeated tweaks never drift. */
+  base?: { qty: number; protein: number; calories: number };
+  /** Current portion multiplier (0.5, 1, 1.5, 2). Defaults to 1. */
+  portion?: number;
   source: EntrySource;
   loggedAt: string; // ISO timestamp
 }

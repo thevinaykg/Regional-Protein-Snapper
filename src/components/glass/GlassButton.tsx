@@ -68,7 +68,8 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
         "disabled:pointer-events-none disabled:opacity-40",
         variantClass[variant],
         sizeClass[size],
-        active && "bg-white/25 border-white/40",
+        active && variant !== "primary" && "bg-white/25 border-white/40",
+        active && variant === "primary" && "bg-protein/40 border-protein/70",
         className,
       )}
       {...rest}

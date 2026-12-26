@@ -33,8 +33,14 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 ## State
 `useProteinStore` persists `{ logs: Record<YYYY-MM-DD, FoodEntry[]>, usualMeals, proteinTarget }` under `proteinsnap:v1`. Hydration is manual (`skipHydration` + `StoreHydrator`) to avoid SSR mismatches. Gate UI on `useStoreHydrated()`. Daily keys use the user's local day. Calories and protein are stored per entry as totals, so the Portion Tweaker can recompute on-device by scaling from the entry's base values.
 
+## Home dashboard (done)
+`features/dashboard/Dashboard.tsx` composes HeroCard (ProteinRing), UsualMealChips, MealTimeline (swipe-left or tap to delete, tap row for PortionSheet) and `features/logger/QuickLogDock` (camera `<input capture="environment">` + quick text).
+- Quick text is parsed on-device by `logger/parse.ts` against the starter table in `logger/foods.ts` (rough per-serving estimates). Unknown items are reported, not guessed.
+- Snap currently opens a sheet with the photo and asks what is on the plate; AI estimation plugs in there later.
+- Portion Tweaker scales from each entry's 1x `base` (`logger/portion.ts`), so 0.5x/1x/1.5x/2x never drift.
+
 ## Next up
-1. Dashboard: Protein Ring (animated ring using `springs.gentle`), hero card, remaining badge
-2. Logger: Snap + Quick-Text/Voice, Portion Tweaker sheet, regional food table
-3. Usual Meals chips, 7-day streak chart
+1. 7-day streak chart/heatmap and weekly trends
+2. AI photo parsing behind the Snap sheet, voice input
+3. Usual Meals management (unpin/reorder)
 4. RevenueCat paywall (3 AI parses/day free)

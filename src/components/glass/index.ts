@@ -6,6 +6,8 @@ export { GlassBottomSheet } from "./GlassBottomSheet";
 export type { GlassBottomSheetProps } from "./GlassBottomSheet";
 export { LiquidNavBar } from "./LiquidNavBar";
 export type { LiquidNavBarProps, LiquidNavItem } from "./LiquidNavBar";
+export { GlassChip } from "./GlassChip";
+export { AnimatedNumber } from "./AnimatedNumber";
 export { MeshBackground } from "./MeshBackground";
 export { springs } from "./springs";
 export * from "./icons";
