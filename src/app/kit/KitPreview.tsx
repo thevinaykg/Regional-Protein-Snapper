@@ -28,7 +28,7 @@ export function KitPreview() {
       <h1 className="pt-6 text-3xl font-semibold tracking-tight">Glass kit</h1>
 
       <GlassCard>
-        <p className="text-sm text-white/60">GlassCard · default</p>
+        <p className="text-sm text-white/60">GlassCard, default</p>
         <p className="mt-1 text-5xl font-semibold tabular-nums">
           62<span className="text-white/50">g / 110g</span>
         </p>

@@ -17,25 +17,25 @@ export function HeroCard({ protein, goal, calories, streak }: HeroCardProps) {
   const done = remaining === 0;
 
   return (
-    <GlassCard variant="strong" padding="md" className="flex flex-col items-center gap-4">
+    <GlassCard variant="strong" padding="md" className="flex flex-col items-center gap-5 rounded-[36px] pt-6">
       <ProteinRing current={protein} goal={goal} />
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={done ? "done" : "left"}
-          initial={{ opacity: 0, y: 8, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.9 }}
+          initial={{ opacity: 0, y: 8, scale: 0.9, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -8, scale: 0.92, filter: "blur(6px)" }}
           transition={springs.snappy}
           className={
             done
-              ? "inline-flex items-center gap-1.5 rounded-full border border-protein/50 bg-protein/25 px-4 py-1.5 text-sm font-semibold shadow-[0_0_24px_-4px_rgb(93_240_182/0.6)]"
-              : "inline-flex items-center rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-sm font-semibold"
+              ? "glass glass-done inline-flex h-11 items-center gap-1.5 rounded-full px-5 font-round text-[17px] font-bold"
+              : "glass glass-amber inline-flex h-11 items-center rounded-full px-5 font-round text-[17px] font-bold"
           }
         >
           {done ? (
             <>
-              <CheckIcon className="size-4" /> Goal hit
+              <CheckIcon className="size-5" /> Goal reached
             </>
           ) : (
             <>
@@ -45,16 +45,20 @@ export function HeroCard({ protein, goal, calories, streak }: HeroCardProps) {
         </motion.div>
       </AnimatePresence>
 
-      <div className="flex w-full items-center justify-center gap-6 text-sm text-white/60">
-        <span>
-          <AnimatedNumber value={calories} className="font-semibold text-white" /> kcal
-        </span>
+      <dl className="flex w-full items-stretch justify-center gap-8 text-center">
+        <div>
+          <dd className="font-round text-xl font-bold track-title tnum">
+            <AnimatedNumber value={calories} />
+          </dd>
+          <dt className="text-[13px] font-medium text-white/70">kcal today</dt>
+        </div>
         {streak > 0 && (
-          <span>
-            <span className="font-semibold text-white">{streak}</span> day streak
-          </span>
+          <div>
+            <dd className="font-round text-xl font-bold track-title tnum">{streak}</dd>
+            <dt className="text-[13px] font-medium text-white/70">day streak</dt>
+          </div>
         )}
-      </div>
+      </dl>
     </GlassCard>
   );
 }

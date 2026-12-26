@@ -9,9 +9,9 @@ export type GlassCardVariant = "default" | "strong" | "subtle";
 export type GlassCardPadding = "none" | "sm" | "md" | "lg";
 
 const variantClass: Record<GlassCardVariant, string> = {
-  default: "bg-white/10 border-white/20",
-  strong: "bg-white/[0.16] border-white/30",
-  subtle: "bg-white/[0.06] border-white/[0.12]",
+  default: "glass",
+  strong: "glass glass-thick",
+  subtle: "glass glass-clear",
 };
 
 const paddingClass: Record<GlassCardPadding, string> = {
@@ -55,8 +55,7 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
       transition={springs.smooth}
       whileTap={interactive ? { scale: 0.975 } : undefined}
       className={cn(
-        "relative isolate overflow-hidden rounded-glass border backdrop-blur-2xl backdrop-saturate-150",
-        "shadow-glass text-white",
+        "overflow-hidden rounded-glass text-white",
         variantClass[variant],
         paddingClass[padding],
         interactive && "cursor-pointer",
@@ -64,11 +63,6 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
       )}
       {...rest}
     >
-      {/* Specular sheen along the top edge */}
-      <span
-        aria-hidden
-        className="glass-sheen pointer-events-none absolute inset-0 -z-10 rounded-[inherit]"
-      />
       {children}
     </motion.div>
   );

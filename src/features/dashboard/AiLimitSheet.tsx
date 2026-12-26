@@ -25,9 +25,9 @@ export function AiLimitSheet({
         </p>
 
         <div className="space-y-3">
-          <div className="rounded-3xl border border-white/15 bg-white/[0.08] p-4">
-            <p className="font-semibold">Type it, instantly</p>
-            <p className="mt-1 text-sm text-white/60">
+          <div className="glass glass-clear rounded-3xl p-4">
+            <p className="font-round text-[17px] font-bold">Type it, instantly</p>
+            <p className="mt-1 text-sm text-white/75">
               The on-device parser is unlimited and works offline. Try &ldquo;2 rotis, 1 katori urad
               dal, curd&rdquo; or &ldquo;100g paneer bhurji&rdquo;.
             </p>
@@ -35,9 +35,9 @@ export function AiLimitSheet({
               Use quick text
             </GlassButton>
           </div>
-          <div className="rounded-3xl border border-white/15 bg-white/[0.08] p-4">
-            <p className="font-semibold">Tap a usual meal</p>
-            <p className="mt-1 text-sm text-white/60">
+          <div className="glass glass-clear rounded-3xl p-4">
+            <p className="font-round text-[17px] font-bold">Tap a usual meal</p>
+            <p className="mt-1 text-sm text-white/75">
               One tap logs your pinned meals. You can pin any logged meal from its detail sheet.
             </p>
             <GlassButton size="sm" className="mt-3" onClick={onUseUsual}>
@@ -46,7 +46,7 @@ export function AiLimitSheet({
           </div>
         </div>
 
-        <p className="text-xs text-white/45">Unlimited AI parsing is planned for Pro.</p>
+        <p className="text-[13px] text-white/65">Unlimited AI parsing is planned for Pro.</p>
       </div>
     </GlassBottomSheet>
   );

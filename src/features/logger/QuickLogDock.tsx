@@ -35,10 +35,8 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
         initial={{ y: 90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
-        className="pointer-events-auto relative isolate flex w-full max-w-md items-center gap-2 overflow-hidden rounded-full border border-white/25 bg-[rgb(22_18_52/0.6)] p-1.5 backdrop-blur-2xl backdrop-saturate-[1.8] shadow-[inset_0_1px_0_0_rgb(255_255_255/0.45),inset_0_-1px_0_0_rgb(255_255_255/0.06),0_16px_40px_-10px_rgb(0_0_0/0.55)]"
+        className="pointer-events-auto flex w-full max-w-md items-center gap-2.5"
       >
-        <span aria-hidden className="glass-sheen pointer-events-none absolute inset-0 -z-10 rounded-[inherit]" />
-
         <input
           ref={fileRef}
           type="file"
@@ -56,42 +54,45 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
           variant="primary"
           size="icon"
           aria-label="Snap a photo of your meal"
+          className="size-14"
           disabled={busy}
           onClick={() => fileRef.current?.click()}
         >
           <CameraIcon className="size-6" />
         </GlassButton>
 
-        <input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="e.g., 2 rotis, 1 katori urad dal, curd"
-          id="quick-text"
-          aria-label="Quick text log"
-          enterKeyHint="send"
-          autoCapitalize="none"
-          autoComplete="off"
-          autoCorrect="off"
-          maxLength={500}
-          className="h-12 min-w-0 flex-1 bg-transparent pl-1 pr-2 tracking-tight text-white outline-none placeholder:text-white/45"
-        />
+        <div className="glass glass-chrome flex h-14 min-w-0 flex-1 items-center rounded-full p-1.5 pl-4">
+          <input
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="e.g., 2 rotis, 1 katori urad dal, curd"
+            id="quick-text"
+            aria-label="Quick text log"
+            enterKeyHint="send"
+            autoCapitalize="none"
+            autoComplete="off"
+            autoCorrect="off"
+            maxLength={500}
+            className="h-full min-w-0 flex-1 bg-transparent pl-2 pr-2 text-white outline-none placeholder:text-white/60"
+          />
 
-        <AnimatePresence initial={false}>
-          {text.trim() && (
-            <motion.div
-              key="send"
-              initial={{ width: 0, opacity: 0, scale: 0.6 }}
-              animate={{ width: 48, opacity: 1, scale: 1 }}
-              exit={{ width: 0, opacity: 0, scale: 0.6 }}
-              transition={springs.snappy}
-              className="shrink-0 overflow-visible"
-            >
-              <GlassButton type="submit" variant="primary" size="icon" aria-label="Log it" disabled={busy}>
-                <SendIcon className="size-5" />
-              </GlassButton>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <AnimatePresence initial={false}>
+            {text.trim() && (
+              <motion.div
+                key="send"
+                initial={{ width: 0, opacity: 0, scale: 0.6 }}
+                animate={{ width: 44, opacity: 1, scale: 1 }}
+                exit={{ width: 0, opacity: 0, scale: 0.6 }}
+                transition={springs.snappy}
+                className="shrink-0 overflow-visible"
+              >
+                <GlassButton type="submit" variant="primary" size="icon" aria-label="Log it" disabled={busy} className="size-11">
+                  <SendIcon className="size-5" />
+                </GlassButton>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </motion.form>
     </nav>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { TrashIcon, GlassCard, springs } from "@/components/glass";
+import { TrashIcon, springs } from "@/components/glass";
+import { foodGlyph } from "./glyph";
 import { formatQty } from "@/features/logger/portion";
 import type { FoodEntry } from "@/features/logger/types";
 
@@ -30,11 +31,11 @@ export function MealRow({
   return (
     <motion.li
       layout
-      initial={{ opacity: 0, y: 14, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.18 } }}
       transition={springs.smooth}
-      className="relative list-none"
+      className="relative list-none not-first:before:absolute not-first:before:top-0 not-first:before:right-4 not-first:before:left-[76px] not-first:before:z-10 not-first:before:h-px not-first:before:bg-white/10 not-first:before:content-['']"
     >
       <motion.div
         style={{ opacity: deleteOpacity }}
@@ -44,7 +45,7 @@ export function MealRow({
           type="button"
           onClick={remove}
           aria-label={`Delete ${entry.name}`}
-          className="grid size-12 place-items-center rounded-full border border-red-300/40 bg-red-500/30 text-red-100 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="grid size-12 place-items-center rounded-full bg-flame text-[#2b0a02] shadow-[0_6px_16px_-4px_rgb(255_122_89/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           <TrashIcon />
         </button>
@@ -68,21 +69,30 @@ export function MealRow({
         tabIndex={0}
         aria-label={`${entry.name}, ${formatQty(entry.qty, entry.unit)}, ${entry.protein} grams protein. Open portion editor`}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
-        className="outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-glass"
+        className="relative outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
       >
-        <GlassCard padding="sm" static className="flex items-center justify-between gap-3 px-4 py-3.5">
-          <div className="min-w-0">
-            <p className="truncate text-base font-semibold leading-tight">{entry.name}</p>
-            <p className="mt-0.5 truncate text-xs text-white/55">
-              {time} · {formatQty(entry.qty, entry.unit)}
-              {entry.portion && entry.portion !== 1 ? ` · ${entry.portion}x` : ""}
+        <div className="flex items-center gap-3 px-4 py-3">
+          <span
+            aria-hidden
+            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/[0.09] text-[22px] shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]"
+          >
+            {foodGlyph(entry.name)}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[17px] font-semibold leading-tight track-body">{entry.name}</p>
+            <p className="mt-0.5 truncate text-[13px] text-white/70">
+              {formatQty(entry.qty, entry.unit)}
+              {entry.portion && entry.portion !== 1 ? ` at ${entry.portion}x` : ""}, {time}
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="text-lg font-semibold leading-tight tabular-nums text-protein">{entry.protein}g</p>
-            <p className="text-xs text-white/50 tabular-nums">{entry.calories} kcal</p>
+            <p className="font-round text-[22px] leading-tight font-bold track-title tnum text-protein">
+              {entry.protein}
+              <span className="text-[14px] font-semibold">g</span>
+            </p>
+            <p className="text-[13px] text-white/70 tnum">{entry.calories} kcal</p>
           </div>
-        </GlassCard>
+        </div>
       </motion.div>
     </motion.li>
   );

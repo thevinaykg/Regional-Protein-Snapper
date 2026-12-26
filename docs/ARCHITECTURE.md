@@ -58,3 +58,10 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 2. Voice input; enforce the free tier's 3 AI parses/day (RevenueCat)
 3. Usual Meals management (unpin/reorder)
 4. RevenueCat paywall (3 AI parses/day free)
+
+## Design system: Liquid Glass, "thali from above"
+
+- Material utilities live in `globals.css`: `glass` (fill, saturating blur, masked rim light, specular bloom, contact shadow), plus `glass-thick`, `glass-clear`, `glass-chrome`, `glass-amber`, `glass-done`. Weight encodes hierarchy: sheets and the hero are thick, chips and list groups are clear, the dock is chrome.
+- Palette: ink `#10080d`, cream `#fff3dc`, turmeric `#ffc24b` as the single accent (protein), chili for warnings, spinach/`done` green only for goal reached.
+- Type: system rounded (`font-round`) for headings and numerals, size-specific tracking (`track-display`, `track-title`).
+- Springs are defined once in `components/glass/springs.ts`. `MotionProvider` honors reduced motion; CSS handles reduced transparency and increased contrast.

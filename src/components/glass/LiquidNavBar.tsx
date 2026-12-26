@@ -35,16 +35,10 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
         className={cn(
-          "pointer-events-auto relative isolate flex w-full max-w-sm items-center justify-between gap-1 overflow-hidden rounded-full p-1.5",
-          "border border-white/25 bg-white/[0.12] backdrop-blur-2xl backdrop-saturate-[1.8]",
-          "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.45),inset_0_-1px_0_0_rgb(255_255_255/0.06),0_16px_40px_-10px_rgb(0_0_0/0.55)]",
+          "glass glass-chrome pointer-events-auto flex w-full max-w-sm items-center justify-between gap-1 overflow-hidden rounded-full p-1.5",
           className,
         )}
       >
-        <span
-          aria-hidden
-          className="glass-sheen pointer-events-none absolute inset-0 -z-10 rounded-[inherit]"
-        />
         {items.map((item) => {
           const active = item.id === activeId;
           return (
@@ -59,7 +53,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                 className={cn(
                   "relative flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-full outline-none",
                   "focus-visible:ring-2 focus-visible:ring-white/70",
-                  active ? "text-white" : "text-white/55",
+                  active ? "text-[#2b1400]" : "text-white/70",
                 )}
               >
                 {active && (
@@ -67,7 +61,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                     layoutId={`${lensId}-lens`}
                     transition={springs.bouncy}
                     aria-hidden
-                    className="absolute inset-0 rounded-full border border-white/30 bg-white/20 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.55),0_4px_14px_-4px_rgb(0_0_0/0.4)]"
+                    className="glass glass-amber absolute inset-0 rounded-full"
                   />
                 )}
                 <span className="relative">{item.icon}</span>
