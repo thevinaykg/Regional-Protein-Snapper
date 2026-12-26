@@ -27,7 +27,8 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
   return (
     <nav
       aria-label="Quick log"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+      style={{ bottom: "var(--kb-inset)" }}
+      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-4 pb-[max(0.75rem,var(--safe-bottom))]"
     >
       <motion.form
         onSubmit={submit}
@@ -65,6 +66,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false }: QuickLogDockProp
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="e.g., 2 rotis, 1 katori urad dal, curd"
+          id="quick-text"
           aria-label="Quick text log"
           enterKeyHint="send"
           autoCapitalize="none"

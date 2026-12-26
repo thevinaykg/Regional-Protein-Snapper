@@ -16,7 +16,7 @@ const variantClass: Record<GlassButtonVariant, string> = {
 };
 
 const sizeClass: Record<GlassButtonSize, string> = {
-  sm: "h-9 px-4 text-sm gap-1.5",
+  sm: "h-11 min-w-11 px-4 text-sm gap-1.5",
   md: "h-12 px-6 text-base gap-2",
   lg: "h-14 px-8 text-lg gap-2.5",
   icon: "size-12 p-0",

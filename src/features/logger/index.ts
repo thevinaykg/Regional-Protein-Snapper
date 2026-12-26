@@ -5,3 +5,4 @@ export * from "./portion";
 export { parseMeal, findFood } from "./parse";
 export { useDayKey } from "./useDayKey";
 export * from "./ai";
+export * from "./aiQuota";

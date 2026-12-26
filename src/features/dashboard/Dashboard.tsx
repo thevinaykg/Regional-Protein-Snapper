@@ -10,6 +10,10 @@ import { SnapSheet } from "@/features/logger/SnapSheet";
 import { parseMeal } from "@/features/logger/parse";
 import { itemsToEntries, MealAiError, parseMealPhoto, parseMealText } from "@/features/logger/ai";
 import type { FoodEntry } from "@/features/logger/types";
+import { AI_DAILY_LIMIT } from "@/features/logger/aiTypes";
+import { getAiUsed, markAiExhausted, recordAiUse, timeUntilReset, useAiQuota } from "@/features/logger/aiQuota";
+import { InstallBanner } from "@/components/InstallBanner";
+import { AiLimitSheet } from "./AiLimitSheet";
 import { AnalyzingCard } from "./AnalyzingCard";
 import { HeroCard } from "./HeroCard";
 import { MealTimeline } from "./MealTimeline";
@@ -56,6 +60,9 @@ export function Dashboard() {
 
   const [pending, setPending] = useState<Pending | null>(null);
   const [fallbackPhoto, setFallbackPhoto] = useState<string | null>(null);
+  const [limit, setLimit] = useState<{ open: boolean; resetIn: string }>({ open: false, resetIn: "" });
+  const quota = useAiQuota();
+  const openLimit = useCallback(() => setLimit({ open: true, resetIn: timeUntilReset() }), []);
   const busy = useRef(false);
   const previewRef = useRef<string | null>(null);
 
@@ -69,6 +76,7 @@ export function Dashboard() {
 
   const finishAi = useCallback(
     (items: Parameters<typeof itemsToEntries>[0], source: "snap" | "text") => {
+      recordAiUse(); // only successful parses count against the free tier
       const created = addEntries(itemsToEntries(items, source), today);
       setOpenIds(created.map((e) => e.id)); // open the editable Portion Sheet on the results
     },
@@ -85,13 +93,23 @@ export function Dashboard() {
         show(summary(created));
         return;
       }
+      if (getAiUsed() >= AI_DAILY_LIMIT) {
+        if (local.entries.length > 0) {
+          const created = addEntries(local.entries, today);
+          show(`${summary(created)}. AI limit reached, skipped: ${local.unmatched.join(", ")}`, "warn");
+        } else openLimit();
+        return;
+      }
       busy.current = true;
       setPending({ label: "Reading your meal…" });
       try {
         finishAi(await parseMealText(text), "text");
       } catch (err) {
         const code = err instanceof MealAiError ? err.code : "server";
-        if (local.entries.length > 0) {
+        if (code === "daily_limit") markAiExhausted();
+        if (code === "daily_limit" && local.entries.length === 0) {
+          openLimit();
+        } else if (local.entries.length > 0) {
           const created = addEntries(local.entries, today);
           show(`${summary(created)}. Skipped: ${local.unmatched.join(", ")}`, "warn");
         } else {
@@ -102,12 +120,16 @@ export function Dashboard() {
         setPending(null);
       }
     },
-    [addEntries, finishAi, today, show],
+    [addEntries, finishAi, today, show, openLimit],
   );
 
   const onPhoto = useCallback(
     async (file: File) => {
       if (busy.current) return;
+      if (getAiUsed() >= AI_DAILY_LIMIT) {
+        openLimit();
+        return;
+      }
       busy.current = true;
       const url = URL.createObjectURL(file);
       previewRef.current = url;
@@ -117,8 +139,11 @@ export function Dashboard() {
         finishAi(await parseMealPhoto(file), "snap");
       } catch (err) {
         const code = err instanceof MealAiError ? err.code : "server";
-        show(AI_ERRORS[code] ?? "Couldn't read that photo.", "warn");
-        if (code !== "no_food" && code !== "too_large") {
+        if (code === "daily_limit") {
+          markAiExhausted();
+          openLimit();
+        } else show(AI_ERRORS[code] ?? "Couldn't read that photo.", "warn");
+        if (code !== "no_food" && code !== "too_large" && code !== "daily_limit") {
           // AI unavailable: let the user name the plate instead.
           setFallbackPhoto(url);
           keepUrl = true;
@@ -132,14 +157,30 @@ export function Dashboard() {
         }
       }
     },
-    [finishAi, show],
+    [finishAi, show, openLimit],
   );
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-md px-4 pt-safe pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
-      <header className="pb-4 pt-5">
-        <p className="text-sm font-medium text-white/55">{ready ? dayLabel(today) : "\u00A0"}</p>
-        <h1 className="text-3xl font-semibold tracking-tight">ProteinSnap</h1>
+      <InstallBanner />
+      <header className="flex items-end justify-between gap-3 pb-4 pt-5">
+        <div>
+          <p className="text-sm font-medium text-white/55">{ready ? dayLabel(today) : "\u00A0"}</p>
+          <h1 className="text-3xl font-semibold tracking-tight">ProteinSnap</h1>
+        </div>
+        {ready && (
+          <p
+            className={
+              "mb-1 shrink-0 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums " +
+              (quota.remaining === 0
+                ? "border-flame/40 bg-flame/15 text-flame"
+                : "border-white/20 bg-white/10 text-white/70")
+            }
+            aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
+          >
+            AI {quota.remaining}/{quota.limit}
+          </p>
+        )}
       </header>
 
       <div className="space-y-6">
@@ -197,6 +238,23 @@ export function Dashboard() {
           if (fallbackPhoto) URL.revokeObjectURL(fallbackPhoto);
           previewRef.current = null;
           setFallbackPhoto(null);
+        }}
+      />
+
+      <AiLimitSheet
+        open={limit.open}
+        resetIn={limit.resetIn}
+        onClose={() => setLimit((l) => ({ ...l, open: false }))}
+        onUseText={() => {
+          setLimit((l) => ({ ...l, open: false }));
+          window.setTimeout(() => document.getElementById("quick-text")?.focus(), 350);
+        }}
+        onUseUsual={() => {
+          setLimit((l) => ({ ...l, open: false }));
+          window.setTimeout(
+            () => document.getElementById("usual-h")?.scrollIntoView({ behavior: "smooth", block: "center" }),
+            300,
+          );
         }}
       />
 

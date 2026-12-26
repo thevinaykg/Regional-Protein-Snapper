@@ -27,7 +27,10 @@ export function findFood(text: string): Food | undefined {
   let best: { food: Food; len: number } | undefined;
   for (const food of FOODS) {
     for (const alias of food.aliases) {
-      if (t.includes(alias) && (!best || alias.length > best.len)) best = { food, len: alias.length };
+      // Whole words only (optional plural s), so "dalia" never matches "dal".
+      if (!best || alias.length > best.len) {
+        if (new RegExp(`\\b${alias}s?\\b`).test(t)) best = { food, len: alias.length };
+      }
     }
   }
   return best?.food;

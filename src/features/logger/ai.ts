@@ -1,3 +1,4 @@
+import { toDayKey } from "@/lib/date";
 import type { AiMealItem, MealAiErrorCode, ParseMealRequest } from "./aiTypes";
 import type { NewEntry } from "./store";
 import type { EntrySource } from "./types";
@@ -69,7 +70,7 @@ export async function requestParse(body: ParseMealRequest, signal?: AbortSignal)
   try {
     res = await fetch("/api/parse-meal", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-client-day": toDayKey() },
       body: JSON.stringify(body),
       signal: ctl.signal,
     });

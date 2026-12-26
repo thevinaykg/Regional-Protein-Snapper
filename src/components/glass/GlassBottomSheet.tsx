@@ -63,7 +63,10 @@ export function GlassBottomSheet({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center">
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center"
+          style={{ paddingBottom: "var(--kb-inset)" }}
+        >
           <motion.div
             key="scrim"
             aria-hidden
@@ -82,7 +85,7 @@ export function GlassBottomSheet({
             aria-labelledby={title ? titleId : undefined}
             tabIndex={-1}
             className={cn(
-              "relative isolate flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden outline-none",
+              "relative isolate flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden outline-none",
               "rounded-t-[32px] border border-b-0 border-white/25 bg-white/[0.12] text-white",
               "backdrop-blur-3xl backdrop-saturate-150",
               "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.45),inset_0_0_30px_0_rgb(255_255_255/0.05),0_-20px_60px_-10px_rgb(0_0_0/0.5)]",
@@ -115,7 +118,7 @@ export function GlassBottomSheet({
                 </h2>
               )}
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-2 pb-[max(1.5rem,var(--safe-bottom))]">
               {children}
             </div>
           </motion.div>

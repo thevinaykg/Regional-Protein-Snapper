@@ -23,7 +23,11 @@ export interface ParseMealResponse {
   items: AiMealItem[];
 }
 
+/** Free tier: AI parses per local day. On-device text parsing and Usual Meals are unlimited. */
+export const AI_DAILY_LIMIT = 3;
+
 export type MealAiErrorCode =
+  | "daily_limit"
   | "not_configured"
   | "rate_limited"
   | "network"

@@ -47,6 +47,12 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 - Client (`features/logger/ai.ts`): photos are downscaled to 1024px and re-encoded JPEG via canvas (about 100-250 KB, well under Vercel's 4.5 MB body limit). Text that the on-device parser fully understands never hits the network.
 - UI: shimmer `AnalyzingCard` while waiting, results are logged and the Portion Sheet opens in review mode (per-item 0.5x-2x pills). If AI is unavailable, photos fall back to the manual "what's on the plate" sheet.
 
+## Mobile PWA polish and free-tier limit
+- Touch targets are at least 44x44 (checked by script across home, sheets and banner); inputs are 16px+ (global rule plus `max(16px, 1em)`) so iOS Safari never auto-zooms.
+- Keyboard: `interactiveWidget: "resizes-content"` handles Android Chrome; `ViewportVars` reads the Visual Viewport on iOS and sets `--kb-inset` / `--safe-bottom`, which lift the dock, toast and sheets above the keyboard. Layouts use `dvh`, never `vh`.
+- `InstallBanner`: first-time mobile visitors only, hidden when installed or dismissed. Android uses `beforeinstallprompt`, iOS shows Share-sheet steps.
+- 3 AI parses per local day: counter in localStorage (`features/logger/aiQuota.ts`, resets at local midnight) plus a server guard in `/api/parse-meal` (`quota.ts`): HMAC-signed per-day cookie and a best-effort per-IP cap. Only successful parses count. Over the limit, `AiLimitSheet` points to the unlimited on-device parser and Usual Meals. For a hard guarantee (or Pro bypass) move the counter to a KV store keyed by user.
+
 ## Next up
 1. 7-day streak chart/heatmap and weekly trends
 2. Voice input; enforce the free tier's 3 AI parses/day (RevenueCat)

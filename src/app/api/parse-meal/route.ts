@@ -1,5 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { clientIp, ipAllowed, readCount, resolveDay, setCookieHeader } from "./quota";
 import {
+  AI_DAILY_LIMIT,
   MEAL_ITEMS_SCHEMA,
   type AiMealItem,
   type MealAiErrorCode,
@@ -102,6 +104,16 @@ export async function POST(req: Request) {
     }
   }
 
+  // Free-tier guard: signed per-day cookie (+ best-effort per-IP brake). Checked before any paid call.
+  const day = resolveDay(req.headers.get("x-client-day"));
+  const used = readCount(req.headers.get("cookie"), day, apiKey);
+  if (used >= AI_DAILY_LIMIT) {
+    return fail("daily_limit", 429, `Daily AI limit reached (${AI_DAILY_LIMIT} per day).`);
+  }
+  if (!ipAllowed(clientIp(req))) {
+    return fail("rate_limited", 429, "Too many requests from this network. Try again tomorrow.");
+  }
+
   const content: Anthropic.ContentBlockParam[] = [];
   if (image) {
     content.push({
@@ -135,9 +147,9 @@ export async function POST(req: Request) {
     if (!textBlock || textBlock.type !== "text") return fail("bad_response", 502, "Empty model output.");
 
     const items = sanitize(JSON.parse(textBlock.text));
-    return Response.json({ items } satisfies ParseMealResponse, {
-      headers: { "Cache-Control": "no-store" },
-    });
+    const headers = new Headers({ "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", setCookieHeader(day, used + 1, apiKey)); // only successful parses count
+    return Response.json({ items } satisfies ParseMealResponse, { headers });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return fail("rate_limited", 429, "AI is busy. Try again shortly.");
     if (err instanceof Anthropic.APIConnectionError) return fail("network", 502, "Couldn't reach the AI provider.");

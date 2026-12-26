@@ -20,7 +20,7 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
           variant={portion === m ? "primary" : "glass"}
           active={portion === m}
           onClick={() => onPick(m)}
-          className="h-11 flex-1 px-0 text-base"
+          className="flex-1 px-0 text-base"
         >
           {m}x
         </GlassButton>
@@ -122,7 +122,7 @@ export function PortionSheet({
                     type="button"
                     onClick={() => onDelete(e.id)}
                     aria-label={`Remove ${e.name}`}
-                    className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-red-200 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                    className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-red-200 outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                   >
                     <TrashIcon className="size-4" />
                   </button>
