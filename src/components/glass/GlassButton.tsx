@@ -9,9 +9,9 @@ export type GlassButtonVariant = "glass" | "primary" | "ghost";
 export type GlassButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClass: Record<GlassButtonVariant, string> = {
-  glass: "glass glass-clear text-white",
-  primary: "glass glass-accent text-[#031f27]",
-  ghost: "text-white/85 hover:bg-white/10",
+  glass: "neu-sm neu-press text-ink",
+  primary: "neu-accent",
+  ghost: "text-ink",
 };
 
 const sizeClass: Record<GlassButtonSize, string> = {
@@ -40,7 +40,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
     <motion.button
       ref={ref}
       type={type}
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.97 }}
       transition={springs.snappy}
       onClick={(e) => {
         if (haptic && typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.(6);
@@ -48,11 +48,11 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
       }}
       aria-pressed={active || undefined}
       className={cn(
-        "inline-flex select-none items-center justify-center overflow-hidden rounded-full font-round font-semibold track-title",
-        "outline-none focus-visible:ring-2 focus-visible:ring-white/80 disabled:pointer-events-none disabled:opacity-40",
+        "inline-flex select-none items-center justify-center rounded-full font-round font-semibold track-title",
+        "outline-none focus-visible:ring-2 focus-visible:ring-protein-soft disabled:pointer-events-none disabled:opacity-40",
         variantClass[variant],
         sizeClass[size],
-        active && variant === "glass" && "glass-accent text-[#031f27]",
+        active && variant === "glass" && "text-protein",
         className,
       )}
       {...rest}

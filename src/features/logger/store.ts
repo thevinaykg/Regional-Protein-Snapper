@@ -6,6 +6,7 @@ import { toDayKey } from "@/lib/date";
 import type { DayKey, EntrySource, FoodEntry, UsualMeal } from "./types";
 import { scaleEntry } from "./portion";
 import { SEED_USUAL_MEALS } from "./foods";
+import type { GoalKind } from "@/features/insights/goal";
 
 export const DEFAULT_PROTEIN_TARGET = 110;
 
@@ -18,11 +19,17 @@ export type NewEntry = Omit<FoodEntry, "id" | "loggedAt" | "source"> & {
   source?: EntrySource;
 };
 
+export interface Profile {
+  weightKg?: number;
+  goal?: GoalKind;
+}
+
 interface ProteinState {
   /** Daily logs keyed by local day. */
   logs: Record<DayKey, FoodEntry[]>;
   usualMeals: UsualMeal[];
   proteinTarget: number;
+  profile: Profile;
 
   addEntry: (entry: NewEntry, day?: DayKey) => FoodEntry;
   addEntries: (entries: NewEntry[], day?: DayKey) => FoodEntry[];
@@ -33,10 +40,14 @@ interface ProteinState {
 
   pinUsualMeal: (meal: Omit<UsualMeal, "id">) => UsualMeal;
   unpinUsualMeal: (id: string) => void;
+  updateUsualMeal: (id: string, patch: Partial<Omit<UsualMeal, "id">>) => void;
+  /** Move a pinned meal to a new position (drag-to-reorder). */
+  reorderUsualMeals: (ids: string[]) => void;
   /** One-tap log of a pinned meal into today (or `day`). */
   logUsualMeal: (id: string, day?: DayKey) => FoodEntry[];
 
   setProteinTarget: (grams: number) => void;
+  setProfile: (patch: Partial<Profile>) => void;
 }
 
 export const useProteinStore = create<ProteinState>()(
@@ -45,6 +56,7 @@ export const useProteinStore = create<ProteinState>()(
       logs: {},
       usualMeals: SEED_USUAL_MEALS,
       proteinTarget: DEFAULT_PROTEIN_TARGET,
+      profile: {},
 
       addEntry: (entry, day = toDayKey()) => get().addEntries([entry], day)[0],
 
@@ -90,6 +102,18 @@ export const useProteinStore = create<ProteinState>()(
       unpinUsualMeal: (id) =>
         set((s) => ({ usualMeals: s.usualMeals.filter((m) => m.id !== id) })),
 
+      updateUsualMeal: (id, patch) =>
+        set((s) => ({ usualMeals: s.usualMeals.map((m) => (m.id === id ? { ...m, ...patch } : m)) })),
+
+      reorderUsualMeals: (ids) =>
+        set((s) => {
+          const byId = new Map(s.usualMeals.map((m) => [m.id, m]));
+          const ordered = ids.map((id) => byId.get(id)).filter((m): m is UsualMeal => !!m);
+          // Anything not named keeps its place at the end, so a stale list can never drop a meal.
+          const rest = s.usualMeals.filter((m) => !ids.includes(m.id));
+          return { usualMeals: [...ordered, ...rest] };
+        }),
+
       logUsualMeal: (id, day = toDayKey()) => {
         const meal = get().usualMeals.find((m) => m.id === id);
         if (!meal) return [];
@@ -100,16 +124,20 @@ export const useProteinStore = create<ProteinState>()(
       },
 
       setProteinTarget: (grams) => set({ proteinTarget: Math.max(1, Math.round(grams)) }),
+      setProfile: (patch) => set((s) => ({ profile: { ...s.profile, ...patch } })),
     }),
     {
       name: "proteinsnap:v1",
-      version: 1,
+      version: 2,
+      // v1 -> v2 only added `profile`; the shallow merge supplies its default.
+      migrate: (persisted) => persisted as ProteinState,
       storage: createJSONStorage(() => localStorage),
       // Only persist data, never action functions.
       partialize: (s) => ({
         logs: s.logs,
         usualMeals: s.usualMeals,
         proteinTarget: s.proteinTarget,
+        profile: s.profile,
       }),
       // Hydrate on the client after mount (see StoreHydrator) to avoid SSR mismatches.
       skipHydration: true,

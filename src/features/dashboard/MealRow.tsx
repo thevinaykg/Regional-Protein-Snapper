@@ -38,8 +38,10 @@ export function MealRow({
     >
       <span
         aria-hidden
-        className="absolute left-[3px] top-1/2 size-[11px] -translate-y-1/2 rounded-full border-2 border-protein bg-ink shadow-[0_0_10px_rgb(92_240_220/0.7)]"
-      />
+        className="neu-sm absolute left-0 top-1/2 grid size-[17px] -translate-y-1/2 place-items-center rounded-full"
+      >
+        <span className="size-[7px] rounded-full bg-protein-soft" />
+      </span>
       <motion.div
         style={{ opacity: deleteOpacity }}
         className="absolute inset-y-0 right-0 flex w-[88px] items-center justify-center"
@@ -48,7 +50,7 @@ export function MealRow({
           type="button"
           onClick={remove}
           aria-label={`Delete ${entry.name}`}
-          className="grid size-12 place-items-center rounded-full bg-flame text-[#2b0a02] shadow-[0_6px_16px_-4px_rgb(255_122_89/0.6)] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="neu-sm neu-press grid size-12 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
         >
           <TrashIcon />
         </button>
@@ -72,12 +74,12 @@ export function MealRow({
         tabIndex={0}
         aria-label={`${entry.name}, ${formatQty(entry.qty, entry.unit)}, ${entry.protein} grams protein. Open portion editor`}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
-        className="glass glass-clear relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="neu-sm neu-press relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
       >
         <div className="flex items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[17px] font-semibold leading-tight track-body">{entry.name}</p>
-            <p className="mt-0.5 truncate text-[13px] text-white/70">
+            <p className="mt-0.5 truncate text-[13px] text-mute">
               {formatQty(entry.qty, entry.unit)}
               {entry.portion && entry.portion !== 1 ? ` at ${entry.portion}x` : ""}, {time}
             </p>
@@ -87,7 +89,7 @@ export function MealRow({
               {entry.protein}
               <span className="text-[14px] font-semibold text-protein">g</span>
             </p>
-            <p className="text-[13px] text-white/70 tnum">{entry.calories} kcal</p>
+            <p className="text-[13px] text-mute tnum">{entry.calories} kcal</p>
           </div>
         </div>
       </motion.div>

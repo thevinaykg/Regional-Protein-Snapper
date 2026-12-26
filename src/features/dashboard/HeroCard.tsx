@@ -13,15 +13,15 @@ export interface HeroCardProps {
 
 export function HeroCard({ protein, goal, calories, macros, empty }: HeroCardProps) {
   return (
-    <GlassCard variant="strong" padding="md" className="flex flex-col items-center gap-3 rounded-[34px] pb-4 pt-6">
+    <GlassCard variant="strong" padding="md" className="flex flex-col items-center gap-4 rounded-[34px] pb-5 pt-6">
       <ProteinRing current={protein} goal={goal} calories={calories} />
       {macros ? (
-        <p className="text-[15px] font-medium text-white/80 tnum">
-          Carbs: {Math.round(macros.carbs)}g <span aria-hidden className="mx-1.5 text-white/35">|</span> Fat:{" "}
-          {Math.round(macros.fat)}g
-        </p>
+        <div className="flex gap-3 text-[14px] font-semibold tnum">
+          <p className="neu-inset rounded-full px-4 py-2">Carbs {Math.round(macros.carbs)}g</p>
+          <p className="neu-inset rounded-full px-4 py-2">Fat {Math.round(macros.fat)}g</p>
+        </div>
       ) : (
-        empty && <p className="text-[15px] font-medium text-white/70">Snap or type a meal to fill the glass</p>
+        empty && <p className="text-[15px] font-medium text-mute">Snap or type a meal to fill the ring</p>
       )}
     </GlassCard>
   );

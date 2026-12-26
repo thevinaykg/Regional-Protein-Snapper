@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /* ───────────── Design tokens ─────────────
-   Palette: deep navy ink with an aqua-to-violet water light. */
+   Neumorphism: one warm paper-grey material. Shapes are pushed out of it (raised) or pressed
+   into it (inset) with a pair of shadows, light from the top-left. Colour is kept for meaning:
+   green means protein and progress, orange-red means a warning. */
 @theme {
-  --color-ink: #070b1a;
-  --color-ink-2: #0d1428;
-  --color-cream: #eaf6ff;
-  --color-protein: #5cf0dc; /* aqua: the one accent, used for protein everywhere */
-  --color-protein-deep: #3a8dff;
-  --color-violet: #9b7bff;
-  --color-flame: #ff8a6b; /* warnings */
-  --color-done: #7dffe8; /* goal reached */
+  --color-base: #e6e0d6;
+  --color-ink: #2b2620; /* text: 11:1 on base */
+  --color-mute: #5d554b; /* secondary text: 5.9:1 on base */
+  --color-protein: #0f7a5a; /* green used for text and numerals: 4.8:1 on base */
+  --color-protein-soft: #1c9a73; /* fills and the progress arc */
+  --color-flame: #b43a17; /* warnings: 4.9:1 on base */
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -18,31 +18,21 @@
   --font-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
     sans-serif;
 
-  --radius-glass: 30px;
-  --radius-glass-sm: 22px;
-
-  --shadow-glass: var(--glass-shadow);
+  --radius-glass: 28px;
+  --radius-glass-sm: 20px;
 
   --animate-shimmer: shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  --animate-drift-a: drift-a 36s ease-in-out infinite alternate;
-  --animate-drift-b: drift-b 44s ease-in-out infinite alternate;
-  --animate-drift-c: drift-c 52s ease-in-out infinite alternate;
-
-  --animate-wave: wave 7s linear infinite;
-  --animate-wave-slow: wave 11s linear infinite reverse;
   --animate-wave-bars: wavebars 1.1s ease-in-out infinite alternate;
   --animate-scan: scan 2.4s ease-in-out infinite alternate;
+  --animate-breathe: breathe 3.4s ease-in-out infinite;
 
-  @keyframes wave { to { transform: translate3d(var(--wave-dx, -240px), 0, 0); } }
-  @keyframes wavebars { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
-  @keyframes scan { from { transform: translateY(0); } to { transform: translateY(calc(100dvh - 18rem)); } }
   @keyframes shimmer {
     from { transform: translateX(-100%); }
     to { transform: translateX(100%); }
   }
-  @keyframes drift-a { to { transform: translate3d(14vw, 8vh, 0) scale(1.08); } }
-  @keyframes drift-b { to { transform: translate3d(-12vw, -10vh, 0) scale(0.94); } }
-  @keyframes drift-c { to { transform: translate3d(-8vw, 10vh, 0) scale(1.1); } }
+  @keyframes wavebars { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+  @keyframes scan { from { transform: translateY(0); } to { transform: translateY(calc(100dvh - 18rem)); } }
+  @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
 }
 
 /* ───────────── Safe-area utilities (iOS notch / home bar) ───────────── */
@@ -62,43 +52,30 @@
 
 /* ───────────── Base ───────────── */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   /* Set by <ViewportVars/> while the on-screen keyboard is open (iOS Safari does not resize the layout viewport). */
   --kb-inset: 0px;
   --safe-bottom: env(safe-area-inset-bottom);
 
-  /* Liquid Glass material tokens. Components override these, never the utilities below. */
-  --glass-blur: 22px;
-  --glass-fill: linear-gradient(
-    158deg,
-    rgb(255 255 255 / 0.2) 0%,
-    rgb(255 255 255 / 0.07) 42%,
-    rgb(255 255 255 / 0.11) 100%
-  );
-  --glass-rim: linear-gradient(
-    140deg,
-    rgb(255 255 255 / 0.85) 0%,
-    rgb(255 255 255 / 0.18) 22%,
-    rgb(255 255 255 / 0.04) 50%,
-    rgb(255 255 255 / 0.16) 78%,
-    rgb(255 255 255 / 0.6) 100%
-  );
-  --glass-spec: radial-gradient(130% 70% at 18% -12%, rgb(255 255 255 / 0.34), transparent 58%);
-  --glass-shadow: inset 0 0 22px rgb(255 255 255 / 0.05), 0 1px 1px rgb(0 0 0 / 0.18),
-    0 14px 34px -10px rgb(2 5 16 / 0.6);
+  /* Neumorphic light and shadow. Components use the utilities below, never these directly. */
+  --neu-hi: #fffcf6; /* light edge, top-left */
+  --neu-lo: #bdb4a6; /* shadow edge, bottom-right */
+  --neu-face-a: #ebe5dc;
+  --neu-face-b: #e1dbd0;
+  --neu-well: #e2dcd2;
+  --neu-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  background: var(--color-ink);
+  background: var(--color-base);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
 }
 
-/* No body background: it would paint over the -z-10 mesh layer. */
 body {
   min-height: 100dvh;
-  color: rgb(255 255 255 / 0.96);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
@@ -122,7 +99,7 @@ select {
 }
 
 ::selection {
-  background: rgb(92 240 220 / 0.35);
+  background: rgb(28 154 115 / 0.28);
 }
 
 /* Type helpers: rounded face, tracking tightens as size grows (never one fixed value). */
@@ -133,88 +110,60 @@ select {
 @utility track-small { letter-spacing: 0.01em; }
 @utility tnum { font-variant-numeric: tabular-nums; }
 
-/* ───────────── Liquid Glass ─────────────
-   Clear fill + saturating blur so color from behind comes through, a gradient rim light
-   (bright where light would catch the edge: top-left and bottom-right), a top specular
-   bloom, and a soft contact shadow. */
-@utility glass {
-  position: relative;
-  isolation: isolate;
-  background: var(--glass-fill);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.9) brightness(1.08);
-  box-shadow: var(--glass-shadow);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--glass-rim);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    pointer-events: none;
-  }
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--glass-spec);
-    pointer-events: none;
+/* ───────────── Neumorphic surfaces ─────────────
+   raised: pushed out of the page. inset: pressed into it (wells, tracks, inputs).
+   Size sets the shadow distance, so bigger surfaces sit higher. */
+@utility neu {
+  background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
+  box-shadow: 8px 8px 18px var(--neu-lo), -8px -8px 18px var(--neu-hi);
+  transition: box-shadow 0.3s var(--neu-ease);
+}
+@utility neu-sm {
+  background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
+  box-shadow: 5px 5px 11px var(--neu-lo), -5px -5px 11px var(--neu-hi);
+  transition: box-shadow 0.3s var(--neu-ease);
+}
+@utility neu-lg {
+  background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
+  box-shadow: 11px 11px 24px var(--neu-lo), -11px -11px 24px var(--neu-hi);
+  transition: box-shadow 0.3s var(--neu-ease);
+}
+@utility neu-inset {
+  background: var(--neu-well);
+  box-shadow: inset 5px 5px 10px var(--neu-lo), inset -5px -5px 10px var(--neu-hi);
+  transition: box-shadow 0.3s var(--neu-ease);
+}
+/* Pressed state for anything raised: sinks into the page while held or selected. */
+@utility neu-press {
+  &:active,
+  &[aria-pressed="true"] {
+    box-shadow: inset 4px 4px 9px var(--neu-lo), inset -4px -4px 9px var(--neu-hi);
+    background: var(--neu-well);
+    transition-duration: 0.12s;
   }
 }
-/* Thicker slab: hero card, sheets. Heavier blur, deeper shadow, brighter bloom. */
-@utility glass-thick {
-  --glass-blur: 34px;
-  --glass-fill: linear-gradient(
-    158deg,
-    rgb(255 255 255 / 0.24) 0%,
-    rgb(255 255 255 / 0.09) 45%,
-    rgb(255 255 255 / 0.14) 100%
-  );
-  --glass-shadow: inset 0 0 36px rgb(255 255 255 / 0.06), 0 2px 2px rgb(0 0 0 / 0.2),
-    0 28px 60px -16px rgb(2 5 16 / 0.7);
+/* The one coloured raised surface: primary actions and the selected thumb. */
+@utility neu-accent {
+  color: #fff;
+  background: linear-gradient(145deg, #23a67c, #137354);
+  box-shadow: 6px 6px 14px var(--neu-lo), -6px -6px 14px var(--neu-hi), inset 0 1px 0 rgb(255 255 255 / 0.28);
+  transition: box-shadow 0.3s var(--neu-ease);
+  &:active {
+    box-shadow: inset 4px 4px 9px rgb(0 40 28 / 0.55), inset -3px -3px 7px rgb(60 200 150 / 0.4);
+    transition-duration: 0.12s;
+  }
 }
-/* Small controls: lighter and clearer. */
-@utility glass-clear {
-  --glass-blur: 16px;
-  --glass-fill: linear-gradient(158deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
-  --glass-shadow: inset 0 0 12px rgb(255 255 255 / 0.04), 0 8px 20px -8px rgb(2 5 16 / 0.55);
-}
-/* Dark-leaning material for floating chrome that sits over busy content (the dock). */
-@utility glass-chrome {
-  --glass-blur: 28px;
-  --glass-fill: linear-gradient(158deg, rgb(20 30 58 / 0.66) 0%, rgb(10 16 36 / 0.58) 100%);
-}
-/* Aqua-tinted glass: primary actions. */
-@utility glass-accent {
-  --glass-fill: linear-gradient(158deg, rgb(120 255 236 / 0.74) 0%, rgb(58 141 255 / 0.55) 100%);
-  --glass-spec: radial-gradient(130% 80% at 22% -14%, rgb(255 255 255 / 0.55), transparent 56%);
-  --glass-shadow: inset 0 0 18px rgb(210 255 250 / 0.22), 0 0 26px -6px rgb(92 240 220 / 0.55),
-    0 10px 22px -8px rgb(0 20 50 / 0.6);
-}
-/* Goal-reached glass. */
-@utility glass-done {
-  --glass-fill: linear-gradient(158deg, rgb(150 255 240 / 0.6), rgb(155 123 255 / 0.42));
-  --glass-shadow: inset 0 0 18px rgb(220 255 250 / 0.25), 0 0 30px -6px rgb(125 255 232 / 0.65),
-    0 10px 22px -8px rgb(10 10 50 / 0.6);
-}
-
-/* Liquid Glass shimmer: a soft specular band sweeping across a glass placeholder. */
-@utility glass-shimmer {
+/* Loading placeholder: a well with a soft highlight sweeping across. */
+@utility neu-shimmer {
   position: relative;
   overflow: hidden;
-  background: rgb(255 255 255 / 0.09);
+  background: var(--neu-well);
+  box-shadow: inset 3px 3px 7px var(--neu-lo), inset -3px -3px 7px var(--neu-hi);
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.3) 50%, transparent 80%);
+    background: linear-gradient(100deg, transparent 20%, rgb(255 252 246 / 0.85) 50%, transparent 80%);
     animation: var(--animate-shimmer);
   }
 }
@@ -233,21 +182,10 @@ select {
     animation-iteration-count: 1 !important;
   }
 }
-/* Frostier, near-solid glass for people who ask for less transparency. */
-@media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .glass-thick,
-  .glass-clear,
-  .glass-chrome,
-  .glass-accent,
-  .glass-done {
-    --glass-fill: linear-gradient(rgb(22 32 62 / 0.96), rgb(22 32 62 / 0.96));
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
+/* Soft shadows are low contrast by nature: give every surface a real edge when asked. */
 @media (prefers-contrast: more) {
-  :root {
-    --glass-rim: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.9));
+  .neu, .neu-sm, .neu-lg, .neu-inset, .neu-accent {
+    outline: 1.5px solid rgb(43 38 32 / 0.55);
+    outline-offset: -1.5px;
   }
 }

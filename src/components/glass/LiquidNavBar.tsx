@@ -19,7 +19,7 @@ export interface LiquidNavBarProps {
 }
 
 /**
- * Floating glass tab bar. A "liquid lens" highlight springs between tabs
+ * Floating neumorphic tab bar. A "liquid lens" highlight springs between tabs
  * (shared layout animation). Sits above the iOS home bar via safe-area inset.
  */
 export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNavBarProps) {
@@ -35,7 +35,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
         className={cn(
-          "glass glass-chrome pointer-events-auto flex w-full max-w-sm items-center justify-between gap-1 overflow-hidden rounded-full p-1.5",
+          "neu pointer-events-auto flex w-full max-w-sm items-center justify-between gap-1 rounded-full p-1.5",
           className,
         )}
       >
@@ -52,8 +52,8 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                 transition={springs.snappy}
                 className={cn(
                   "relative flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-full outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-white/70",
-                  active ? "text-[#031f27]" : "text-white/70",
+                  "focus-visible:ring-2 focus-visible:ring-protein-soft",
+                  active ? "text-protein" : "text-mute",
                 )}
               >
                 {active && (
@@ -61,7 +61,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                     layoutId={`${lensId}-lens`}
                     transition={springs.bouncy}
                     aria-hidden
-                    className="glass glass-accent absolute inset-0 rounded-full"
+                    className="neu-inset absolute inset-0 rounded-full"
                   />
                 )}
                 <span className="relative">{item.icon}</span>
