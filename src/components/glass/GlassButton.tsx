@@ -10,7 +10,7 @@ export type GlassButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClass: Record<GlassButtonVariant, string> = {
   glass: "glass glass-clear text-white",
-  primary: "glass glass-amber text-[#2b1400]",
+  primary: "glass glass-accent text-[#031f27]",
   ghost: "text-white/85 hover:bg-white/10",
 };
 
@@ -52,7 +52,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
         "outline-none focus-visible:ring-2 focus-visible:ring-white/80 disabled:pointer-events-none disabled:opacity-40",
         variantClass[variant],
         sizeClass[size],
-        active && variant === "glass" && "glass-amber text-[#2b1400]",
+        active && variant === "glass" && "glass-accent text-[#031f27]",
         className,
       )}
       {...rest}

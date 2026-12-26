@@ -2,6 +2,7 @@
 
 import { GlassChip } from "@/components/glass";
 import type { UsualMeal } from "@/features/logger/types";
+import { foodGlyph } from "./glyph";
 
 export function UsualMealChips({
   meals,
@@ -18,11 +19,17 @@ export function UsualMealChips({
       {meals.map((meal) => {
         const protein = Math.round(meal.items.reduce((s, i) => s + i.protein, 0));
         return (
-          <GlassChip key={meal.id} onPress={() => onLog(meal)} aria-label={`Log ${meal.name}`} className="flex items-center gap-2 py-1.5 pl-3.5 pr-1.5">
-            <span className="whitespace-nowrap pl-1 text-[15px] font-semibold track-body">{meal.name}</span>
-            <span className="rounded-full bg-protein px-2.5 py-1 font-round text-[13px] font-bold text-[#2b1400] tnum">
-              +{protein}g
+          <GlassChip
+            key={meal.id}
+            onPress={() => onLog(meal)}
+            aria-label={`Log ${meal.name}`}
+            className="flex w-[88px] flex-col items-center gap-0.5 rounded-[24px] px-1.5 pb-2.5 pt-3 text-center"
+          >
+            <span aria-hidden className="text-[30px] leading-none">
+              {foodGlyph(`${meal.name} ${meal.items[0]?.name ?? ""}`)}
             </span>
+            <span className="mt-1 line-clamp-2 min-h-[2.1em] text-[13px] font-semibold leading-tight">{meal.name}</span>
+            <span className="font-round text-[13px] font-bold text-protein tnum">{protein}g</span>
           </GlassChip>
         );
       })}

@@ -2,7 +2,6 @@
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { TrashIcon, springs } from "@/components/glass";
-import { foodGlyph } from "./glyph";
 import { formatQty } from "@/features/logger/portion";
 import type { FoodEntry } from "@/features/logger/types";
 
@@ -35,8 +34,12 @@ export function MealRow({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.18 } }}
       transition={springs.smooth}
-      className="relative list-none not-first:before:absolute not-first:before:top-0 not-first:before:right-4 not-first:before:left-[76px] not-first:before:z-10 not-first:before:h-px not-first:before:bg-white/10 not-first:before:content-['']"
+      className="relative list-none pl-7"
     >
+      <span
+        aria-hidden
+        className="absolute left-[3px] top-1/2 size-[11px] -translate-y-1/2 rounded-full border-2 border-protein bg-ink shadow-[0_0_10px_rgb(92_240_220/0.7)]"
+      />
       <motion.div
         style={{ opacity: deleteOpacity }}
         className="absolute inset-y-0 right-0 flex w-[88px] items-center justify-center"
@@ -69,15 +72,9 @@ export function MealRow({
         tabIndex={0}
         aria-label={`${entry.name}, ${formatQty(entry.qty, entry.unit)}, ${entry.protein} grams protein. Open portion editor`}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
-        className="relative outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
+        className="glass glass-clear relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
       >
         <div className="flex items-center gap-3 px-4 py-3">
-          <span
-            aria-hidden
-            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/[0.09] text-[22px] shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]"
-          >
-            {foodGlyph(entry.name)}
-          </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[17px] font-semibold leading-tight track-body">{entry.name}</p>
             <p className="mt-0.5 truncate text-[13px] text-white/70">
@@ -86,9 +83,9 @@ export function MealRow({
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="font-round text-[22px] leading-tight font-bold track-title tnum text-protein">
+            <p className="font-round text-[22px] leading-tight font-bold track-title tnum">
               {entry.protein}
-              <span className="text-[14px] font-semibold">g</span>
+              <span className="text-[14px] font-semibold text-protein">g</span>
             </p>
             <p className="text-[13px] text-white/70 tnum">{entry.calories} kcal</p>
           </div>

@@ -59,9 +59,10 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 3. Usual Meals management (unpin/reorder)
 4. RevenueCat paywall (3 AI parses/day free)
 
-## Design system: Liquid Glass, "thali from above"
+## Design system: Liquid Glass, water light
 
-- Material utilities live in `globals.css`: `glass` (fill, saturating blur, masked rim light, specular bloom, contact shadow), plus `glass-thick`, `glass-clear`, `glass-chrome`, `glass-amber`, `glass-done`. Weight encodes hierarchy: sheets and the hero are thick, chips and list groups are clear, the dock is chrome.
-- Palette: ink `#10080d`, cream `#fff3dc`, turmeric `#ffc24b` as the single accent (protein), chili for warnings, spinach/`done` green only for goal reached.
-- Type: system rounded (`font-round`) for headings and numerals, size-specific tracking (`track-display`, `track-title`).
-- Springs are defined once in `components/glass/springs.ts`. `MotionProvider` honors reduced motion; CSS handles reduced transparency and increased contrast.
+- Material utilities live in `globals.css`: `glass` (fill, saturating blur, masked rim light, specular bloom, contact shadow), plus `glass-thick`, `glass-clear`, `glass-chrome`, `glass-accent`, `glass-done`. Weight encodes hierarchy: sheets and the hero are thick, chips and list cards are clear, the dock is chrome.
+- Palette: navy ink `#070b1a`, aqua `#5cf0dc` as the single accent (protein), blue and violet only in the ring arc and water, `flame` for warnings.
+- Hero: `ProteinRing` is a glass sphere whose water level rises with protein, with an aqua-to-violet arc on the rim.
+- Photo flow: `SnapScreen` shows the photo, an AI parsing banner and item labels, then hands over to the portion sheet.
+- Type: system rounded (`font-round`) for headings and numerals, size-specific tracking. Springs live in `components/glass/springs.ts`; `MotionProvider` honors reduced motion.

@@ -16,7 +16,7 @@ export function MealTimeline({
   return (
     <section aria-labelledby="timeline-h">
       <div className="mb-2.5 flex items-baseline justify-between px-1">
-        <h2 id="timeline-h" className="font-round text-[22px] font-bold track-title">Today</h2>
+        <h2 id="timeline-h" className="font-round text-[22px] font-bold track-title">Today&apos;s log</h2>
         {entries.length > 0 && <p className="text-[13px] text-white/70">Tap to adjust, swipe to delete</p>}
       </div>
       {entries.length === 0 ? (
@@ -26,8 +26,9 @@ export function MealTimeline({
           <p className="mt-0.5 text-[15px] text-white/70">Tap a usual meal or type what you ate below.</p>
         </div>
       ) : (
-        <div className="glass overflow-hidden rounded-glass">
-          <ul className="flex flex-col overflow-x-clip p-0">
+        <div className="relative">
+          <span aria-hidden className="absolute bottom-6 left-[8px] top-6 w-px bg-gradient-to-b from-protein/70 via-white/25 to-violet/50" />
+          <ul className="flex flex-col gap-2.5 overflow-x-clip p-0">
             <AnimatePresence initial={false} mode="popLayout">
               {[...entries].reverse().map((entry) => (
                 <MealRow

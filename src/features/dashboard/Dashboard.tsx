@@ -7,6 +7,7 @@ import { useStoreHydrated } from "@/features/logger/StoreHydrator";
 import { useDayKey } from "@/features/logger/useDayKey";
 import { QuickLogDock } from "@/features/logger/QuickLogDock";
 import { SnapSheet } from "@/features/logger/SnapSheet";
+import { SnapScreen, type SnapItem } from "@/features/logger/SnapScreen";
 import { parseMeal } from "@/features/logger/parse";
 import { itemsToEntries, MealAiError, parseMealPhoto, parseMealText } from "@/features/logger/ai";
 import type { FoodEntry } from "@/features/logger/types";
@@ -20,7 +21,7 @@ import { MealTimeline } from "./MealTimeline";
 import { PortionSheet } from "./PortionSheet";
 import { Toast, useToast } from "./Toast";
 import { UsualMealChips } from "./UsualMealChips";
-import { proteinStreak, totalsOf } from "./selectors";
+import { macroTotals, proteinStreak, totalsOf } from "./selectors";
 
 const EMPTY: FoodEntry[] = [];
 
@@ -37,6 +38,13 @@ const AI_ERRORS: Record<string, string> = {
   refused: "AI couldn't process that one.",
   too_large: "That photo is too large.",
 };
+
+interface SnapView {
+  url: string;
+  phase: "parsing" | "done";
+  items: SnapItem[];
+  confidence?: number;
+}
 
 interface Pending {
   label: string;
@@ -59,26 +67,44 @@ export function Dashboard() {
   const { toast, show } = useToast();
 
   const [pending, setPending] = useState<Pending | null>(null);
+  const [snap, setSnap] = useState<SnapView | null>(null);
   const [fallbackPhoto, setFallbackPhoto] = useState<string | null>(null);
   const [limit, setLimit] = useState<{ open: boolean; resetIn: string }>({ open: false, resetIn: "" });
   const quota = useAiQuota();
   const openLimit = useCallback(() => setLimit({ open: true, resetIn: timeUntilReset() }), []);
   const busy = useRef(false);
   const previewRef = useRef<string | null>(null);
+  const revealRef = useRef<(() => void) | null>(null);
+  const revealTimer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => { if (previewRef.current) URL.revokeObjectURL(previewRef.current); }, []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(revealTimer.current);
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    },
+    [],
+  );
 
+  const closeSnap = useCallback(() => {
+    setSnap((cur) => {
+      if (cur) URL.revokeObjectURL(cur.url);
+      return null;
+    });
+    previewRef.current = null;
+  }, []);
   const totals = useMemo(() => totalsOf(entries), [entries]);
+  const macros = useMemo(() => macroTotals(entries), [entries]);
   const streak = useMemo(() => (ready ? proteinStreak(logs, goal) : 0), [ready, logs, goal]);
 
   const summary = (list: Array<{ protein: number }>) =>
     `Logged +${Math.round(list.reduce((s, e) => s + e.protein, 0))}g protein`;
 
   const finishAi = useCallback(
-    (items: Parameters<typeof itemsToEntries>[0], source: "snap" | "text") => {
+    (items: Parameters<typeof itemsToEntries>[0], source: "snap" | "text", open = true) => {
       recordAiUse(); // only successful parses count against the free tier
       const created = addEntries(itemsToEntries(items, source), today);
-      setOpenIds(created.map((e) => e.id)); // open the editable Portion Sheet on the results
+      if (open) setOpenIds(created.map((e) => e.id)); // open the editable Portion Sheet on the results
+      return created;
     },
     [addEntries, today],
   );
@@ -134,15 +160,33 @@ export function Dashboard() {
       const url = URL.createObjectURL(file);
       previewRef.current = url;
       setPending({ label: "Reading your plate…", previewUrl: url });
+      setSnap({ url, phase: "parsing", items: [] });
       let keepUrl = false;
       try {
-        finishAi(await parseMealPhoto(file), "snap");
+        const aiItems = await parseMealPhoto(file);
+        const created = finishAi(aiItems, "snap", false); // entries are logged now; the sheet follows the callouts
+        const confs = aiItems.map((i) => i.confidence).filter((c) => typeof c === "number");
+        setSnap({
+          url,
+          phase: "done",
+          items: created.map((e) => ({ name: e.name, protein: e.protein })),
+          confidence: confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : undefined,
+        });
+        keepUrl = true; // the photo stays behind the Portion Sheet until it closes
+        const ids = created.map((e) => e.id);
+        revealRef.current = () => {
+          window.clearTimeout(revealTimer.current);
+          revealRef.current = null;
+          setOpenIds(ids);
+        };
+        revealTimer.current = window.setTimeout(() => revealRef.current?.(), 1100);
       } catch (err) {
         const code = err instanceof MealAiError ? err.code : "server";
         if (code === "daily_limit") {
           markAiExhausted();
           openLimit();
         } else show(AI_ERRORS[code] ?? "Couldn't read that photo.", "warn");
+        setSnap(null);
         if (code !== "no_food" && code !== "too_large" && code !== "daily_limit") {
           // AI unavailable: let the user name the plate instead.
           setFallbackPhoto(url);
@@ -163,26 +207,42 @@ export function Dashboard() {
   return (
     <main className="mx-auto min-h-dvh w-full max-w-md px-4 pt-safe pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
       <InstallBanner />
-      <header className="flex items-end justify-between gap-3 pb-4 pt-5">
-        <div>
-          <p className="text-[15px] font-medium text-white/70">{ready ? dayLabel(today) : "\u00A0"}</p>
-          <h1 className="font-round text-[30px] leading-tight font-bold track-display">ProteinSnap</h1>
+      <header className="flex items-center justify-between gap-2 pb-4 pt-5">
+        <div className="flex min-w-0 items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/icons/icon-192.png"
+            alt=""
+            className="size-10 shrink-0 rounded-full ring-1 ring-white/30 shadow-[0_0_18px_-4px_rgb(92_240_220/0.7)]"
+          />
+          <div className="min-w-0">
+            <h1 className="font-round text-[22px] leading-tight font-bold track-title">ProteinSnap</h1>
+            <p className="truncate text-[13px] font-medium text-white/70">{ready ? dayLabel(today) : "\u00A0"}</p>
+          </div>
         </div>
         {ready && (
-          <p
-            className={
-              "glass glass-clear mb-1 shrink-0 rounded-full px-3.5 py-1.5 font-round text-[13px] font-bold tnum " +
-              (quota.remaining === 0 ? "text-flame" : "text-white/85")
-            }
-            aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
-          >
-            AI {quota.remaining}/{quota.limit}
-          </p>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {streak > 0 && (
+              <p className="inline-flex h-8 items-center gap-1 rounded-full border border-orange-300/55 bg-orange-400/10 px-2.5 font-round text-[13px] font-bold text-orange-200">
+                <span aria-hidden>🔥</span>
+                {streak}-day streak
+              </p>
+            )}
+            <p
+              className={
+                "glass glass-clear inline-flex h-8 items-center rounded-full px-2.5 font-round text-[13px] font-bold tnum " +
+                (quota.remaining === 0 ? "text-flame" : "text-white/85")
+              }
+              aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
+            >
+              AI {quota.remaining}/{quota.limit}
+            </p>
+          </div>
         )}
       </header>
 
       <div className="space-y-6">
-        <HeroCard protein={totals.protein} goal={goal} calories={totals.calories} streak={streak} />
+        <HeroCard protein={totals.protein} goal={goal} calories={totals.calories} macros={macros} empty={entries.length === 0} />
 
         <AnimatePresence>
           {pending && <AnalyzingCard key="analyzing" previewUrl={pending.previewUrl} label={pending.label} />}
@@ -208,9 +268,14 @@ export function Dashboard() {
         )}
       </div>
 
+      <SnapScreen photoUrl={snap?.url ?? null} phase={snap?.phase ?? "parsing"} items={snap?.items ?? []} confidence={snap?.confidence} onContinue={() => revealRef.current?.()} />
+
       <PortionSheet
         entries={openEntries}
-        onClose={() => setOpenIds([])}
+        onClose={() => {
+          setOpenIds([]);
+          closeSnap(); // the photo view lives only as long as the sheet that reviews it
+        }}
         onPortion={(id, m) => setPortion(today, id, m)}
         onPin={(e) => {
           const { name, qty, unit, protein, calories, base, portion } = e;
@@ -219,7 +284,10 @@ export function Dashboard() {
         }}
         onDelete={(id) => {
           removeEntry(today, id);
-          if (openEntries.length <= 1) setOpenIds([]);
+          if (openEntries.length <= 1) {
+            setOpenIds([]);
+            closeSnap();
+          }
         }}
       />
 

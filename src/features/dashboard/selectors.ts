@@ -13,6 +13,15 @@ export function totalsOf(entries: FoodEntry[] = []): Totals {
   );
 }
 
+/** Carbs and fat totals, only when every entry has them (AI-parsed). Otherwise a partial sum would mislead. */
+export function macroTotals(entries: FoodEntry[] = []): { carbs: number; fat: number } | null {
+  if (entries.length === 0 || entries.some((e) => e.carbs === undefined || e.fat === undefined)) return null;
+  return {
+    carbs: entries.reduce((s, e) => s + (e.carbs ?? 0), 0),
+    fat: entries.reduce((s, e) => s + (e.fat ?? 0), 0),
+  };
+}
+
 export function remainingProtein(consumed: number, target: number): number {
   return Math.max(0, Math.round(target - consumed));
 }

@@ -53,7 +53,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                 className={cn(
                   "relative flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-full outline-none",
                   "focus-visible:ring-2 focus-visible:ring-white/70",
-                  active ? "text-[#2b1400]" : "text-white/70",
+                  active ? "text-[#031f27]" : "text-white/70",
                 )}
               >
                 {active && (
@@ -61,7 +61,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                     layoutId={`${lensId}-lens`}
                     transition={springs.bouncy}
                     aria-hidden
-                    className="glass glass-amber absolute inset-0 rounded-full"
+                    className="glass glass-accent absolute inset-0 rounded-full"
                   />
                 )}
                 <span className="relative">{item.icon}</span>
