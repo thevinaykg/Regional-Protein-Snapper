@@ -19,7 +19,7 @@ import type { FoodEntry } from "@/features/logger/types";
 function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number) => void }) {
   const uid = useId();
   return (
-    <div role="group" aria-label="Portion size" className="neu-sm flex gap-1 rounded-full p-1">
+    <div role="group" aria-label="Portion size" className="neu-inset flex gap-1 rounded-full p-1">
       {PORTION_OPTIONS.map((m) => {
         const on = portion === m;
         return (
@@ -35,7 +35,7 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
             transition={springs.snappy}
             className={
               "relative h-11 min-w-0 flex-1 rounded-full font-round text-[17px] font-bold outline-none focus-visible:ring-2 focus-visible:ring-protein-soft " +
-              (on ? "text-white" : "text-ink")
+              (on ? "text-protein" : "text-ink")
             }
           >
             {on && (
@@ -43,7 +43,7 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
                 layoutId={`${uid}-thumb`}
                 transition={springs.bouncy}
                 aria-hidden
-                className="neu-accent absolute inset-0 rounded-full"
+                className="neu-sm absolute inset-0 rounded-full"
               />
             )}
             <span className="relative">{m}x</span>
@@ -59,7 +59,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
   return (
     <>
       <div className={big ? "grid grid-cols-2 gap-3" : "flex items-baseline gap-4"}>
-        <div className={big ? "neu-sm rounded-3xl p-4" : ""}>
+        <div className={big ? "neu-inset rounded-3xl p-4" : ""}>
           {big && <p className="text-[13px] font-medium text-mute">Protein</p>}
           <p
             className={
@@ -72,7 +72,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
             <span className="ml-0.5 text-base font-semibold text-protein/80">g</span>
           </p>
         </div>
-        <div className={big ? "neu-sm rounded-3xl p-4" : ""}>
+        <div className={big ? "neu-inset rounded-3xl p-4" : ""}>
           {big && <p className="text-[13px] font-medium text-mute">Calories</p>}
           <p
             className={
@@ -96,12 +96,12 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
 }
 
 const CONFETTI = [
-  ["8%", "30%", "#5cf0dc"], ["16%", "8%", "#ff8a6b"], ["30%", "-2%", "#ffd36b"], ["46%", "-8%", "#9b7bff"],
-  ["64%", "-4%", "#5cf0dc"], ["80%", "6%", "#ff8a6b"], ["92%", "26%", "#ffd36b"], ["88%", "70%", "#9b7bff"],
-  ["10%", "74%", "#ffd36b"], ["52%", "104%", "#5cf0dc"],
+  ["8%", "30%", "#1c9a73"], ["16%", "8%", "#d9703f"], ["30%", "-2%", "#c9a24a"], ["46%", "-8%", "#2b2620"],
+  ["64%", "-4%", "#1c9a73"], ["80%", "6%", "#d9703f"], ["92%", "26%", "#c9a24a"], ["88%", "70%", "#2b2620"],
+  ["10%", "74%", "#c9a24a"], ["52%", "104%", "#1c9a73"],
 ] as const;
 
-/** The reward moment: a neu bubble with the protein you just snapped, and a small burst of confetti. */
+/** The reward moment: a raised pill with the protein you just snapped, and a small burst of confetti. */
 function SnappedHero({ total, calories }: { total: number; calories: number }) {
   return (
     <div className="relative flex flex-col items-center pt-1">
@@ -120,12 +120,12 @@ function SnappedHero({ total, calories }: { total: number; calories: number }) {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={springs.bouncy}
-        className="neu-sm flex flex-col items-center rounded-[40px] px-9 py-3.5"
+        className="neu-lg flex flex-col items-center rounded-[40px] px-9 py-3.5"
       >
         <p className="inline-flex items-center gap-1.5 font-round text-[15px] font-bold text-ink">
           <SparkIcon className="size-4 text-protein" /> Protein snapped!
         </p>
-        <p className="bg-gradient-to-r from-protein via-white to-violet bg-clip-text font-round text-[44px] leading-none font-bold track-display tnum text-transparent">
+        <p className="font-round text-[44px] leading-none font-bold track-display tnum text-protein">
           +<AnimatedNumber value={total} decimals={1} />g
         </p>
       </motion.div>
@@ -184,12 +184,12 @@ export function PortionSheet({
       {!single && entries.length > 1 && (
         <div className="space-y-4">
           <SnappedHero total={totalProtein} calories={totalCalories} />
-          <ul className="space-y-2.5">
+          <ul className="space-y-4">
             {entries.map((e) => (
               <li key={e.id} className="neu-sm flex items-start gap-3 rounded-3xl p-3">
                 <span
                   aria-hidden
-                  className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[26px] shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]"
+                  className="neu-inset grid size-12 shrink-0 place-items-center rounded-2xl text-[26px]"
                 >
                   {foodGlyph(e.name)}
                 </span>
@@ -213,7 +213,7 @@ export function PortionSheet({
                     type="button"
                     onClick={() => onDelete(e.id)}
                     aria-label={`Remove ${e.name}`}
-                    className="-mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+                    className="neu-sm neu-press -mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
                   >
                     <TrashIcon className="size-[18px]" />
                   </button>
@@ -221,6 +221,8 @@ export function PortionSheet({
               </li>
             ))}
           </ul>
+          {/* Pinned so Confirm is always reachable, however many items the AI found. */}
+          <div className="sticky bottom-0 z-10 -mx-6 -mb-1 space-y-3 bg-base px-6 pb-1 pt-3 shadow-[0_-12px_12px_-6px_var(--color-base)]">
           <p className="text-center text-[14px] font-medium text-ink tnum">
             Total: <AnimatedNumber value={totalProtein} decimals={1} />g protein
             {macroSum && (
@@ -231,10 +233,11 @@ export function PortionSheet({
           </p>
           <GlassButton variant="primary" size="lg" className="w-full justify-center gap-2" onClick={onClose}>
             Confirm &amp; Log
-            <span className="rounded-full bg-[#031f27]/15 px-2.5 py-0.5 text-[14px] tnum">
+            <span className="rounded-full bg-black/15 px-2.5 py-0.5 text-[14px] tnum">
               {totalProtein.toFixed(1)}g protein
             </span>
           </GlassButton>
+          </div>
         </div>
       )}
     </GlassBottomSheet>

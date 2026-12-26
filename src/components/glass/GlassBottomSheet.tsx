@@ -85,7 +85,7 @@ export function GlassBottomSheet({
             aria-labelledby={title ? titleId : undefined}
             tabIndex={-1}
             className={cn(
-              "flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden bg-base outline-none",
+              "relative flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden bg-base outline-none",
               "rounded-t-[36px] text-ink",
               className,
             )}

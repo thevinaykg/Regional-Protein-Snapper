@@ -125,7 +125,7 @@ select {
 }
 @utility neu-lg {
   background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
-  box-shadow: 14px 14px 30px var(--neu-lo), -14px -14px 30px var(--neu-hi);
+  box-shadow: 11px 11px 24px var(--neu-lo), -11px -11px 24px var(--neu-hi);
   transition: box-shadow 0.3s var(--neu-ease);
 }
 @utility neu-inset {
