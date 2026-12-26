@@ -39,14 +39,14 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
     <nav
       aria-label="Quick log"
       style={{ bottom: "var(--kb-inset)" }}
-      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-4 pb-[max(0.75rem,var(--safe-bottom))]"
+      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-5 pb-[max(0.75rem,var(--safe-bottom))]"
     >
       <motion.form
         onSubmit={submit}
         initial={{ y: 90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
-        className="neu pointer-events-auto flex w-full max-w-md items-center gap-1.5 rounded-full p-1.5"
+        className="neu-lg pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-full p-2"
       >
         <input
           ref={fileRef}
@@ -73,11 +73,12 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
           Snap Plate
         </GlassButton>
 
+        <div className="neu-inset flex h-12 min-w-0 flex-1 items-center rounded-full pl-4 pr-1 focus-within:ring-2 focus-within:ring-protein-soft">
         <input
           value={speech.listening ? speech.transcript : text}
           readOnly={speech.listening}
           onChange={(e) => setText(e.target.value)}
-          placeholder={speech.listening ? "Listening… say what you ate" : "2 phulkas, 1 katori dal..."}
+          placeholder={speech.listening ? "Listening… say what you ate" : "2 rotis, 1 dal, curd"}
           id="quick-text"
           aria-label="Quick text log"
           enterKeyHint="send"
@@ -85,7 +86,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
           autoComplete="off"
           autoCorrect="off"
           maxLength={500}
-          className="h-12 min-w-0 flex-1 bg-transparent pl-2 pr-1 text-ink outline-none placeholder:text-mute"
+          className="h-full min-w-0 flex-1 bg-transparent pl-1 pr-1 text-ink outline-none placeholder:text-mute"
         />
 
         {onScan && !text.trim() && !speech.listening && (
@@ -146,6 +147,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
             </motion.div>
           ) : null}
         </AnimatePresence>
+        </div>
       </motion.form>
     </nav>
   );

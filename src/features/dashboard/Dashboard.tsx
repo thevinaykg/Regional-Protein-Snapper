@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { springs } from "@/components/glass";
 import { useProteinStore } from "@/features/logger/store";
 import { useStoreHydrated } from "@/features/logger/StoreHydrator";
 import { useDayKey } from "@/features/logger/useDayKey";
@@ -21,6 +22,7 @@ import { WeekCard } from "@/features/insights/WeekCard";
 import { InsightsSheet } from "@/features/insights/InsightsSheet";
 import { GoalSheet } from "@/features/insights/GoalSheet";
 import { lastNDayKeys } from "@/lib/date";
+import { BarcodeIcon } from "@/components/FeatureIcons";
 import { LogAgain } from "./LogAgain";
 import { ManageMealsSheet } from "./ManageMealsSheet";
 import { NudgeCard } from "./NudgeCard";
@@ -253,7 +255,7 @@ export function Dashboard() {
   );
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-md px-4 pt-safe pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
+    <main className="mx-auto min-h-dvh w-full max-w-md px-5 pt-safe pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
       <InstallBanner />
       <header className="flex items-center justify-between gap-2 pb-4 pt-5">
         <div className="flex min-w-0 items-center gap-3">
@@ -261,7 +263,7 @@ export function Dashboard() {
           <img
             src="/icons/icon-192.png"
             alt=""
-            className="size-10 shrink-0 rounded-full ring-1 ring-protein-soft shadow-[0_0_18px_-4px_rgb(92_240_220/0.7)]"
+            className="neu-sm size-11 shrink-0 rounded-full p-1"
           />
           <div className="min-w-0">
             <h1 className="font-round text-[22px] leading-tight font-bold track-title">ProteinSnap</h1>
@@ -275,14 +277,15 @@ export function Dashboard() {
                 type="button"
                 onClick={() => setInsightsOpen(true)}
                 aria-label={`${streak}-day streak. Open insights.`}
-                className="inline-flex h-11 items-center gap-1 rounded-full px-2.5 font-round text-[13px] font-bold text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
+                className="inline-flex h-11 items-center gap-1 rounded-full px-3 font-round text-[13px] font-bold text-ink neu-sm outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
                 <span aria-hidden>🔥</span>
-                {streak}-day streak
+                <span className="tnum">{streak}</span>
+                <span className="sr-only">-day streak</span>
               </button>
             )}
             <p
               className={
-                "neu-sm inline-flex h-8 items-center rounded-full px-2.5 font-round text-[13px] font-bold tnum " +
+                "neu-inset inline-flex h-9 items-center rounded-full px-3 font-round text-[13px] font-bold tnum " +
                 (quota.remaining === 0 ? "text-flame" : "text-ink")
               }
               aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
@@ -293,7 +296,7 @@ export function Dashboard() {
         )}
       </header>
 
-      <div className="space-y-6">
+      <div className="space-y-7">
         <HeroCard protein={totals.protein} goal={goal} calories={totals.calories} macros={macros} empty={entries.length === 0} />
 
         <NudgeCard
@@ -310,16 +313,30 @@ export function Dashboard() {
           {pending && <AnalyzingCard key="analyzing" previewUrl={pending.previewUrl} label={pending.label} />}
         </AnimatePresence>
 
-        <section aria-labelledby="usual-h">
+        <motion.section
+          aria-labelledby="usual-h"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...springs.smooth, delay: 0.1 }}
+        >
           <div className="flex items-center justify-between px-1">
             <h2 id="usual-h" className="font-round text-[22px] font-bold track-title">Usual meals</h2>
+            <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setBarcodeOpen(true)}
+              className="inline-flex h-11 items-center gap-1 rounded-full px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+            >
+              <BarcodeIcon className="size-5" /> Scan
+            </button>
             <button
               type="button"
               onClick={() => setManageOpen(true)}
-              className="inline-flex h-11 items-center px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft rounded-full"
+              className="inline-flex h-11 items-center rounded-full px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
             >
               Manage
             </button>
+            </div>
           </div>
           <UsualMealChips
             meals={orderedMeals}
@@ -329,16 +346,22 @@ export function Dashboard() {
               show(`${meal.name} · ${summary(created).replace("Logged ", "")}`);
             }}
           />
-        </section>
+        </motion.section>
 
         {ready && <LogAgain meals={yesterday} onLog={logAgain} />}
 
         {ready && (
-          <MealTimeline
-            entries={entries}
-            onOpen={(id) => setOpenIds([id])}
-            onDelete={(id) => removeEntry(today, id)}
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...springs.smooth, delay: 0.2 }}
+          >
+            <MealTimeline
+              entries={entries}
+              onOpen={(id) => setOpenIds([id])}
+              onDelete={(id) => removeEntry(today, id)}
+            />
+          </motion.div>
         )}
 
         {ready && <WeekCard days={week.days} target={goal} streak={streak} today={today} onOpen={() => setInsightsOpen(true)} />}
@@ -456,7 +479,6 @@ export function Dashboard() {
         onText={onText}
         onPhoto={onPhoto}
         busy={!!pending}
-        onScan={() => setBarcodeOpen(true)}
         onVoiceError={(m) => show(m, "warn")}
       />
     </main>

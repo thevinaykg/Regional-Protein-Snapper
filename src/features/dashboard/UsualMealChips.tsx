@@ -1,6 +1,7 @@
 "use client";
 
-import { GlassChip } from "@/components/glass";
+import { motion } from "motion/react";
+import { GlassChip, springs } from "@/components/glass";
 import type { UsualMeal } from "@/features/logger/types";
 import { foodGlyph } from "./glyph";
 
@@ -18,25 +19,32 @@ export function UsualMealChips({
     return <p className="text-sm text-mute">Pin a meal from its detail sheet to log it in one tap.</p>;
   }
   return (
-    <div className="no-scrollbar -mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 py-2 [scroll-padding-inline:1rem]">
-      {meals.map((meal) => {
-        const protein = Math.round(meal.items.reduce((s, i) => s + i.protein, 0));
+    <div className="no-scrollbar -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-6 pt-2 [scroll-padding-inline:1.25rem]">
+      {meals.map((meal, i) => {
+        const protein = Math.round(meal.items.reduce((s, it) => s + it.protein, 0));
         return (
-          <GlassChip
+          <motion.div
             key={meal.id}
-            onPress={() => onLog(meal)}
-            aria-label={`Log ${meal.name}`}
-            className="flex w-[88px] flex-col items-center gap-0.5 rounded-[24px] px-1.5 pb-2.5 pt-3 text-center"
+            className="snap-start"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ ...springs.smooth, delay: 0.18 + Math.min(i, 6) * 0.05 }}
           >
-            <span aria-hidden className="text-[30px] leading-none">
-              {foodGlyph(`${meal.name} ${meal.items[0]?.name ?? ""}`)}
-            </span>
-            {meal.id === suggestedId && (
-              <span className="-mb-0.5 rounded-full bg-protein-soft/15 px-2 text-[10px] font-bold uppercase tracking-wide text-protein">Now</span>
-            )}
-            <span className="mt-1 line-clamp-2 min-h-[2.1em] text-[13px] font-semibold leading-tight">{meal.name}</span>
-            <span className="font-round text-[13px] font-bold text-protein tnum">{protein}g</span>
-          </GlassChip>
+            <GlassChip
+              onPress={() => onLog(meal)}
+              aria-label={`Log ${meal.name}`}
+              className="flex min-h-[152px] w-[92px] flex-col items-center gap-1 rounded-[26px] px-1.5 pb-3 pt-3.5 text-center"
+            >
+              <span aria-hidden className="neu-inset grid size-12 place-items-center rounded-full text-[26px] leading-none">
+                {foodGlyph(`${meal.name} ${meal.items[0]?.name ?? ""}`)}
+              </span>
+              {meal.id === suggestedId && (
+                <span className="-mb-1 rounded-full bg-protein-soft/15 px-2 text-[10px] font-bold uppercase tracking-wide text-protein">Now</span>
+              )}
+              <span className="mt-1 line-clamp-2 min-h-[2.1em] text-[13px] font-semibold leading-tight">{meal.name}</span>
+              <span className="mt-auto font-round text-[14px] font-bold text-protein tnum">{protein}g</span>
+            </GlassChip>
+          </motion.div>
         );
       })}
     </div>
