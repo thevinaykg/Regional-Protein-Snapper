@@ -228,7 +228,7 @@ export function PortionSheet({
             ))}
           </ul>
           {/* Pinned so Confirm is always reachable, however many items the AI found. */}
-          <div className="sticky bottom-0 z-10 -mx-6 -mb-1 space-y-3 bg-base px-6 pb-1 pt-3 shadow-[0_-12px_12px_-6px_var(--color-base)]">
+          <div className="sticky bottom-0 z-10 -mx-6 -mb-1 space-y-3 border-t border-[var(--g-edge)] bg-[var(--g-fill-strong)] px-6 pb-1 pt-3 backdrop-blur-xl">
           <p className="text-center text-[14px] font-medium text-ink tnum">
             {t("Total")}: <AnimatedNumber value={totalProtein} decimals={1} />g {t("protein")}
             {macroSum && (

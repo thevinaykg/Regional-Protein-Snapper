@@ -56,7 +56,7 @@ export function SnapScreen({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={springs.smooth}
-          className="fixed inset-0 z-[45] overflow-hidden bg-base"
+          className="fixed inset-0 z-[45] overflow-hidden scene-fill"
         >
           <div className="relative mx-auto h-full w-full max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}

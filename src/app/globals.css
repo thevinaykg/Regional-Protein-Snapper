@@ -280,6 +280,20 @@ html.theme-fade, html.theme-fade * {
 @keyframes drift-c { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(5vmax, 6vmax, 0); } }
 @media (prefers-reduced-motion: reduce) { .scene-blob { animation: none !important; } }
 
+/* A full-screen layer that carries its own copy of the scene (for overlays that must hide the page
+   behind them, such as login or the photo view). */
+@utility scene-fill {
+  background-color: var(--color-base);
+  background-image:
+    radial-gradient(closest-side at 85% 8%, color-mix(in srgb, var(--scene-a) 80%, transparent), transparent),
+    radial-gradient(closest-side at 8% 96%, color-mix(in srgb, var(--scene-b) 75%, transparent), transparent),
+    radial-gradient(closest-side at 0% 48%, color-mix(in srgb, var(--scene-c) 45%, transparent), transparent),
+    radial-gradient(closest-side at 100% 88%, color-mix(in srgb, var(--scene-d) 45%, transparent), transparent);
+  background-size: 130vmax 130vmax, 140vmax 140vmax, 80vmax 80vmax, 90vmax 90vmax;
+  background-position: 100% 0, 0 100%, 0 40%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }

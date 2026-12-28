@@ -65,7 +65,7 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 
 ## Language and theme
 - `lib/prefs.ts`: `{ lang: "en" | "hi", theme: "system" | "light" | "dark" }` under its own key `proteinsnap:prefs` (so it applies before app data hydrates). `THEME_BOOT_SCRIPT` in `<head>` sets `html[data-theme]` before first paint; `ThemeSync` keeps it, `lang` and the `theme-color` meta current and cross-fades theme switches.
-- Dark mode is only token overrides in `globals.css` (`html[data-theme="dark"]`: colours, `--neu-*`, `--scrim`, `--sheet-shadow`). Components must keep using `neu-*` utilities and tokens, never fixed shadows or colours.
+- Dark mode is only token overrides in `globals.css` (`html[data-theme="dark"]`: colours, `--g-*` glass recipe, `--scene-*` lights, `--scrim`, `--sheet-shadow`). Components must keep using `glass-*` utilities and tokens, never fixed shadows, colours or opaque backgrounds on panes.
 - i18n: `useT()` takes the English text as the key and falls back to English, with `{name}` placeholders. Hindi lives in `lib/i18n/hi.ts` and also covers food names, units and meal slots, so stored entries (always saved in English) display in Hindi. Voice recognition follows the app language. Settings opens from the logo on Home.
 
 ## Cloud sync (Firebase, optional)
@@ -76,10 +76,10 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 2. Apple sign-in, account deletion, per-account AI limit
 3. More languages (Tamil, Telugu, Bengali...): add a dictionary next to `lib/i18n/hi.ts`
 
-## Design system: neumorphism
+## Design system: glassmorphism
 
-- One material: warm paper grey (`--color-base`). Shapes are pushed out of it (`neu`, `neu-sm`, `neu-lg`) or pressed into it (`neu-inset`) with a light/dark shadow pair built from `--neu-hi` and `--neu-lo`, light from the top-left. `neu-press` sinks a raised control while pressed or `aria-pressed`. `neu-accent` is the single coloured raised surface (primary actions). All in `globals.css`.
-- Colour carries meaning only: `text-protein` green for protein and progress, `text-flame` for warnings. Text is `text-ink` and `text-mute`, both at AA contrast on the base. `prefers-contrast: more` adds a hard outline to every surface.
-- Hero: `ProteinRing` is a dial: raised plate, pressed groove, raised centre button, green arc with a knob that rides its end.
-- Motion: springs in `components/glass/springs.ts`. Press physics is a scale spring plus a raised-to-inset shadow transition; selected controls (portion pills, nav) move a raised or pressed thumb with a shared-layout spring; first load staggers hero, chips and log. `MotionProvider` honors reduced motion.
-- Photo flow: `SnapScreen` shows the photo with opaque raised labels, then hands over to the portion sheet.
+- A colourful scene (`MeshBackground`: saffron, leaf, chilli and sky lights drifting slowly, tuned per theme with `--scene-*`) sits behind frosted panes. `glass-lg` (hero, sheets), `glass` (cards), `glass-sm` (rows, small controls) blur and saturate what is behind them and add a 1px specular edge and a float shadow. `glass-inset` is a non-blurring well (inputs, tracks). `glass-press` dims and settles a pane while pressed or `aria-pressed`. `glass-accent` is the single coloured pane (primary actions). `scene-fill` paints a copy of the scene on full-screen overlays that must hide the page. The old `neu-*` names remain as aliases. All in `globals.css`.
+- Colour carries meaning only: `text-protein` green for protein and progress, `text-flame` for warnings. Text is `text-ink` and `text-mute`, both at AA contrast on the base. `prefers-contrast: more` and `prefers-reduced-transparency` make panes opaque with a hard edge.
+- Hero: `ProteinRing` is a glass dial: frosted plate, shallow channel, clearer centre pane, glowing green arc with a knob that rides its end.
+- Motion: springs in `components/glass/springs.ts`. Press physics is a scale spring plus a pane dim-and-settle; selected controls (portion pills, nav) move a glass thumb with a shared-layout spring; first load staggers hero, chips and log. `MotionProvider` honors reduced motion.
+- Photo flow: `SnapScreen` shows the photo with glass labels, then hands over to the portion sheet.
