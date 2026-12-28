@@ -61,7 +61,7 @@ export function SnapScreen({
           <div className="relative mx-auto h-full w-full max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photoUrl} alt={t("Your plate")} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(43_38_32/0.4),transparent_26%,transparent_58%,rgb(43_38_32/0.4))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_24_18/0.45),transparent_26%,transparent_58%,rgb(10_24_18/0.45))]" />
 
             {parsing && (
               <div
@@ -71,7 +71,7 @@ export function SnapScreen({
             )}
 
             <div className="absolute inset-x-4 top-[max(1rem,env(safe-area-inset-top))]">
-              <div className="flex items-center gap-3 rounded-3xl bg-base px-4 py-3 shadow-[0_10px_26px_rgb(43_38_32/0.4)]">
+              <div className="flex items-center gap-3 glass-lg rounded-3xl px-4 py-3">
                 <SparkIcon className="size-6 shrink-0 text-protein" />
                 <div className="min-w-0 flex-1">
                   <p className="font-round text-[15px] font-bold">{parsing ? t("AI parsing meal…") : t("Meal parsed")}</p>
@@ -95,7 +95,7 @@ export function SnapScreen({
               <button
                 type="button"
                 onClick={onContinue}
-                className="neu-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+                className="glass-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
               >
                 {t("Review portions")}
               </button>
@@ -108,7 +108,7 @@ export function SnapScreen({
                   initial={{ opacity: 0, scale: 0.7, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ ...springs.bouncy, delay: 0.08 * i }}
-                  className={`absolute max-w-[60%] rounded-2xl bg-base px-3 py-2 shadow-[0_8px_20px_rgb(43_38_32/0.4)] ${SLOTS[i]}`}
+                  className={`absolute max-w-[60%] glass rounded-2xl px-3 py-2 ${SLOTS[i]}`}
                 >
                   <p className="truncate text-[14px] font-semibold leading-tight">{t(it.name)}</p>
                   <p className="font-round text-[13px] font-bold text-protein tnum">{it.protein.toFixed(1)}g {t("protein")}</p>

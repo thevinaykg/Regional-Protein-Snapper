@@ -37,7 +37,7 @@ export function UsualMealChips({
               aria-label={t("Log {name}", { name: meal.name })}
               className="flex min-h-[152px] w-[92px] flex-col items-center gap-1 rounded-[26px] px-1.5 pb-3 pt-3.5 text-center"
             >
-              <span aria-hidden className="neu-inset grid size-12 place-items-center rounded-full text-[26px] leading-none">
+              <span aria-hidden className="glass-inset grid size-12 place-items-center rounded-full text-[26px] leading-none">
                 {foodGlyph(`${meal.name} ${meal.items[0]?.name ?? ""}`)}
               </span>
               {meal.id === suggestedId && (

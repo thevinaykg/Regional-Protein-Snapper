@@ -51,7 +51,7 @@ function MealRow({
       onDragEnd={onCommit}
       whileDrag={{ scale: 1.03, zIndex: 5 }}
       transition={springs.smooth}
-      className="neu-sm relative list-none rounded-[24px] p-3"
+      className="glass-sm relative list-none rounded-[24px] p-3"
       style={{ touchAction: "pan-y" }}
     >
       <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ function MealRow({
           <TrashIcon className="size-5" />
         </button>
       </div>
-      <div role="group" aria-label={t("Portion for {name}", { name: meal.name })} className="neu-inset mt-2 flex gap-1 rounded-full p-1">
+      <div role="group" aria-label={t("Portion for {name}", { name: meal.name })} className="glass-inset mt-2 flex gap-1 rounded-full p-1">
         {PORTION_OPTIONS.map((m) => {
           const on = portion === m;
           return (
@@ -99,7 +99,7 @@ function MealRow({
               onClick={() => onPortion(m)}
               className={
                 "h-10 flex-1 rounded-full font-round text-[15px] font-bold outline-none focus-visible:ring-2 focus-visible:ring-protein-soft " +
-                (on ? "neu-accent" : "text-mute")
+                (on ? "glass-accent" : "text-mute")
               }
             >
               {m}x
@@ -162,7 +162,7 @@ export function ManageMealsSheet({
         <p className="-mt-1 text-[15px] text-mute">{t("Drag to reorder. Pinned meals log in one tap.")}</p>
 
         {order.length === 0 ? (
-          <p className="neu-inset rounded-[22px] px-4 py-6 text-center text-[15px] text-mute">{t("Nothing pinned yet.")}</p>
+          <p className="glass-inset rounded-[22px] px-4 py-6 text-center text-[15px] text-mute">{t("Nothing pinned yet.")}</p>
         ) : (
           <Reorder.Group axis="y" values={order} onReorder={setDragOrder} className="space-y-3 p-0">
             {order.map((meal) => (
@@ -188,7 +188,7 @@ export function ManageMealsSheet({
               e.preventDefault();
               pinTyped();
             }}
-            className="neu-inset flex items-center gap-1 rounded-full p-1.5 pl-5"
+            className="glass-inset flex items-center gap-1 rounded-full p-1.5 pl-5"
           >
             <input
               value={text}
@@ -210,7 +210,7 @@ export function ManageMealsSheet({
             <h3 id="pin-recent-h" className="mb-2 font-round text-[18px] font-bold track-title">{t("Pin from your log")}</h3>
             <ul className="space-y-2 p-0">
               {recent.map((e) => (
-                <li key={e.id} className="neu-sm flex list-none items-center gap-3 rounded-[20px] py-2 pl-4 pr-2">
+                <li key={e.id} className="glass-sm flex list-none items-center gap-3 rounded-[20px] py-2 pl-4 pr-2">
                   <span aria-hidden className="text-[22px]">{foodGlyph(e.name)}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-round text-[15px] font-bold">{t(e.name)}</p>

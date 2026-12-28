@@ -9,8 +9,8 @@ export type GlassButtonVariant = "glass" | "primary" | "ghost";
 export type GlassButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClass: Record<GlassButtonVariant, string> = {
-  glass: "neu-sm neu-press text-ink",
-  primary: "neu-accent",
+  glass: "glass-sm glass-press text-ink",
+  primary: "glass-accent",
   ghost: "text-ink",
 };
 

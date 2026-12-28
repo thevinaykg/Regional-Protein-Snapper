@@ -1,12 +1,16 @@
 /**
- * Neumorphism needs one flat material, so the "scene" is just the paper the surfaces are pushed
- * out of, with a faint grain so the big flat area does not look like a screenshot.
- * Fixed and non-interactive.
+ * The scene behind the glass. Glass only reads as glass when there is something colourful to
+ * blur, so this is four soft light sources (saffron, leaf, chilli, sky) on a pale base. They
+ * drift very slowly and the drift stops for reduced motion. Fixed, non-interactive, and cheap:
+ * plain radial gradients, no filters.
  */
 export function MeshBackground() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-base">
-      <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>')]" />
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-base">
+      <div className="scene-blob scene-a" />
+      <div className="scene-blob scene-b" />
+      <div className="scene-blob scene-c" />
+      <div className="scene-blob scene-d" />
     </div>
   );
 }

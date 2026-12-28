@@ -21,7 +21,7 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
   const t = useT();
   const uid = useId();
   return (
-    <div role="group" aria-label={t("Portion size")} className="neu-inset flex gap-1 rounded-full p-1">
+    <div role="group" aria-label={t("Portion size")} className="glass-inset flex gap-1 rounded-full p-1">
       {PORTION_OPTIONS.map((m) => {
         const on = portion === m;
         return (
@@ -45,7 +45,7 @@ function PortionPills({ portion, onPick }: { portion: number; onPick: (m: number
                 layoutId={`${uid}-thumb`}
                 transition={springs.bouncy}
                 aria-hidden
-                className="neu-sm absolute inset-0 rounded-full"
+                className="glass-sm absolute inset-0 rounded-full"
               />
             )}
             <span className="relative">{m}x</span>
@@ -62,7 +62,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
   return (
     <>
       <div className={big ? "grid grid-cols-2 gap-3" : "flex items-baseline gap-4"}>
-        <div className={big ? "neu-inset rounded-3xl p-4" : ""}>
+        <div className={big ? "glass-inset rounded-3xl p-4" : ""}>
           {big && <p className="text-[13px] font-medium text-mute">{t("Protein")}</p>}
           <p
             className={
@@ -75,7 +75,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
             <span className="ml-0.5 text-base font-semibold text-protein/80">g</span>
           </p>
         </div>
-        <div className={big ? "neu-inset rounded-3xl p-4" : ""}>
+        <div className={big ? "glass-inset rounded-3xl p-4" : ""}>
           {big && <p className="text-[13px] font-medium text-mute">{t("Calories")}</p>}
           <p
             className={
@@ -99,8 +99,8 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
 }
 
 const CONFETTI = [
-  ["8%", "30%", "#1c9a73"], ["16%", "8%", "#d9703f"], ["30%", "-2%", "#c9a24a"], ["46%", "-8%", "#2b2620"],
-  ["64%", "-4%", "#1c9a73"], ["80%", "6%", "#d9703f"], ["92%", "26%", "#c9a24a"], ["88%", "70%", "#2b2620"],
+  ["8%", "30%", "#1c9a73"], ["16%", "8%", "#d9703f"], ["30%", "-2%", "#c9a24a"], ["46%", "-8%", "#7fb8e8"],
+  ["64%", "-4%", "#1c9a73"], ["80%", "6%", "#d9703f"], ["92%", "26%", "#c9a24a"], ["88%", "70%", "#7fb8e8"],
   ["10%", "74%", "#c9a24a"], ["52%", "104%", "#1c9a73"],
 ] as const;
 
@@ -124,7 +124,7 @@ function SnappedHero({ total, calories }: { total: number; calories: number }) {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={springs.bouncy}
-        className="neu-lg flex flex-col items-center rounded-[40px] px-9 py-3.5"
+        className="glass-lg flex flex-col items-center rounded-[40px] px-9 py-3.5"
       >
         <p className="inline-flex items-center gap-1.5 font-round text-[15px] font-bold text-ink">
           <SparkIcon className="size-4 text-protein" /> {t("Protein snapped!")}
@@ -192,10 +192,10 @@ export function PortionSheet({
           <SnappedHero total={totalProtein} calories={totalCalories} />
           <ul className="space-y-4">
             {entries.map((e) => (
-              <li key={e.id} className="neu-sm flex items-start gap-3 rounded-3xl p-3">
+              <li key={e.id} className="glass-sm flex items-start gap-3 rounded-3xl p-3">
                 <span
                   aria-hidden
-                  className="neu-inset grid size-12 shrink-0 place-items-center rounded-2xl text-[26px]"
+                  className="glass-inset grid size-12 shrink-0 place-items-center rounded-2xl text-[26px]"
                 >
                   {foodGlyph(e.name)}
                 </span>
@@ -219,7 +219,7 @@ export function PortionSheet({
                     type="button"
                     onClick={() => onDelete(e.id)}
                     aria-label={t("Remove {name}", { name: e.name })}
-                    className="neu-sm neu-press -mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+                    className="glass-sm glass-press -mr-1 mt-1 grid size-11 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
                   >
                     <TrashIcon className="size-[18px]" />
                   </button>

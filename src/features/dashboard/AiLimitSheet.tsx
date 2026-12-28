@@ -26,7 +26,7 @@ export function AiLimitSheet({
         </p>
 
         <div className="space-y-3">
-          <div className="neu-sm rounded-3xl p-4">
+          <div className="glass-sm rounded-3xl p-4">
             <p className="font-round text-[17px] font-bold">{t("Type it, instantly")}</p>
             <p className="mt-1 text-sm text-mute">
               {t("The on-device parser is unlimited and works offline. Try “2 rotis, 1 katori urad dal, curd” or “100g paneer bhurji”.")}
@@ -35,7 +35,7 @@ export function AiLimitSheet({
               {t("Use quick text")}
             </GlassButton>
           </div>
-          <div className="neu-sm rounded-3xl p-4">
+          <div className="glass-sm rounded-3xl p-4">
             <p className="font-round text-[17px] font-bold">{t("Tap a usual meal")}</p>
             <p className="mt-1 text-sm text-mute">
               {t("One tap logs your pinned meals. You can pin any logged meal from its detail sheet.")}

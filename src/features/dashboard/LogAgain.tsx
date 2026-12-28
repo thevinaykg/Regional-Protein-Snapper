@@ -28,7 +28,7 @@ export function LogAgain({ meals, onLog }: { meals: LoggedMeal[]; onLog: (meal: 
               onLog(m);
             }}
             aria-label={t("Log {meal} again: {items}", { meal: t(m.label), items: m.items.map((e) => t(e.name)).join(", ") })}
-            className="neu-sm neu-press w-[168px] shrink-0 snap-start rounded-[24px] p-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+            className="glass-sm glass-press w-[168px] shrink-0 snap-start rounded-[24px] p-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
           >
             <span className="flex items-center justify-between">
               <span className="text-[12px] font-bold uppercase tracking-wide text-mute">{t(m.label)}</span>

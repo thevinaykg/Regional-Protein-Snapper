@@ -9,9 +9,9 @@ export type GlassCardVariant = "default" | "strong" | "subtle";
 export type GlassCardPadding = "none" | "sm" | "md" | "lg";
 
 const variantClass: Record<GlassCardVariant, string> = {
-  default: "neu",
-  strong: "neu-lg",
-  subtle: "neu-inset",
+  default: "glass",
+  strong: "glass-lg",
+  subtle: "glass-inset",
 };
 
 const paddingClass: Record<GlassCardPadding, string> = {
@@ -58,7 +58,7 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(function Gla
         "rounded-glass text-ink",
         variantClass[variant],
         paddingClass[padding],
-        interactive && "neu-press cursor-pointer",
+        interactive && "glass-press cursor-pointer",
         className,
       )}
       {...rest}

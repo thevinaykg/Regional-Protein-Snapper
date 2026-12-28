@@ -273,7 +273,7 @@ export function Dashboard() {
             type="button"
             onClick={() => setSettingsOpen(true)}
             aria-label={t("Settings")}
-            className="neu-sm neu-press size-11 shrink-0 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+            className="glass-sm glass-press size-11 shrink-0 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-192.png" alt="" className="size-full rounded-full" />
@@ -290,7 +290,7 @@ export function Dashboard() {
                 type="button"
                 onClick={() => setInsightsOpen(true)}
                 aria-label={t("{n}-day streak. Open insights.", { n: streak })}
-                className="inline-flex h-11 items-center gap-1 rounded-full px-3 font-round text-[13px] font-bold text-ink neu-sm outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
+                className="inline-flex h-11 items-center gap-1 rounded-full px-3 font-round text-[13px] font-bold text-ink glass-sm outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
                 <span aria-hidden>🔥</span>
                 <span className="tnum">{streak}</span>
                 <span className="sr-only">{t("-day streak")}</span>
@@ -298,7 +298,7 @@ export function Dashboard() {
             )}
             <p
               className={
-                "neu-inset inline-flex h-9 items-center rounded-full px-3 font-round text-[13px] font-bold tnum " +
+                "glass-inset inline-flex h-9 items-center rounded-full px-3 font-round text-[13px] font-bold tnum " +
                 (quota.remaining === 0 ? "text-flame" : "text-ink")
               }
               aria-label={t("{n} of {max} AI parses left today", { n: quota.remaining, max: quota.limit })}

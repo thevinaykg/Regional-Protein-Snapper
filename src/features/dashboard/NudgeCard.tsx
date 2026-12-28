@@ -28,7 +28,7 @@ export function NudgeCard({
           transition={springs.smooth}
           role="status"
         >
-          <div className="neu-inset flex items-center gap-3 rounded-[26px] py-2.5 pl-4 pr-2">
+          <div className="glass-inset flex items-center gap-3 rounded-[26px] py-2.5 pl-4 pr-2">
             {nudge.kind === "done" ? (
               <CheckIcon className="size-6 shrink-0 text-protein" />
             ) : (

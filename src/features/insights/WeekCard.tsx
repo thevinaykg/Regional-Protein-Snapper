@@ -38,7 +38,7 @@ export function WeekCard({
         whileTap={{ scale: 0.985 }}
         transition={springs.snappy}
         aria-label={t("Week of protein: {n} of 7 days on target. Open insights.", { n: hits })}
-        className="neu block w-full rounded-[28px] p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+        className="glass block w-full rounded-[28px] p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
       >
         <div className="relative flex h-32 items-end gap-2.5">
           {/* Target line */}
@@ -51,7 +51,7 @@ export function WeekCard({
             const h = d.protein > 0 ? Math.max(6, (d.protein / top) * 100) : 0;
             return (
               <div key={d.day} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-                <div className="neu-inset relative flex h-full w-full items-end overflow-hidden rounded-full p-[3px]">
+                <div className="glass-inset relative flex h-full w-full items-end overflow-hidden rounded-full p-[3px]">
                   <motion.div
                     initial={{ height: 0 }}
                     animate={{ height: `${h}%` }}

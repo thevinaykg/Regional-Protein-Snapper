@@ -16,8 +16,8 @@ export interface ProteinRingProps {
 const STROKE = 16;
 
 /**
- * The hero as a physical dial: a raised plate with a groove pressed around its edge, a green
- * arc filling the groove, and a raised button in the middle that carries the number.
+ * The hero as a glass dial: a frosted plate with a shallow channel around its edge, a glowing
+ * green arc filling the channel, and a clearer pane in the middle that carries the number.
  * The arc and its knob settle with one spring, so they always move together.
  */
 export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRingProps) {
@@ -36,23 +36,23 @@ export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRing
       role="img"
       aria-label={t("{n} of {goal} grams of protein", { n: Math.round(current), goal })}
     >
-      {/* plate, groove, centre button: three depths from one material */}
-      <div className="neu-lg absolute inset-0 rounded-full" />
-      <div className="neu-inset absolute inset-[17px] rounded-full" />
-      <div className="neu absolute inset-[48px] rounded-full" />
+      {/* plate, channel, centre pane: three depths of one material */}
+      <div className="glass-lg absolute inset-0 rounded-full" />
+      <div className="glass-inset absolute inset-[17px] rounded-full" />
+      <div className="glass-sm absolute inset-[48px] rounded-full" />
 
       {done && (
         <div
           aria-hidden
-          className="absolute inset-[17px] animate-breathe rounded-full shadow-[0_0_0_5px_rgb(28_154_115/0.28)]"
+          className="absolute inset-[17px] animate-breathe rounded-full shadow-[0_0_0_5px_rgb(63_199_154/0.4)]"
         />
       )}
 
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 overflow-visible">
         <defs>
           <linearGradient id={`${uid}-arc`} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#137354" />
-            <stop offset="100%" stopColor="#2fc08f" />
+            <stop offset="0%" stopColor="#0f8f68" />
+            <stop offset="100%" stopColor="#45d9a6" />
           </linearGradient>
         </defs>
         <g transform={`rotate(-90 ${c} ${c})`}>
@@ -67,7 +67,7 @@ export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRing
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: progress, opacity: progress > 0 ? 1 : 0 }}
             transition={{ pathLength: springs.gentle, opacity: { duration: 0.2 } }}
-            style={{ filter: "drop-shadow(1px 2px 2px rgb(19 115 84 / 0.4))" }}
+            style={{ filter: "drop-shadow(0 0 7px rgb(46 200 150 / 0.65))" }}
           />
         </g>
         {/* Knob riding the end of the arc */}
@@ -77,7 +77,7 @@ export function ProteinRing({ current, goal, calories, size = 252 }: ProteinRing
           animate={{ rotate: progress * 360, opacity: progress > 0 ? 1 : 0 }}
           transition={{ rotate: springs.gentle, opacity: { duration: 0.2 } }}
         >
-          <circle cx={c} cy={c - r} r={5.5} fill="#f4f0e8" style={{ filter: "drop-shadow(0 1px 2px rgb(10 60 42 / 0.55))" }} />
+          <circle cx={c} cy={c - r} r={5.5} fill="#ffffff" style={{ filter: "drop-shadow(0 1px 3px rgb(10 60 42 / 0.6))" }} />
         </motion.g>
       </svg>
 

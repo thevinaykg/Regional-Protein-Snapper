@@ -19,7 +19,7 @@ export interface LiquidNavBarProps {
 }
 
 /**
- * Floating neumorphic tab bar. A "liquid lens" highlight springs between tabs
+ * Floating glass tab bar. A "liquid lens" highlight springs between tabs
  * (shared layout animation). Sits above the iOS home bar via safe-area inset.
  */
 export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNavBarProps) {
@@ -35,7 +35,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
         className={cn(
-          "neu pointer-events-auto flex w-full max-w-sm items-center justify-between gap-1 rounded-full p-1.5",
+          "glass pointer-events-auto flex w-full max-w-sm items-center justify-between gap-1 rounded-full p-1.5",
           className,
         )}
       >
@@ -61,7 +61,7 @@ export function LiquidNavBar({ items, activeId, onChange, className }: LiquidNav
                     layoutId={`${lensId}-lens`}
                     transition={springs.bouncy}
                     aria-hidden
-                    className="neu-inset absolute inset-0 rounded-full"
+                    className="glass-inset absolute inset-0 rounded-full"
                   />
                 )}
                 <span className="relative">{item.icon}</span>

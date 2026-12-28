@@ -124,7 +124,7 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
       <div className="space-y-4 pb-2">
         {phase === "scan" && (
           <>
-            <div className="neu-inset relative aspect-[4/3] overflow-hidden rounded-[28px]">
+            <div className="glass-inset relative aspect-[4/3] overflow-hidden rounded-[28px]">
               {!cameraNote && (
                 <>
                   <video ref={videoRef} playsInline muted className="size-full object-cover" />
@@ -144,7 +144,7 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
                 e.preventDefault();
                 void lookup(manual);
               }}
-              className="neu-inset flex items-center gap-1 rounded-full p-1.5 pl-5"
+              className="glass-inset flex items-center gap-1 rounded-full p-1.5 pl-5"
             >
               <input
                 value={manual}
@@ -160,12 +160,12 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
         )}
 
         {phase === "looking" && (
-          <div className="neu-shimmer h-40 rounded-[28px]" role="status" aria-label={t("Looking up product")} />
+          <div className="glass-shimmer h-40 rounded-[28px]" role="status" aria-label={t("Looking up product")} />
         )}
 
         {phase === "found" && food && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={springs.smooth} className="space-y-4">
-            <div className="neu rounded-[28px] p-5">
+            <div className="glass rounded-[28px] p-5">
               <p className="font-round text-[20px] font-bold leading-tight track-title">{food.name}</p>
               {food.brand && <p className="text-[14px] font-medium text-mute">{food.brand}</p>}
               <p className="mt-3 font-round text-[44px] font-extrabold leading-none track-display text-protein tnum">
@@ -185,7 +185,7 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
 
         {(phase === "missing" || phase === "error") && (
           <div className="space-y-3 text-center">
-            <p className="neu-inset rounded-[22px] px-4 py-6 text-[15px] text-mute">
+            <p className="glass-inset rounded-[22px] px-4 py-6 text-[15px] text-mute">
               {phase === "missing"
                 ? t("That pack isn't in the open database, or has no protein listed. Type it in the log instead.")
                 : t("Couldn't reach the product database. Check your connection and try again.")}

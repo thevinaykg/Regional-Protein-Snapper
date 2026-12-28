@@ -20,7 +20,7 @@ export interface GlassBottomSheetProps {
 const subscribe = () => () => {};
 
 /**
- * Draggable raised sheet that springs up from the bottom.
+ * Draggable frosted sheet that springs up from the bottom.
  * Drag the handle area down to dismiss; scrim tap and Escape also close.
  * Rendered in a portal so it sits above the nav bar.
  */
@@ -70,7 +70,7 @@ export function GlassBottomSheet({
           <motion.div
             key="scrim"
             aria-hidden
-            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[3px]"
+            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[6px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -85,11 +85,11 @@ export function GlassBottomSheet({
             aria-labelledby={title ? titleId : undefined}
             tabIndex={-1}
             className={cn(
-              "relative flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden bg-base outline-none",
-              "rounded-t-[36px] text-ink",
+              "relative flex max-h-[calc(88dvh-var(--kb-inset))] w-full max-w-md flex-col overflow-hidden outline-none",
+              "glass-lg rounded-t-[36px] border-b-0 text-ink",
               className,
             )}
-            style={{ boxShadow: "var(--sheet-shadow), inset 0 2px 0 var(--neu-hi)" }}
+            style={{ boxShadow: "var(--sheet-shadow), inset 0 1.5px 0 var(--g-edge)" }}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -106,7 +106,7 @@ export function GlassBottomSheet({
               className="flex shrink-0 cursor-grab touch-none flex-col items-center px-6 pb-2 pt-3 active:cursor-grabbing"
               onPointerDown={(e) => dragControls.start(e)}
             >
-              <span className="neu-inset h-[7px] w-11 rounded-full" />
+              <span className="h-[5px] w-10 rounded-full bg-ink/25" />
               {title && (
                 <h2 id={titleId} className="mt-3 w-full font-round text-[22px] font-bold track-title">
                   {title}

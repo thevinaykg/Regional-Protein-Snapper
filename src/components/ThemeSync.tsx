@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { resolveTheme, usePrefs } from "@/lib/prefs";
 
-const COLORS = { light: "#e6e0d6", dark: "#25221e" };
+const COLORS = { light: "#e9efe6", dark: "#0c1713" };
 
 /** Keeps <html data-theme>, lang and the browser chrome colour in step with the saved preferences. */
 export function ThemeSync() {

@@ -27,7 +27,7 @@ export function GlassChip({ children, onPress, className, ...rest }: GlassChipPr
         if (scope.current) animate(scope.current, { scale: 1 }, springs.bouncy);
       }}
       className={cn(
-        "neu-sm neu-press shrink-0 snap-start text-ink",
+        "glass-sm glass-press shrink-0 snap-start text-ink",
         "min-h-12 min-w-[44px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft",
         className,
       )}

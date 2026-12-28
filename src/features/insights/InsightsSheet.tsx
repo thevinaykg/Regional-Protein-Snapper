@@ -35,7 +35,7 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
               title={`${c.day}: ${Math.round(c.protein)}g`}
               className={
                 "aspect-square rounded-[10px] " +
-                (c.entries === 0 ? "neu-inset " : "") +
+                (c.entries === 0 ? "glass-inset " : "") +
                 (c.day === today ? "ring-2 ring-ink/70 " : "")
               }
               style={
@@ -64,7 +64,7 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
 
 function Stat({ label, value, unit, sub }: { label: string; value: number | null; unit: string; sub?: string }) {
   return (
-    <div className="neu-inset rounded-[22px] px-4 py-3">
+    <div className="glass-inset rounded-[22px] px-4 py-3">
       <p className="text-[13px] font-semibold text-mute">{label}</p>
       <p className="mt-0.5 font-round text-[26px] font-bold leading-tight track-title tnum">
         {value === null ? "–" : <AnimatedNumber value={Math.round(value)} />}
@@ -130,7 +130,7 @@ export function InsightsSheet({
         <section aria-labelledby="trend-h">
           <h3 id="trend-h" className="mb-2.5 font-round text-[18px] font-bold track-title">{t("Weekly trends")}</h3>
           {week.loggedDays === 0 ? (
-            <p className="neu-inset rounded-[22px] px-4 py-5 text-center text-[15px] text-mute">
+            <p className="glass-inset rounded-[22px] px-4 py-5 text-center text-[15px] text-mute">
               {t("Log a few meals and your weekly averages show up here.")}
             </p>
           ) : (

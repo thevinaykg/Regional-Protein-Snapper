@@ -18,7 +18,7 @@ export interface QuickLogDockProps {
   onVoiceError?: (message: string) => void;
 }
 
-/** Floating neu dock: [camera] [quick text input]. Camera opens the phone camera directly. */
+/** Floating glass dock: [camera] [quick text input]. Camera opens the phone camera directly. */
 export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceError }: QuickLogDockProps) {
   const t = useT();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -48,7 +48,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
         initial={{ y: 90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={springs.smooth}
-        className="neu-lg pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-full p-2"
+        className="glass-lg pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-full p-2"
       >
         <input
           ref={fileRef}
@@ -75,7 +75,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
           {t("Snap Plate")}
         </GlassButton>
 
-        <div className="neu-inset flex h-12 min-w-0 flex-1 items-center rounded-full pl-4 pr-1 focus-within:ring-2 focus-within:ring-protein-soft">
+        <div className="glass-inset flex h-12 min-w-0 flex-1 items-center rounded-full pl-4 pr-1 focus-within:ring-2 focus-within:ring-protein-soft">
         <input
           value={speech.listening ? speech.transcript : text}
           readOnly={speech.listening}

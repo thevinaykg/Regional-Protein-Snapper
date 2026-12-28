@@ -41,7 +41,7 @@ export function MealRow({
     >
       <span
         aria-hidden
-        className="neu-sm absolute left-0 top-1/2 grid size-[17px] -translate-y-1/2 place-items-center rounded-full"
+        className="glass-sm absolute left-0 top-1/2 grid size-[17px] -translate-y-1/2 place-items-center rounded-full"
       >
         <span className="size-[7px] rounded-full bg-protein-soft" />
       </span>
@@ -53,7 +53,7 @@ export function MealRow({
           type="button"
           onClick={remove}
           aria-label={t("Delete {name}", { name: entry.name })}
-          className="neu-sm neu-press grid size-12 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+          className="glass-sm glass-press grid size-12 place-items-center rounded-full text-flame outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
         >
           <TrashIcon />
         </button>
@@ -77,7 +77,7 @@ export function MealRow({
         tabIndex={0}
         aria-label={t("{name}, {qty}, {g} grams protein. Open portion editor", { name: t(entry.name), qty: fq(entry.qty, entry.unit), g: entry.protein })}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
-        className="neu-sm neu-press relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+        className="glass-sm glass-press relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
       >
         <div className="flex items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">
