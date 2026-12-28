@@ -5,6 +5,8 @@ import { StoreHydrator } from "@/features/logger/StoreHydrator";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { ViewportVars } from "@/components/ViewportVars";
 import { MotionProvider } from "@/components/MotionProvider";
+import { ThemeSync } from "@/components/ThemeSync";
+import { THEME_BOOT_SCRIPT } from "@/lib/prefs";
 
 export const metadata: Metadata = {
   title: "ProteinSnap",
@@ -32,14 +34,18 @@ export const viewport: Viewport = {
   viewportFit: "cover", // lets us paint under the notch and use env(safe-area-inset-*)
   interactiveWidget: "resizes-content", // Android Chrome: the keyboard shrinks the layout viewport, so fixed docks ride above it
   themeColor: "#e6e0d6",
-  colorScheme: "dark",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased">
         <MeshBackground />
+        <ThemeSync />
         <StoreHydrator />
         <RegisterServiceWorker />
         <ViewportVars />

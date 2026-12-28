@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { SparkIcon, springs } from "@/components/glass";
+import { useT } from "@/lib/i18n";
 
 export interface SnapItem {
   name: string;
@@ -41,6 +42,7 @@ export function SnapScreen({
   /** Skip the callouts moment and go straight to the portion sheet. */
   onContinue?: () => void;
 }) {
+  const t = useT();
   const parsing = phase === "parsing";
   return (
     <AnimatePresence>
@@ -49,7 +51,7 @@ export function SnapScreen({
           key="snap"
           role={parsing ? "status" : undefined}
           aria-live="polite"
-          aria-label={parsing ? "Reading your plate…" : undefined}
+          aria-label={parsing ? t("Reading your plate…") : undefined}
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
@@ -58,7 +60,7 @@ export function SnapScreen({
         >
           <div className="relative mx-auto h-full w-full max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photoUrl} alt="Your plate" className="absolute inset-0 size-full object-cover" />
+            <img src={photoUrl} alt={t("Your plate")} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(43_38_32/0.4),transparent_26%,transparent_58%,rgb(43_38_32/0.4))]" />
 
             {parsing && (
@@ -72,7 +74,7 @@ export function SnapScreen({
               <div className="flex items-center gap-3 rounded-3xl bg-base px-4 py-3 shadow-[0_10px_26px_rgb(43_38_32/0.4)]">
                 <SparkIcon className="size-6 shrink-0 text-protein" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-round text-[15px] font-bold">{parsing ? "AI parsing meal…" : "Meal parsed"}</p>
+                  <p className="font-round text-[15px] font-bold">{parsing ? t("AI parsing meal…") : t("Meal parsed")}</p>
                   <div className="mt-1.5 flex h-6 items-center gap-[3px]" aria-hidden>
                     {BARS.map((b, i) => (
                       <span
@@ -95,7 +97,7 @@ export function SnapScreen({
                 onClick={onContinue}
                 className="neu-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
               >
-                Review portions
+                {t("Review portions")}
               </button>
             )}
 
@@ -108,8 +110,8 @@ export function SnapScreen({
                   transition={{ ...springs.bouncy, delay: 0.08 * i }}
                   className={`absolute max-w-[60%] rounded-2xl bg-base px-3 py-2 shadow-[0_8px_20px_rgb(43_38_32/0.4)] ${SLOTS[i]}`}
                 >
-                  <p className="truncate text-[14px] font-semibold leading-tight">{it.name}</p>
-                  <p className="font-round text-[13px] font-bold text-protein tnum">{it.protein.toFixed(1)}g protein</p>
+                  <p className="truncate text-[14px] font-semibold leading-tight">{t(it.name)}</p>
+                  <p className="font-round text-[13px] font-bold text-protein tnum">{it.protein.toFixed(1)}g {t("protein")}</p>
                 </motion.div>
               ))}
           </div>

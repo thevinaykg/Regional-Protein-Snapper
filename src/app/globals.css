@@ -64,6 +64,28 @@
   --neu-face-b: #e1dbd0;
   --neu-well: #e2dcd2;
   --neu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scrim: rgb(70 60 46 / 0.34);
+  --sheet-shadow: 0 -14px 40px rgb(70 56 40 / 0.26);
+}
+
+/* Dark: the same material in low light. Light still comes from the top-left, so the "hi" edge is
+   only a little lighter than the surface and the "lo" edge nearly black. Text contrast on base:
+   ink 13:1, mute 6.4:1, protein 8.6:1, flame 6.9:1. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-base: #25221e;
+  --color-ink: #eee8de;
+  --color-mute: #a8a093;
+  --color-protein: #4fd6a4;
+  --color-protein-soft: #2fb98a;
+  --color-flame: #ff9272;
+  --neu-hi: #35322c;
+  --neu-lo: #121110;
+  --neu-face-a: #2b2824;
+  --neu-face-b: #221f1b;
+  --neu-well: #201d1a;
+  --scrim: rgb(8 7 5 / 0.55);
+  --sheet-shadow: 0 -14px 40px rgb(0 0 0 / 0.5);
 }
 
 html {
@@ -100,6 +122,11 @@ select {
 
 ::selection {
   background: rgb(28 154 115 / 0.28);
+}
+
+/* Smooth cross-fade when the theme changes, but never on first paint. */
+html.theme-fade, html.theme-fade * {
+  transition: background-color 0.35s var(--neu-ease), color 0.35s var(--neu-ease), box-shadow 0.35s var(--neu-ease) !important;
 }
 
 /* Type helpers: rounded face, tracking tightens as size grows (never one fixed value). */

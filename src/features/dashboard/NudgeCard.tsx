@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { CheckIcon, CloseIcon, GlassButton, springs } from "@/components/glass";
 import type { Nudge } from "@/features/logger/suggest";
+import { useT } from "@/lib/i18n";
 
 /** One quiet line of encouragement, with a one-tap way to act on it. */
 export function NudgeCard({
@@ -14,6 +15,7 @@ export function NudgeCard({
   onAdd: (n: Nudge) => void;
   onDismiss: () => void;
 }) {
+  const t = useT();
   return (
     <AnimatePresence initial={false}>
       {nudge && (
@@ -37,14 +39,14 @@ export function NudgeCard({
               <p className="text-[13px] font-medium leading-snug text-mute">{nudge.body}</p>
             </div>
             {nudge.suggestion && (
-              <GlassButton variant="primary" size="sm" onClick={() => onAdd(nudge)} aria-label={`Add ${nudge.suggestion.label}`}>
-                Add
+              <GlassButton variant="primary" size="sm" onClick={() => onAdd(nudge)} aria-label={t("Add {name}", { name: nudge.suggestion.label })}>
+                {t("Add")}
               </GlassButton>
             )}
             <button
               type="button"
               onClick={onDismiss}
-              aria-label="Dismiss"
+              aria-label={t("Dismiss")}
               className="grid size-11 shrink-0 place-items-center rounded-full text-mute outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
             >
               <CloseIcon className="size-4" />

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CameraIcon, GlassButton, SendIcon, springs } from "@/components/glass";
 import { BarcodeIcon, MicIcon } from "@/components/FeatureIcons";
 import { useSpeech } from "./useSpeech";
+import { useT } from "@/lib/i18n";
 
 export interface QuickLogDockProps {
   onText: (text: string) => void;
@@ -19,6 +20,7 @@ export interface QuickLogDockProps {
 
 /** Floating neu dock: [camera] [quick text input]. Camera opens the phone camera directly. */
 export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceError }: QuickLogDockProps) {
+  const t = useT();
   const fileRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
 
@@ -37,7 +39,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
 
   return (
     <nav
-      aria-label="Quick log"
+      aria-label={t("Quick log")}
       style={{ bottom: "var(--kb-inset)" }}
       className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-5 pb-[max(0.75rem,var(--safe-bottom))]"
     >
@@ -64,13 +66,13 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
         <GlassButton
           variant="primary"
           size="md"
-          aria-label="Snap a photo of your meal"
+          aria-label={t("Snap a photo of your meal")}
           disabled={busy}
           onClick={() => fileRef.current?.click()}
           className="shrink-0 gap-1.5 px-4 text-[15px]"
         >
           <CameraIcon className="size-5" />
-          Snap Plate
+          {t("Snap Plate")}
         </GlassButton>
 
         <div className="neu-inset flex h-12 min-w-0 flex-1 items-center rounded-full pl-4 pr-1 focus-within:ring-2 focus-within:ring-protein-soft">
@@ -78,9 +80,9 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
           value={speech.listening ? speech.transcript : text}
           readOnly={speech.listening}
           onChange={(e) => setText(e.target.value)}
-          placeholder={speech.listening ? "Listening… say what you ate" : "2 rotis, 1 dal, curd"}
+          placeholder={speech.listening ? t("Listening… say what you ate") : t("2 rotis, 1 dal, curd")}
           id="quick-text"
-          aria-label="Quick text log"
+          aria-label={t("Quick text log")}
           enterKeyHint="send"
           autoCapitalize="none"
           autoComplete="off"
@@ -93,7 +95,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
           <GlassButton
             variant="ghost"
             size="icon"
-            aria-label="Scan a barcode"
+            aria-label={t("Scan a barcode")}
             disabled={busy}
             onClick={onScan}
             className="size-11 shrink-0"
@@ -112,7 +114,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
               transition={springs.snappy}
               className="shrink-0"
             >
-              <GlassButton type="submit" variant="primary" size="icon" aria-label="Log it" disabled={busy} className="size-11">
+              <GlassButton type="submit" variant="primary" size="icon" aria-label={t("Log it")} disabled={busy} className="size-11">
                 <SendIcon className="size-5" />
               </GlassButton>
             </motion.div>
@@ -136,7 +138,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
               <GlassButton
                 variant={speech.listening ? "primary" : "glass"}
                 size="icon"
-                aria-label={speech.listening ? "Stop listening" : "Log by voice"}
+                aria-label={speech.listening ? t("Stop listening") : t("Log by voice")}
                 aria-pressed={speech.listening}
                 disabled={busy}
                 onClick={() => (speech.listening ? speech.stop() : speech.start())}

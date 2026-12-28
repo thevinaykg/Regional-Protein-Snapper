@@ -100,12 +100,14 @@ export function weekSummary(
 
 export const isToday = (day: DayKey) => day === toDayKey();
 
-const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
-export function weekdayLetter(day: DayKey): string {
+const dateOf = (day: DayKey) => {
   const [y, m, d] = day.split("-").map(Number);
-  return WEEKDAYS[new Date(y, m - 1, d).getDay()];
+  return new Date(y, m - 1, d);
+};
+/** One-letter weekday ("M", or "सो" in Hindi). */
+export function weekdayLetter(day: DayKey, locale?: string): string {
+  return dateOf(day).toLocaleDateString(locale ?? "en", { weekday: "narrow" });
 }
-export function weekdayShort(day: DayKey): string {
-  const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString([], { weekday: "short" });
+export function weekdayShort(day: DayKey, locale?: string): string {
+  return dateOf(day).toLocaleDateString(locale ?? [], { weekday: "short" });
 }

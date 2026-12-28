@@ -6,22 +6,25 @@ import { AnimatedNumber, GlassBottomSheet, GlassButton, ShareIcon, springs } fro
 import { SlidersIcon } from "@/components/FeatureIcons";
 import type { DayStat, WeekSummary } from "./stats";
 import { shareWeek } from "./shareCard";
+import { useT } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
 
-const DOW = ["S", "M", "T", "W", "T", "F", "S"];
 
 /** 5-week calendar heatmap: darker green = closer to (or past) the daily target. */
 function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
+  const t = useT();
+  const locale = useLocale();
   const [y, m, d] = days[0].day.split("-").map(Number);
   const lead = new Date(y, m - 1, d).getDay();
   const cells: Array<DayStat | null> = [...Array(lead).fill(null), ...days];
   return (
     <div>
       <div className="mb-1.5 grid grid-cols-7 gap-1.5 text-center font-round text-[12px] font-bold text-mute">
-        {DOW.map((x, i) => (
-          <span key={i}>{x}</span>
+        {Array.from({ length: 7 }, (_, i) => (
+          <span key={i}>{new Date(2024, 0, 7 + i).toLocaleDateString(locale ?? "en", { weekday: "narrow" })}</span>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-1.5" role="img" aria-label="Protein heatmap of the last five weeks">
+      <div className="grid grid-cols-7 gap-1.5" role="img" aria-label={t("Protein heatmap of the last five weeks")}>
         {cells.map((c, i) =>
           c ? (
             <motion.div
@@ -49,11 +52,11 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
         )}
       </div>
       <div className="mt-2.5 flex items-center justify-end gap-1.5 text-[12px] font-medium text-mute">
-        Less
+        {t("Less")}
         {[0.2, 0.4, 0.6, 1].map((o) => (
           <span key={o} className="size-3.5 rounded-[5px]" style={{ background: `rgb(28 154 115 / ${o})` }} />
         ))}
-        Target hit
+        {t("Target hit")}
       </div>
     </div>
   );
@@ -94,6 +97,8 @@ export function InsightsSheet({
   onGoal: () => void;
 }) {
   const [sharing, setSharing] = useState(false);
+  const t = useT();
+  const locale = useLocale();
   const [note, setNote] = useState("");
   const delta = week.deltaProtein;
 
@@ -101,53 +106,53 @@ export function InsightsSheet({
     setSharing(true);
     try {
       const r = await shareWeek(week, target, streak);
-      setNote(r === "downloaded" ? "Saved the card to your downloads." : r === "shared" ? "Shared." : "");
+      setNote(r === "downloaded" ? t("Saved the card to your downloads.") : r === "shared" ? t("Shared.") : "");
     } catch {
-      setNote("Couldn't make the card. Try again.");
+      setNote(t("Couldn't make the card. Try again."));
     } finally {
       setSharing(false);
     }
   };
 
   return (
-    <GlassBottomSheet open={open} onClose={onClose} title="Insights">
+    <GlassBottomSheet open={open} onClose={onClose} title={t("Insights")}>
       <div className="space-y-6 pb-2">
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="Current streak" value={streak} unit={streak === 1 ? " day" : " days"} />
-          <Stat label="Best streak" value={best} unit={best === 1 ? " day" : " days"} />
+          <Stat label={t("Current streak")} value={streak} unit={streak === 1 ? t(" day") : t(" days")} />
+          <Stat label={t("Best streak")} value={best} unit={best === 1 ? t(" day") : t(" days")} />
         </div>
 
         <section aria-labelledby="heat-h">
-          <h3 id="heat-h" className="mb-2.5 font-round text-[18px] font-bold track-title">Last 5 weeks</h3>
+          <h3 id="heat-h" className="mb-2.5 font-round text-[18px] font-bold track-title">{t("Last 5 weeks")}</h3>
           <Heatmap days={heat} today={today} />
         </section>
 
         <section aria-labelledby="trend-h">
-          <h3 id="trend-h" className="mb-2.5 font-round text-[18px] font-bold track-title">Weekly trends</h3>
+          <h3 id="trend-h" className="mb-2.5 font-round text-[18px] font-bold track-title">{t("Weekly trends")}</h3>
           {week.loggedDays === 0 ? (
             <p className="neu-inset rounded-[22px] px-4 py-5 text-center text-[15px] text-mute">
-              Log a few meals and your weekly averages show up here.
+              {t("Log a few meals and your weekly averages show up here.")}
             </p>
           ) : (
             <div className="grid grid-cols-2 gap-3">
               <Stat
-                label="Avg protein"
+                label={t("Avg protein")}
                 value={week.avgProtein}
                 unit="g"
-                sub={delta === null ? `${week.loggedDays} days logged` : `${delta >= 0 ? "+" : "−"}${Math.abs(Math.round(delta))}g vs last week`}
+                sub={delta === null ? t("{n} days logged", { n: week.loggedDays }) : t("{d}g vs last week", { d: `${delta >= 0 ? "+" : "−"}${Math.abs(Math.round(delta))}` })}
               />
-              <Stat label="Days on target" value={week.hitDays} unit="/7" sub={`Target ${target}g`} />
-              <Stat label="Avg calories" value={week.avgCalories} unit=" kcal" />
+              <Stat label={t("Days on target")} value={week.hitDays} unit="/7" sub={t("Target {n}g", { n: target })} />
+              <Stat label={t("Avg calories")} value={week.avgCalories} unit={" " + t("kcal")} />
               <Stat
-                label="Best day"
+                label={t("Best day")}
                 value={week.best ? week.best.protein : null}
                 unit="g"
-                sub={week.best ? new Date(week.best.day + "T00:00").toLocaleDateString([], { weekday: "long" }) : undefined}
+                sub={week.best ? new Date(week.best.day + "T00:00").toLocaleDateString(locale ?? [], { weekday: "long" }) : undefined}
               />
               {week.avgCarbs !== null && week.avgFat !== null && (
                 <>
-                  <Stat label="Avg carbs" value={week.avgCarbs} unit="g" />
-                  <Stat label="Avg fat" value={week.avgFat} unit="g" />
+                  <Stat label={t("Avg carbs")} value={week.avgCarbs} unit="g" />
+                  <Stat label={t("Avg fat")} value={week.avgFat} unit="g" />
                 </>
               )}
             </div>
@@ -156,10 +161,10 @@ export function InsightsSheet({
 
         <div className="flex gap-3">
           <GlassButton size="md" className="flex-1" onClick={onGoal}>
-            <SlidersIcon className="size-5" /> Goal {target}g
+            <SlidersIcon className="size-5" /> {t("Goal")} {target}g
           </GlassButton>
           <GlassButton variant="primary" size="md" className="flex-1" disabled={sharing} onClick={share}>
-            <ShareIcon className="size-5" /> {sharing ? "Making…" : "Share week"}
+            <ShareIcon className="size-5" /> {sharing ? t("Making…") : t("Share week")}
           </GlassButton>
         </div>
         {note && <p role="status" className="-mt-3 text-center text-[13px] font-medium text-mute">{note}</p>}

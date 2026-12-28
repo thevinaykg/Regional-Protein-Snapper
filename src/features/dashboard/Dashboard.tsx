@@ -34,22 +34,26 @@ import { PortionSheet } from "./PortionSheet";
 import { Toast, useToast } from "./Toast";
 import { UsualMealChips } from "./UsualMealChips";
 import { macroTotals, proteinStreak, totalsOf } from "./selectors";
+import { useT } from "@/lib/i18n";
+import type { TFn } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
+import { SettingsSheet } from "@/components/SettingsSheet";
 
 const EMPTY: FoodEntry[] = [];
 
-function dayLabel(day: string) {
+function dayLabel(day: string, locale?: string) {
   const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString([], { weekday: "long", day: "numeric", month: "short" });
+  return new Date(y, m - 1, d).toLocaleDateString(locale ?? [], { weekday: "long", day: "numeric", month: "short" });
 }
 
-const AI_ERRORS: Record<string, string> = {
-  not_configured: "AI parsing isn't set up on this server yet.",
-  rate_limited: "AI is busy. Try again in a moment.",
-  network: "Can't reach AI right now (offline?).",
-  no_food: "Didn't spot any food. Try a clearer shot or type it.",
-  refused: "AI couldn't process that one.",
-  too_large: "That photo is too large.",
-};
+const aiErrors = (t: TFn): Record<string, string> => ({
+  not_configured: t("AI parsing isn't set up on this server yet."),
+  rate_limited: t("AI is busy. Try again in a moment."),
+  network: t("Can't reach AI right now (offline?)."),
+  no_food: t("Didn't spot any food. Try a clearer shot or type it."),
+  refused: t("AI couldn't process that one."),
+  too_large: t("That photo is too large."),
+});
 
 interface SnapView {
   url: string;
@@ -64,6 +68,9 @@ interface Pending {
 }
 
 export function Dashboard() {
+  const t = useT();
+  const locale = useLocale();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const hydrated = useStoreHydrated();
   const today = useDayKey();
   const ready = hydrated && !!today;
@@ -131,9 +138,9 @@ export function Dashboard() {
   const recent = useMemo(() => (ready ? recentDistinct(logs, usualMeals, 8, now) : []), [ready, logs, usualMeals, now]);
   const nudge = useMemo(() => {
     if (!ready) return null;
-    const n = nudgeFor(entries, goal, now);
+    const n = nudgeFor(entries, goal, t, now);
     return n && n.title + n.kind !== dismissedNudge ? n : null;
-  }, [ready, entries, goal, now, dismissedNudge]);
+  }, [ready, entries, goal, now, dismissedNudge, t]);
 
   const logAgain = (m: LoggedMeal) => {
     const created = addEntries(
@@ -143,11 +150,14 @@ export function Dashboard() {
       }),
       today,
     );
-    show(`${m.label} again · +${Math.round(created.reduce((s, e) => s + e.protein, 0))}g protein`);
+    show(t("{meal} again · +{g}g protein", { meal: t(m.label), g: Math.round(created.reduce((s, e) => s + e.protein, 0)) }));
   };
 
-  const summary = (list: Array<{ protein: number }>) =>
-    `Logged +${Math.round(list.reduce((s, e) => s + e.protein, 0))}g protein`;
+  const summary = useCallback(
+    (list: Array<{ protein: number }>) =>
+      t("Logged +{g}g protein", { g: Math.round(list.reduce((s, e) => s + e.protein, 0)) }),
+    [t],
+  );
 
   const finishAi = useCallback(
     (items: Parameters<typeof itemsToEntries>[0], source: "snap" | "text", open = true) => {
@@ -172,12 +182,12 @@ export function Dashboard() {
       if (getAiUsed() >= AI_DAILY_LIMIT) {
         if (local.entries.length > 0) {
           const created = addEntries(local.entries, today);
-          show(`${summary(created)}. AI limit reached, skipped: ${local.unmatched.join(", ")}`, "warn");
+          show(t("{summary}. AI limit reached, skipped: {items}", { summary: summary(created), items: local.unmatched.join(", ") }), "warn");
         } else openLimit();
         return;
       }
       busy.current = true;
-      setPending({ label: "Reading your meal…" });
+      setPending({ label: t("Reading your meal…") });
       try {
         finishAi(await parseMealText(text), "text");
       } catch (err) {
@@ -187,16 +197,16 @@ export function Dashboard() {
           openLimit();
         } else if (local.entries.length > 0) {
           const created = addEntries(local.entries, today);
-          show(`${summary(created)}. Skipped: ${local.unmatched.join(", ")}`, "warn");
+          show(t("{summary}. Skipped: {items}", { summary: summary(created), items: local.unmatched.join(", ") }), "warn");
         } else {
-          show(AI_ERRORS[code] ?? "Couldn't parse that. Try \"2 roti, 1 katori dal\".", "warn");
+          show(aiErrors(t)[code] ?? t("Couldn't parse that. Try \"2 roti, 1 katori dal\"."), "warn");
         }
       } finally {
         busy.current = false;
         setPending(null);
       }
     },
-    [addEntries, finishAi, today, show, openLimit],
+    [addEntries, finishAi, today, show, openLimit, t, summary],
   );
 
   const onPhoto = useCallback(
@@ -209,7 +219,7 @@ export function Dashboard() {
       busy.current = true;
       const url = URL.createObjectURL(file);
       previewRef.current = url;
-      setPending({ label: "Reading your plate…", previewUrl: url });
+      setPending({ label: t("Reading your plate…"), previewUrl: url });
       setSnap({ url, phase: "parsing", items: [] });
       let keepUrl = false;
       try {
@@ -235,7 +245,7 @@ export function Dashboard() {
         if (code === "daily_limit") {
           markAiExhausted();
           openLimit();
-        } else show(AI_ERRORS[code] ?? "Couldn't read that photo.", "warn");
+        } else show(aiErrors(t)[code] ?? t("Couldn't read that photo."), "warn");
         setSnap(null);
         if (code !== "no_food" && code !== "too_large" && code !== "daily_limit") {
           // AI unavailable: let the user name the plate instead.
@@ -251,7 +261,7 @@ export function Dashboard() {
         }
       }
     },
-    [finishAi, show, openLimit],
+    [finishAi, show, openLimit, t],
   );
 
   return (
@@ -259,15 +269,18 @@ export function Dashboard() {
       <InstallBanner />
       <header className="flex items-center justify-between gap-2 pb-4 pt-5">
         <div className="flex min-w-0 items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/icons/icon-192.png"
-            alt=""
-            className="neu-sm size-11 shrink-0 rounded-full p-1"
-          />
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            aria-label={t("Settings")}
+            className="neu-sm neu-press size-11 shrink-0 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/icon-192.png" alt="" className="size-full rounded-full" />
+          </button>
           <div className="min-w-0">
             <h1 className="font-round text-[22px] leading-tight font-bold track-title">ProteinSnap</h1>
-            <p className="truncate text-[13px] font-medium text-mute">{ready ? dayLabel(today) : "\u00A0"}</p>
+            <p className="truncate text-[13px] font-medium text-mute">{ready ? dayLabel(today, locale) : "\u00A0"}</p>
           </div>
         </div>
         {ready && (
@@ -276,11 +289,11 @@ export function Dashboard() {
               <button
                 type="button"
                 onClick={() => setInsightsOpen(true)}
-                aria-label={`${streak}-day streak. Open insights.`}
+                aria-label={t("{n}-day streak. Open insights.", { n: streak })}
                 className="inline-flex h-11 items-center gap-1 rounded-full px-3 font-round text-[13px] font-bold text-ink neu-sm outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
                 <span aria-hidden>🔥</span>
                 <span className="tnum">{streak}</span>
-                <span className="sr-only">-day streak</span>
+                <span className="sr-only">{t("-day streak")}</span>
               </button>
             )}
             <p
@@ -288,7 +301,7 @@ export function Dashboard() {
                 "neu-inset inline-flex h-9 items-center rounded-full px-3 font-round text-[13px] font-bold tnum " +
                 (quota.remaining === 0 ? "text-flame" : "text-ink")
               }
-              aria-label={`${quota.remaining} of ${quota.limit} AI parses left today`}
+              aria-label={t("{n} of {max} AI parses left today", { n: quota.remaining, max: quota.limit })}
             >
               AI {quota.remaining}/{quota.limit}
             </p>
@@ -320,21 +333,21 @@ export function Dashboard() {
           transition={{ ...springs.smooth, delay: 0.1 }}
         >
           <div className="flex items-center justify-between px-1">
-            <h2 id="usual-h" className="font-round text-[22px] font-bold track-title">Usual meals</h2>
+            <h2 id="usual-h" className="font-round text-[22px] font-bold track-title">{t("Usual meals")}</h2>
             <div className="flex items-center">
             <button
               type="button"
               onClick={() => setBarcodeOpen(true)}
               className="inline-flex h-11 items-center gap-1 rounded-full px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
             >
-              <BarcodeIcon className="size-5" /> Scan
+              <BarcodeIcon className="size-5" /> {t("Scan")}
             </button>
             <button
               type="button"
               onClick={() => setManageOpen(true)}
               className="inline-flex h-11 items-center rounded-full px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
             >
-              Manage
+              {t("Manage")}
             </button>
             </div>
           </div>
@@ -343,7 +356,7 @@ export function Dashboard() {
             suggestedId={suggested?.id}
             onLog={(meal) => {
               const created = logUsualMeal(meal.id, today);
-              show(`${meal.name} · ${summary(created).replace("Logged ", "")}`);
+              show(t("{meal} · +{g}g protein", { meal: meal.name, g: Math.round(created.reduce((s, e) => s + e.protein, 0)) }));
             }}
           />
         </motion.section>
@@ -379,7 +392,7 @@ export function Dashboard() {
         onPin={(e) => {
           const { name, qty, unit, protein, calories, base, portion } = e;
           pinUsualMeal({ name, items: [{ name, qty, unit, protein, calories, base, portion }] });
-          show(`Pinned ${name}`);
+          show(t("Pinned {name}", { name }));
         }}
         onDelete={(id) => {
           removeEntry(today, id);
@@ -447,7 +460,7 @@ export function Dashboard() {
           setProteinTarget(grams);
           setProfile({ weightKg, goal: kind });
           setGoalOpen(false);
-          show(`Daily goal set to ${grams}g`);
+          show(t("Daily goal set to {g}g", { g: grams }));
         }}
       />
       <ManageMealsSheet
@@ -460,7 +473,7 @@ export function Dashboard() {
         onRemove={unpinUsualMeal}
         onPin={(m) => {
           pinUsualMeal(m);
-          show(`Pinned ${m.name}`);
+          show(t("Pinned {name}", { name: m.name }));
         }}
         onToast={show}
       />
@@ -474,12 +487,14 @@ export function Dashboard() {
         }}
       />
 
+      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+
       <Toast toast={toast} />
       <QuickLogDock
         onText={onText}
         onPhoto={onPhoto}
         busy={!!pending}
-        onVoiceError={(m) => show(m, "warn")}
+        onVoiceError={(m) => show(t(m), "warn")}
       />
     </main>
   );

@@ -63,10 +63,15 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 - Food library: 50+ regional dishes added, Hindi/regional aliases, Hindi number words, unicode-aware matching (`\b` does not work for Devanagari).
 - Store is `proteinsnap:v1` at persist version 2 (adds `profile`).
 
+## Language and theme
+- `lib/prefs.ts`: `{ lang: "en" | "hi", theme: "system" | "light" | "dark" }` under its own key `proteinsnap:prefs` (so it applies before app data hydrates). `THEME_BOOT_SCRIPT` in `<head>` sets `html[data-theme]` before first paint; `ThemeSync` keeps it, `lang` and the `theme-color` meta current and cross-fades theme switches.
+- Dark mode is only token overrides in `globals.css` (`html[data-theme="dark"]`: colours, `--neu-*`, `--scrim`, `--sheet-shadow`). Components must keep using `neu-*` utilities and tokens, never fixed shadows or colours.
+- i18n: `useT()` takes the English text as the key and falls back to English, with `{name}` placeholders. Hindi lives in `lib/i18n/hi.ts` and also covers food names, units and meal slots, so stored entries (always saved in English) display in Hindi. Voice recognition follows the app language. Settings opens from the logo on Home.
+
 ## Next up
 1. Paywall (RevenueCat) and a hard server-side AI limit tied to an account
 2. Accounts and cloud sync
-3. Hindi UI strings and a light/dark choice (after the neumorphic redesign lands)
+3. More languages (Tamil, Telugu, Bengali...): add a dictionary next to `lib/i18n/hi.ts`
 
 ## Design system: neumorphism
 
