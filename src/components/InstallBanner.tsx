@@ -82,6 +82,7 @@ export function InstallBanner() {
         <motion.aside
           key="a2hs"
           role="region"
+          className="-mx-5 -mb-10 px-5 pb-10"
           aria-label={t("Install ProteinSnap")}
           initial={{ height: 0, opacity: 0, overflow: "hidden" }}
           animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}

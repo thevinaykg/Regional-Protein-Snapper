@@ -40,7 +40,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
     <motion.button
       ref={ref}
       type={type}
-      whileTap={{ scale: 0.97 }}
+      whileTap={{ scale: variant === "glass" ? 1.05 : 0.97 }}
       transition={springs.snappy}
       onClick={(e) => {
         if (haptic && typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.(6);

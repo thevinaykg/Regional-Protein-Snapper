@@ -36,9 +36,9 @@ function panel(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h
   ctx.restore();
 }
 
-/** The same four-light scene as the app background, so the panes have something to float over. */
+/** The same four-light scene (peach, sky, rose, periwinkle) as the app background, so the panes have something to float over. */
 function scene(ctx: CanvasRenderingContext2D) {
-  ctx.fillStyle = "#e9efe6";
+  ctx.fillStyle = "#eceff5";
   ctx.fillRect(0, 0, W, H);
   const blob = (cx: number, cy: number, r: number, color: string, alpha: number) => {
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
@@ -49,10 +49,10 @@ function scene(ctx: CanvasRenderingContext2D) {
     ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = 1;
   };
-  blob(W * 0.95, 60, 900, "#f6c25b", 0.85);
-  blob(40, H * 0.98, 1000, "#3fc79a", 0.8);
-  blob(0, H * 0.45, 560, "#f08a63", 0.5);
-  blob(W, H * 0.9, 620, "#7fb8e8", 0.5);
+  blob(W * 0.95, 60, 900, "#ffcfa8", 0.85);
+  blob(40, H * 0.98, 1000, "#9ccbff", 0.8);
+  blob(0, H * 0.45, 560, "#ffb6c8", 0.5);
+  blob(W, H * 0.9, 620, "#b8c6ff", 0.5);
 }
 
 /** Render the weekly summary as a 1080x1350 PNG, ready for the share sheet. */
@@ -66,10 +66,10 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
 
   scene(ctx);
 
-  ctx.fillStyle = "#13231c";
+  ctx.fillStyle = "#10171f";
   ctx.font = `800 64px ${font}`;
   ctx.fillText("ProteinSnap", 90, 150);
-  ctx.fillStyle = "#43554b";
+  ctx.fillStyle = "#475260";
   ctx.font = `600 36px ${font}`;
   ctx.fillText("My week in protein", 90, 205);
 
@@ -79,14 +79,14 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
   ctx.font = `800 170px ${font}`;
   const avg = `${Math.round(summary.avgProtein)}g`;
   ctx.fillText(avg, 150, 460);
-  ctx.fillStyle = "#43554b";
+  ctx.fillStyle = "#475260";
   ctx.font = `600 38px ${font}`;
   ctx.fillText("average protein per day", 150, 520);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#13231c";
+  ctx.fillStyle = "#10171f";
   ctx.font = `800 96px ${font}`;
   ctx.fillText(`${summary.hitDays}/7`, W - 150, 440);
-  ctx.fillStyle = "#43554b";
+  ctx.fillStyle = "#475260";
   ctx.font = `600 34px ${font}`;
   ctx.fillText(`days over ${target}g`, W - 150, 500);
   ctx.textAlign = "left";
@@ -114,7 +114,7 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
       roundRect(ctx, x + 6, chartTop + chartH - 6 - h, w - 12, h, (w - 12) / 2);
       ctx.fill();
     }
-    ctx.fillStyle = "#43554b";
+    ctx.fillStyle = "#475260";
     ctx.font = `700 34px ${font}`;
     ctx.textAlign = "center";
     ctx.fillText(weekdayLetter(d.day), x + w / 2, by + bh - 36);
@@ -124,7 +124,7 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
   const ty = chartTop + chartH - (target / top) * (chartH - 12) - 6;
   ctx.save();
   ctx.setLineDash([14, 12]);
-  ctx.strokeStyle = "rgba(67,85,75,0.6)";
+  ctx.strokeStyle = "rgba(71,82,96,0.6)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(bx + 40, ty);
@@ -132,10 +132,10 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
   ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = "#13231c";
+  ctx.fillStyle = "#10171f";
   ctx.font = `800 48px ${font}`;
   ctx.fillText(streak > 0 ? `${streak}-day streak` : "Building the habit", 90, 1210);
-  ctx.fillStyle = "#43554b";
+  ctx.fillStyle = "#475260";
   ctx.font = `600 32px ${font}`;
   ctx.fillText("Logged in seconds with ProteinSnap", 90, 1262);
 

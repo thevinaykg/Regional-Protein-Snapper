@@ -1,6 +1,6 @@
 /**
  * The scene behind the glass. Glass only reads as glass when there is something colourful to
- * blur, so this is four soft light sources (saffron, leaf, chilli, sky) on a pale base. They
+ * blur, so this is four soft light sources (peach, sky, rose, periwinkle) on a pale base; deep dusk colours in dark mode. Never green: green belongs to protein. They
  * drift very slowly and the drift stops for reduced motion. Fixed, non-interactive, and cheap:
  * plain radial gradients, no filters.
  */
