@@ -24,12 +24,33 @@ export interface Profile {
   goal?: GoalKind;
 }
 
+/** Bookkeeping for cloud sync. Timestamps are ms since epoch of the last local change. */
+export interface SyncMeta {
+  /** Account the local data last synced with. Data from a different account is never mixed in. */
+  uid?: string;
+  days: Record<DayKey, number>;
+  settings: number;
+  /** Newest remote change already pulled, so a pull only fetches what is new. */
+  lastPull: number;
+}
+
+export const EMPTY_SYNC_META: SyncMeta = { days: {}, settings: 0, lastPull: 0 };
+
+export interface RemoteSnapshot {
+  logs: Record<DayKey, FoodEntry[]>;
+  usualMeals?: UsualMeal[];
+  proteinTarget?: number;
+  profile?: Profile;
+  syncMeta: SyncMeta;
+}
+
 interface ProteinState {
   /** Daily logs keyed by local day. */
   logs: Record<DayKey, FoodEntry[]>;
   usualMeals: UsualMeal[];
   proteinTarget: number;
   profile: Profile;
+  syncMeta: SyncMeta;
 
   addEntry: (entry: NewEntry, day?: DayKey) => FoodEntry;
   addEntries: (entries: NewEntry[], day?: DayKey) => FoodEntry[];
@@ -48,6 +69,11 @@ interface ProteinState {
 
   setProteinTarget: (grams: number) => void;
   setProfile: (patch: Partial<Profile>) => void;
+
+  /** Apply data pulled from the cloud without marking it as a local edit. */
+  applyRemote: (snap: RemoteSnapshot) => void;
+  /** Forget everything tied to a previous account. */
+  resetForAccountSwitch: (uid: string) => void;
 }
 
 export const useProteinStore = create<ProteinState>()(
@@ -57,6 +83,7 @@ export const useProteinStore = create<ProteinState>()(
       usualMeals: SEED_USUAL_MEALS,
       proteinTarget: DEFAULT_PROTEIN_TARGET,
       profile: {},
+      syncMeta: EMPTY_SYNC_META,
 
       addEntry: (entry, day = toDayKey()) => get().addEntries([entry], day)[0],
 
@@ -125,6 +152,36 @@ export const useProteinStore = create<ProteinState>()(
 
       setProteinTarget: (grams) => set({ proteinTarget: Math.max(1, Math.round(grams)) }),
       setProfile: (patch) => set((s) => ({ profile: { ...s.profile, ...patch } })),
+
+      applyRemote: (snap) => {
+        applyingRemote = true;
+        try {
+          set((s) => ({
+            logs: snap.logs,
+            usualMeals: snap.usualMeals ?? s.usualMeals,
+            proteinTarget: snap.proteinTarget ?? s.proteinTarget,
+            profile: snap.profile ?? s.profile,
+            syncMeta: snap.syncMeta,
+          }));
+        } finally {
+          applyingRemote = false;
+        }
+      },
+
+      resetForAccountSwitch: (uid) => {
+        applyingRemote = true;
+        try {
+          set({
+            logs: {},
+            usualMeals: SEED_USUAL_MEALS,
+            proteinTarget: DEFAULT_PROTEIN_TARGET,
+            profile: {},
+            syncMeta: { ...EMPTY_SYNC_META, uid },
+          });
+        } finally {
+          applyingRemote = false;
+        }
+      },
     }),
     {
       name: "proteinsnap:v1",
@@ -138,9 +195,36 @@ export const useProteinStore = create<ProteinState>()(
         usualMeals: s.usualMeals,
         proteinTarget: s.proteinTarget,
         profile: s.profile,
+        syncMeta: s.syncMeta,
       }),
       // Hydrate on the client after mount (see StoreHydrator) to avoid SSR mismatches.
       skipHydration: true,
     },
   ),
 );
+
+/** True while the cloud layer is writing, so those writes aren't stamped as local edits. */
+let applyingRemote = false;
+
+/**
+ * Stamp every local change with the time it happened, per day and for settings. Cloud sync uses
+ * these to decide which side is newer. Skipped during hydration and while applying remote data.
+ */
+useProteinStore.subscribe((state, prev) => {
+  if (applyingRemote || !useProteinStore.persist.hasHydrated()) return;
+  const now = Date.now();
+  let days: Record<DayKey, number> | null = null;
+  for (const day of new Set([...Object.keys(state.logs), ...Object.keys(prev.logs)])) {
+    if (state.logs[day] !== prev.logs[day]) (days ??= { ...state.syncMeta.days })[day] = now;
+  }
+  const settingsChanged =
+    state.usualMeals !== prev.usualMeals || state.proteinTarget !== prev.proteinTarget || state.profile !== prev.profile;
+  if (!days && !settingsChanged) return;
+  useProteinStore.setState({
+    syncMeta: {
+      ...state.syncMeta,
+      days: days ?? state.syncMeta.days,
+      settings: settingsChanged ? now : state.syncMeta.settings,
+    },
+  });
+});

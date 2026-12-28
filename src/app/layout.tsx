@@ -6,6 +6,7 @@ import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { ViewportVars } from "@/components/ViewportVars";
 import { MotionProvider } from "@/components/MotionProvider";
 import { ThemeSync } from "@/components/ThemeSync";
+import { CloudSync } from "@/features/sync/CloudSync";
 import { THEME_BOOT_SCRIPT } from "@/lib/prefs";
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <MeshBackground />
         <ThemeSync />
+        <CloudSync />
         <StoreHydrator />
         <RegisterServiceWorker />
         <ViewportVars />

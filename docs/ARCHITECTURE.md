@@ -68,9 +68,12 @@ All springs live in `components/glass/springs.ts` (`snappy`, `smooth`, `bouncy`,
 - Dark mode is only token overrides in `globals.css` (`html[data-theme="dark"]`: colours, `--neu-*`, `--scrim`, `--sheet-shadow`). Components must keep using `neu-*` utilities and tokens, never fixed shadows or colours.
 - i18n: `useT()` takes the English text as the key and falls back to English, with `{name}` placeholders. Hindi lives in `lib/i18n/hi.ts` and also covers food names, units and meal slots, so stored entries (always saved in English) display in Hindi. Voice recognition follows the app language. Settings opens from the logo on Home.
 
+## Cloud sync (Firebase, optional)
+`features/sync/`: `firebase.ts` (lazy SDK load, `cloudEnabled` from four `NEXT_PUBLIC_FIREBASE_*` vars), `merge.ts` (pure last-write-wins per day and settings, unit-checkable), `cloud.ts` (auth, pull/push engine, `useCloud` status), `CloudSync.tsx` (mounted in the layout). The store stamps every local edit in `syncMeta` (skipped during hydration and `applyRemote`). Setup and rules: `docs/FIREBASE.md`, `firestore.rules`.
+
 ## Next up
 1. Paywall (RevenueCat) and a hard server-side AI limit tied to an account
-2. Accounts and cloud sync
+2. Apple sign-in, account deletion, per-account AI limit
 3. More languages (Tamil, Telugu, Bengali...): add a dictionary next to `lib/i18n/hi.ts`
 
 ## Design system: neumorphism

@@ -19,6 +19,17 @@ export const HI: Record<string, string> = {
   "Install": "इंस्टॉल",
   "Dismiss": "बंद करें",
 
+  // Account
+  "Account": "खाता",
+  "Continue with Google": "Google से जारी रखें",
+  "Back up your log and pick it up on any phone.": "अपना लॉग बैकअप करें और किसी भी फ़ोन पर वापस पाएँ।",
+  "Couldn't sign in. Try again.": "साइन इन नहीं हो पाया। फिर कोशिश करें।",
+  "Sign out": "साइन आउट",
+  "Syncing…": "सिंक हो रहा है…",
+  "Synced": "सिंक हो गया",
+  "Synced at {time}": "{time} पर सिंक हुआ",
+  "Couldn't sync. Will retry when you're back online.": "सिंक नहीं हुआ। इंटरनेट आने पर फिर कोशिश होगी।",
+
   // Home
   "{n}-day streak": "{n} दिन की स्ट्रीक",
   "-day streak": " दिन की स्ट्रीक",
