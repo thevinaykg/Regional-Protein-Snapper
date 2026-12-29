@@ -130,7 +130,7 @@ export function QuickLogDock({ onText, onPhoto, busy = false, onScan, onVoiceErr
               {speech.listening && (
                 <motion.span
                   aria-hidden
-                  className="absolute inset-0 rounded-full bg-protein-soft/40"
+                  className="absolute inset-0 rounded-full bg-ink/20"
                   animate={{ scale: [1, 1.55], opacity: [0.7, 0] }}
                   transition={{ duration: 1.2, repeat: Infinity, ease: "easeOut" }}
                 />

@@ -21,30 +21,31 @@ export function UsualMealChips({
     return <p className="text-sm text-mute">{t("Pin a meal from its detail sheet to log it in one tap.")}</p>;
   }
   return (
-    <div className="no-scrollbar -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-6 pt-2 [scroll-padding-inline:1.25rem]">
+    <div className="no-scrollbar -mx-5 flex snap-x gap-2.5 overflow-x-auto px-5 pb-3 pt-1 [scroll-padding-inline:1.25rem] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
       {meals.map((meal, i) => {
         const protein = Math.round(meal.items.reduce((s, it) => s + it.protein, 0));
+        const suggested = meal.id === suggestedId;
         return (
           <motion.div
             key={meal.id}
             className="snap-start"
-            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            initial={{ opacity: 0, y: 10, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ ...springs.smooth, delay: 0.18 + Math.min(i, 6) * 0.05 }}
+            transition={{ ...springs.smooth, delay: 0.18 + Math.min(i, 6) * 0.04 }}
           >
             <GlassChip
               onPress={() => onLog(meal)}
               aria-label={t("Log {name}", { name: meal.name })}
-              className="flex min-h-[152px] w-[92px] flex-col items-center gap-1 rounded-[26px] px-1.5 pb-3 pt-3.5 text-center"
+              className={
+                "flex h-12 items-center gap-2 rounded-full pl-2.5 pr-4 text-left " + (suggested ? "ring-1 ring-ink/45" : "")
+              }
             >
-              <span aria-hidden className="glass-inset grid size-12 place-items-center rounded-full text-[26px] leading-none">
+              <span aria-hidden className="grid size-8 place-items-center text-[21px] leading-none">
                 {foodGlyph(`${meal.name} ${meal.items[0]?.name ?? ""}`)}
               </span>
-              {meal.id === suggestedId && (
-                <span className="-mb-1 rounded-full bg-protein-soft/15 px-2 text-[10px] font-bold uppercase tracking-wide text-protein">{t("Now")}</span>
-              )}
-              <span className="mt-1 line-clamp-2 min-h-[2.1em] text-[13px] font-semibold leading-tight">{t(meal.name)}</span>
-              <span className="mt-auto font-round text-[14px] font-bold text-protein tnum">{protein}g</span>
+              <span className="max-w-[9.5rem] truncate text-[14px] font-semibold">{t(meal.name)}</span>
+              <span className="font-round text-[14px] font-bold text-mute tnum">{protein}g</span>
+              {suggested && <span className="sr-only">{t("Now")}</span>}
             </GlassChip>
           </motion.div>
         );

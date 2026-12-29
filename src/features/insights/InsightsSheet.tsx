@@ -42,7 +42,7 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
                 c.entries === 0
                   ? undefined
                   : {
-                      background: `rgb(28 154 115 / ${c.hit ? 1 : 0.18 + Math.min(1, c.ratio) * 0.5})`,
+                      background: `rgb(var(--ink-rgb) / ${c.hit ? 0.88 : 0.1 + Math.min(1, c.ratio) * 0.45})`,
                     }
               }
             />
@@ -54,7 +54,7 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
       <div className="mt-2.5 flex items-center justify-end gap-1.5 text-[12px] font-medium text-mute">
         {t("Less")}
         {[0.2, 0.4, 0.6, 1].map((o) => (
-          <span key={o} className="size-3.5 rounded-[5px]" style={{ background: `rgb(28 154 115 / ${o})` }} />
+          <span key={o} className="size-3.5 rounded-[5px]" style={{ background: `rgb(var(--ink-rgb) / ${o})` }} />
         ))}
         {t("Target hit")}
       </div>

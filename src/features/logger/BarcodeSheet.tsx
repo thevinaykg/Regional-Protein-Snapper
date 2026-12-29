@@ -130,7 +130,7 @@ function Scanner({ onLog }: { onLog: (entry: NewEntry) => void }) {
                   <video ref={videoRef} playsInline muted className="size-full object-cover" />
                   <motion.span
                     aria-hidden
-                    className="absolute inset-x-6 h-0.5 rounded-full bg-protein-soft shadow-[0_0_12px_rgb(28_154_115/0.9)]"
+                    className="absolute inset-x-6 h-0.5 rounded-full bg-white shadow-[0_0_12px_rgb(255_255_255/0.9)]"
                     initial={{ top: "25%" }}
                     animate={{ top: ["25%", "75%", "25%"] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}

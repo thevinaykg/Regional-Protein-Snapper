@@ -72,7 +72,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
             }
           >
             <AnimatedNumber value={entry.protein} decimals={1} />
-            <span className="ml-0.5 text-base font-semibold text-protein/80">g</span>
+            <span className="ml-0.5 text-[16px] font-semibold text-mute">g</span>
           </p>
         </div>
         <div className={big ? "glass-inset rounded-3xl p-4" : ""}>
@@ -85,7 +85,7 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
             }
           >
             <AnimatedNumber value={entry.calories} />
-            <span className="ml-1 text-base font-semibold text-mute">{t("kcal")}</span>
+            <span className="ml-1 text-[16px] font-semibold text-mute">{t("kcal")}</span>
           </p>
         </div>
       </div>
@@ -99,9 +99,9 @@ function Macros({ entry, big }: { entry: FoodEntry; big?: boolean }) {
 }
 
 const CONFETTI = [
-  ["8%", "30%", "#1c9a73"], ["16%", "8%", "#d9703f"], ["30%", "-2%", "#c9a24a"], ["46%", "-8%", "#8ab4ff"],
-  ["64%", "-4%", "#1c9a73"], ["80%", "6%", "#d9703f"], ["92%", "26%", "#c9a24a"], ["88%", "70%", "#8ab4ff"],
-  ["10%", "74%", "#c9a24a"], ["52%", "104%", "#1c9a73"],
+  ["8%", "30%", "#11151b"], ["16%", "8%", "#ff5b1f"], ["30%", "-2%", "#8b95a5"], ["46%", "-8%", "#c3cad5"],
+  ["64%", "-4%", "#11151b"], ["80%", "6%", "#ff5b1f"], ["92%", "26%", "#8b95a5"], ["88%", "70%", "#c3cad5"],
+  ["10%", "74%", "#8b95a5"], ["52%", "104%", "#11151b"],
 ] as const;
 
 /** The reward moment: a raised pill with the protein you just snapped, and a small burst of confetti. */

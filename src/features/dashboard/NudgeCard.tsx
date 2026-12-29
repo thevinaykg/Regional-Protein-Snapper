@@ -5,7 +5,7 @@ import { CheckIcon, CloseIcon, GlassButton, springs } from "@/components/glass";
 import type { Nudge } from "@/features/logger/suggest";
 import { useT } from "@/lib/i18n";
 
-/** One quiet line of encouragement, with a one-tap way to act on it. */
+/** One quiet line under the hero, with a one-tap way to act on it. No card: it is a note, not a feature. */
 export function NudgeCard({
   nudge,
   onAdd,
@@ -28,18 +28,13 @@ export function NudgeCard({
           transition={springs.smooth}
           role="status"
         >
-          <div className="glass-inset flex items-center gap-3 rounded-[26px] py-2.5 pl-4 pr-2">
-            {nudge.kind === "done" ? (
-              <CheckIcon className="size-6 shrink-0 text-protein" />
-            ) : (
-              <span aria-hidden className="text-[22px]">{nudge.kind === "remind" ? "📝" : "💡"}</span>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="font-round text-[16px] font-bold leading-tight track-title">{nudge.title}</p>
-              <p className="text-[13px] font-medium leading-snug text-mute">{nudge.body}</p>
-            </div>
+          <div className="flex items-center gap-2 border-t border-[var(--g-line)] pt-3">
+            {nudge.kind === "done" && <CheckIcon className="size-5 shrink-0" />}
+            <p className="min-w-0 flex-1 text-[14px] leading-snug text-mute">
+              {(nudge.kind === "remind" || nudge.kind === "done") && <span className="font-bold text-ink">{nudge.title} </span>}{nudge.body}
+            </p>
             {nudge.suggestion && (
-              <GlassButton variant="primary" size="sm" onClick={() => onAdd(nudge)} aria-label={t("Add {name}", { name: nudge.suggestion.label })}>
+              <GlassButton size="sm" onClick={() => onAdd(nudge)} aria-label={t("Add {name}", { name: nudge.suggestion.label })}>
                 {t("Add")}
               </GlassButton>
             )}

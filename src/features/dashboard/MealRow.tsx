@@ -37,14 +37,8 @@ export function MealRow({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.18 } }}
       transition={springs.smooth}
-      className="relative list-none pl-7"
+      className="relative list-none border-t border-[var(--g-line)] first:border-t-0"
     >
-      <span
-        aria-hidden
-        className="glass-sm absolute left-0 top-1/2 grid size-[17px] -translate-y-1/2 place-items-center rounded-full"
-      >
-        <span className="size-[7px] rounded-full bg-protein-soft" />
-      </span>
       <motion.div
         style={{ opacity: deleteOpacity }}
         className="absolute inset-y-0 right-0 flex w-[88px] items-center justify-center"
@@ -77,9 +71,9 @@ export function MealRow({
         tabIndex={0}
         aria-label={t("{name}, {qty}, {g} grams protein. Open portion editor", { name: t(entry.name), qty: fq(entry.qty, entry.unit), g: entry.protein })}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen())}
-        className="glass-sm glass-press relative rounded-[22px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+        className="relative bg-transparent outline-none active:bg-[rgb(var(--ink-rgb)/0.05)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-protein-soft"
       >
-        <div className="flex items-center gap-3 px-4 py-3">
+        <div className="flex items-center gap-3 px-5 py-3.5">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[17px] font-semibold leading-tight track-body">{t(entry.name)}</p>
             <p className="mt-0.5 truncate text-[13px] text-mute">
@@ -90,7 +84,7 @@ export function MealRow({
           <div className="shrink-0 text-right">
             <p className="font-round text-[22px] leading-tight font-bold track-title tnum">
               {entry.protein}
-              <span className="text-[14px] font-semibold text-protein">g</span>
+              <span className="text-[14px] font-semibold text-mute">g</span>
             </p>
             <p className="text-[13px] text-mute tnum">{entry.calories} {t("kcal")}</p>
           </div>

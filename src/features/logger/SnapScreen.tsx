@@ -66,7 +66,7 @@ export function SnapScreen({
             {parsing && (
               <div
                 aria-hidden
-                className="absolute inset-x-6 top-32 h-16 animate-scan bg-[linear-gradient(180deg,transparent,rgb(28_154_115/0.45),transparent)] [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_80%,transparent)]"
+                className="absolute inset-x-6 top-32 h-16 animate-scan bg-[linear-gradient(180deg,transparent,rgb(255_255_255/0.6),transparent)] [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_80%,transparent)]"
               />
             )}
 
@@ -79,7 +79,7 @@ export function SnapScreen({
                     {BARS.map((b, i) => (
                       <span
                         key={i}
-                        className={"w-[3px] origin-center rounded-full bg-gradient-to-t from-protein to-protein-soft " + (parsing ? "animate-wave-bars" : "")}
+                        className={"w-[3px] origin-center rounded-full bg-gradient-to-t from-ink to-protein-soft " + (parsing ? "animate-wave-bars" : "")}
                         style={{ height: b.h, animationDelay: `${b.delay}s`, transform: parsing ? undefined : "scaleY(0.5)", opacity: parsing ? 1 : 0.55 }}
                       />
                     ))}
