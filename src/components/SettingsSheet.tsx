@@ -21,7 +21,7 @@ function Segmented<T extends string>({
 }) {
   const uid = useId();
   return (
-    <div role="group" aria-label={label} className="neu-inset flex gap-1 rounded-full p-1">
+    <div role="group" aria-label={label} className="glass-inset flex gap-1 rounded-full p-1">
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -45,7 +45,7 @@ function Segmented<T extends string>({
                 layoutId={`${uid}-thumb`}
                 transition={springs.bouncy}
                 aria-hidden
-                className="neu-accent absolute inset-0 rounded-full"
+                className="glass-accent absolute inset-0 rounded-full"
               />
             )}
             <span className="relative">{o.label}</span>
@@ -73,12 +73,12 @@ function AccountSection({ onClose }: { onClose: () => void }) {
     <section aria-labelledby="acct-h" className="space-y-2.5">
       <h3 id="acct-h" className="font-round text-[18px] font-bold track-title">{t("Account")}</h3>
       {user ? (
-        <div className="neu-inset flex items-center gap-3 rounded-[24px] p-3">
+        <div className="glass-inset flex items-center gap-3 rounded-[24px] p-3">
           {user.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={user.photo} alt="" referrerPolicy="no-referrer" className="size-11 shrink-0 rounded-full" />
           ) : (
-            <span aria-hidden className="neu-sm grid size-11 shrink-0 place-items-center rounded-full font-round font-bold">
+            <span aria-hidden className="glass-sm grid size-11 shrink-0 place-items-center rounded-full font-round font-bold">
               {(user.name ?? user.email ?? "?").slice(0, 1).toUpperCase()}
             </span>
           )}

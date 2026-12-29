@@ -9,14 +9,14 @@ export type GlassButtonVariant = "glass" | "primary" | "ghost";
 export type GlassButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClass: Record<GlassButtonVariant, string> = {
-  glass: "neu-sm neu-press text-ink",
-  primary: "neu-accent",
+  glass: "glass-sm glass-press text-ink",
+  primary: "glass-accent",
   ghost: "text-ink",
 };
 
 const sizeClass: Record<GlassButtonSize, string> = {
   sm: "h-11 min-w-11 px-4 text-[15px] gap-1.5",
-  md: "h-12 px-6 text-base gap-2",
+  md: "h-12 px-6 text-[16px] gap-2",
   lg: "h-14 px-8 text-[17px] gap-2.5",
   icon: "size-12 p-0",
 };
@@ -40,7 +40,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
     <motion.button
       ref={ref}
       type={type}
-      whileTap={{ scale: 0.97 }}
+      whileTap={{ scale: variant === "glass" ? 1.05 : 0.97 }}
       transition={springs.snappy}
       onClick={(e) => {
         if (haptic && typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.(6);

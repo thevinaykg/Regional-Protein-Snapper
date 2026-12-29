@@ -9,28 +9,50 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.roundRect(x, y, w, h, r);
 }
 
-/** Raised or sunken neumorphic panel, drawn with the same two-shadow recipe as the app. */
+/** Frosted pane drawn the way the app draws it: translucent white, a bright edge, a soft float shadow. */
 function panel(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, inset = false) {
   ctx.save();
   if (!inset) {
-    ctx.shadowColor = "#bdb4a6";
-    ctx.shadowBlur = 36;
-    ctx.shadowOffsetX = 14;
-    ctx.shadowOffsetY = 14;
-    ctx.fillStyle = "#e8e2d8";
+    ctx.shadowColor = "rgba(24,52,40,0.28)";
+    ctx.shadowBlur = 56;
+    ctx.shadowOffsetY = 26;
+    ctx.fillStyle = "rgba(255,255,255,0.58)";
     roundRect(ctx, x, y, w, h, r);
     ctx.fill();
-    ctx.shadowColor = "#fffcf6";
-    ctx.shadowOffsetX = -14;
-    ctx.shadowOffsetY = -14;
-    roundRect(ctx, x, y, w, h, r);
-    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "rgba(255,255,255,0.9)";
+    ctx.lineWidth = 3;
+    roundRect(ctx, x + 1.5, y + 1.5, w - 3, h - 3, r);
+    ctx.stroke();
   } else {
-    ctx.fillStyle = "#ddd6ca";
+    ctx.fillStyle = "rgba(19,35,28,0.08)";
     roundRect(ctx, x, y, w, h, r);
     ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.55)";
+    ctx.lineWidth = 2;
+    roundRect(ctx, x + 1, y + 1, w - 2, h - 2, r);
+    ctx.stroke();
   }
   ctx.restore();
+}
+
+/** The same four-light scene (neutral greys) as the app background, so the panes have something to float over. */
+function scene(ctx: CanvasRenderingContext2D) {
+  ctx.fillStyle = "#eef0f3";
+  ctx.fillRect(0, 0, W, H);
+  const blob = (cx: number, cy: number, r: number, color: string, alpha: number) => {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, color);
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+  };
+  blob(W * 0.95, 60, 900, "#ffffff", 0.85);
+  blob(40, H * 0.98, 1000, "#c3cad5", 0.8);
+  blob(0, H * 0.45, 560, "#dde1e8", 0.5);
+  blob(W, H * 0.9, 620, "#aeb8c6", 0.5);
 }
 
 /** Render the weekly summary as a 1080x1350 PNG, ready for the share sheet. */
@@ -42,30 +64,29 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
   if (!ctx) throw new Error("canvas unavailable");
   const font = "ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif";
 
-  ctx.fillStyle = "#e6e0d6";
-  ctx.fillRect(0, 0, W, H);
+  scene(ctx);
 
-  ctx.fillStyle = "#2b2620";
+  ctx.fillStyle = "#11151b";
   ctx.font = `800 64px ${font}`;
   ctx.fillText("ProteinSnap", 90, 150);
-  ctx.fillStyle = "#5d554b";
+  ctx.fillStyle = "#4b5563";
   ctx.font = `600 36px ${font}`;
   ctx.fillText("My week in protein", 90, 205);
 
   // Hero stat
   panel(ctx, 90, 260, W - 180, 330, 56);
-  ctx.fillStyle = "#0f7a5a";
+  ctx.fillStyle = "#11151b";
   ctx.font = `800 170px ${font}`;
   const avg = `${Math.round(summary.avgProtein)}g`;
   ctx.fillText(avg, 150, 460);
-  ctx.fillStyle = "#5d554b";
+  ctx.fillStyle = "#4b5563";
   ctx.font = `600 38px ${font}`;
   ctx.fillText("average protein per day", 150, 520);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#2b2620";
+  ctx.fillStyle = "#11151b";
   ctx.font = `800 96px ${font}`;
   ctx.fillText(`${summary.hitDays}/7`, W - 150, 440);
-  ctx.fillStyle = "#5d554b";
+  ctx.fillStyle = "#4b5563";
   ctx.font = `600 34px ${font}`;
   ctx.fillText(`days over ${target}g`, W - 150, 500);
   ctx.textAlign = "left";
@@ -87,13 +108,13 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
     const h = d.protein > 0 ? Math.max(24, (d.protein / top) * (chartH - 12)) : 0;
     if (h) {
       const g = ctx.createLinearGradient(0, chartTop + chartH, 0, chartTop + chartH - h);
-      g.addColorStop(0, d.hit ? "#137354" : "#8e8679");
-      g.addColorStop(1, d.hit ? "#23a67c" : "#a9a194");
+      g.addColorStop(0, d.hit ? "#11151b" : "#9aa3b0");
+      g.addColorStop(1, d.hit ? "#3a4350" : "#b4bcc7");
       ctx.fillStyle = g;
       roundRect(ctx, x + 6, chartTop + chartH - 6 - h, w - 12, h, (w - 12) / 2);
       ctx.fill();
     }
-    ctx.fillStyle = "#5d554b";
+    ctx.fillStyle = "#4b5563";
     ctx.font = `700 34px ${font}`;
     ctx.textAlign = "center";
     ctx.fillText(weekdayLetter(d.day), x + w / 2, by + bh - 36);
@@ -103,7 +124,7 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
   const ty = chartTop + chartH - (target / top) * (chartH - 12) - 6;
   ctx.save();
   ctx.setLineDash([14, 12]);
-  ctx.strokeStyle = "rgba(93,85,75,0.6)";
+  ctx.strokeStyle = "rgba(75,85,99,0.6)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(bx + 40, ty);
@@ -111,10 +132,10 @@ export async function renderShareCard(summary: WeekSummary, target: number, stre
   ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = "#2b2620";
+  ctx.fillStyle = "#11151b";
   ctx.font = `800 48px ${font}`;
   ctx.fillText(streak > 0 ? `${streak}-day streak` : "Building the habit", 90, 1210);
-  ctx.fillStyle = "#5d554b";
+  ctx.fillStyle = "#4b5563";
   ctx.font = `600 32px ${font}`;
   ctx.fillText("Logged in seconds with ProteinSnap", 90, 1262);
 

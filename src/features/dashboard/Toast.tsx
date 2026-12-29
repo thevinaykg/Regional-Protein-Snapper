@@ -22,7 +22,7 @@ export function useToast() {
   return { toast, show };
 }
 
-/** Transient neu pill that floats above the dock. */
+/** Transient glass pill that floats above the dock. */
 export function Toast({ toast }: { toast: ToastMsg | null }) {
   return (
     <div
@@ -39,7 +39,7 @@ export function Toast({ toast }: { toast: ToastMsg | null }) {
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={springs.snappy}
             className={
-              "neu-lg rounded-full px-5 py-2.5 text-[15px] font-semibold " +
+              "glass-lg rounded-full px-5 py-2.5 text-[15px] font-semibold " +
               (toast.tone === "warn" ? "text-flame" : "text-ink")
             }
           >

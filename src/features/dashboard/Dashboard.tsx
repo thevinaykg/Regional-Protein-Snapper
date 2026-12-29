@@ -22,7 +22,8 @@ import { WeekCard } from "@/features/insights/WeekCard";
 import { InsightsSheet } from "@/features/insights/InsightsSheet";
 import { GoalSheet } from "@/features/insights/GoalSheet";
 import { lastNDayKeys } from "@/lib/date";
-import { BarcodeIcon } from "@/components/FeatureIcons";
+import { BarcodeIcon, FlameIcon } from "@/components/FeatureIcons";
+import { useColumns } from "@/lib/useColumns";
 import { LogAgain } from "./LogAgain";
 import { ManageMealsSheet } from "./ManageMealsSheet";
 import { NudgeCard } from "./NudgeCard";
@@ -73,6 +74,7 @@ export function Dashboard() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const hydrated = useStoreHydrated();
   const today = useDayKey();
+  const columns = useColumns();
   const ready = hydrated && !!today;
 
   const logs = useProteinStore((s) => s.logs);
@@ -264,16 +266,104 @@ export function Dashboard() {
     [finishAi, show, openLimit, t],
   );
 
+  /* The four groups of Home. They stack on a phone and rearrange (not shrink) on wider screens. */
+  const heroGroup = (
+    <div key="hero" className={columns > 1 ? "md:sticky md:top-6" : undefined}>
+      <HeroCard protein={totals.protein} goal={goal} calories={totals.calories} macros={macros} empty={entries.length === 0} />
+      <NudgeCard
+        nudge={nudge}
+        onDismiss={() => nudge && setDismissedNudge(nudge.title + nudge.kind)}
+        onAdd={(n) => {
+          if (!n.suggestion) return;
+          const created = addEntries([n.suggestion.entry], today);
+          show(summary(created));
+        }}
+      />
+      <AnimatePresence>
+        {pending && <AnalyzingCard key="analyzing" previewUrl={pending.previewUrl} label={pending.label} />}
+      </AnimatePresence>
+    </div>
+  );
+
+  const quickGroup = (
+    <motion.section
+      key="quick"
+      aria-labelledby="usual-h"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...springs.smooth, delay: 0.1 }}
+      className="space-y-4"
+    >
+      <div>
+        <div className="flex items-center justify-between">
+          <h2 id="usual-h" className="font-round text-[18px] font-bold track-title">{t("Usual meals")}</h2>
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setBarcodeOpen(true)}
+              className="inline-flex h-11 items-center gap-1 rounded-full px-2 font-round text-[14px] font-bold text-mute outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+            >
+              <BarcodeIcon className="size-5" /> {t("Scan")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setManageOpen(true)}
+              className="inline-flex h-11 items-center rounded-full px-2 font-round text-[14px] font-bold text-mute outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+            >
+              {t("Manage")}
+            </button>
+          </div>
+        </div>
+        <UsualMealChips
+          meals={orderedMeals}
+          suggestedId={suggested?.id}
+          onLog={(meal) => {
+            const created = logUsualMeal(meal.id, today);
+            show(t("{meal} · +{g}g protein", { meal: meal.name, g: Math.round(created.reduce((s, e) => s + e.protein, 0)) }));
+          }}
+        />
+      </div>
+      {ready && <LogAgain meals={yesterday} onLog={logAgain} />}
+    </motion.section>
+  );
+
+  const logGroup = ready ? (
+    <motion.div
+      key="log"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...springs.smooth, delay: 0.2 }}
+    >
+      <MealTimeline entries={entries} onOpen={(id) => setOpenIds([id])} onDelete={(id) => removeEntry(today, id)} />
+    </motion.div>
+  ) : null;
+
+  const weekGroup = ready ? (
+    <WeekCard key="week" days={week.days} target={goal} streak={streak} today={today} onOpen={() => setInsightsOpen(true)} />
+  ) : null;
+
+  const layout =
+    columns === 1
+      ? [[heroGroup, quickGroup, logGroup, weekGroup]]
+      : columns === 2
+        ? [[heroGroup, quickGroup], [logGroup, weekGroup]]
+        : [[heroGroup], [logGroup], [quickGroup, weekGroup]];
+
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-md px-5 pt-safe pb-[calc(8.5rem+env(safe-area-inset-bottom))]">
+    <main
+      className={
+        "mx-auto min-h-dvh w-full px-5 pt-safe pb-[calc(8.5rem+env(safe-area-inset-bottom))] " +
+        (columns === 1 ? "max-w-md" : columns === 2 ? "max-w-3xl" : "max-w-6xl")
+      }
+    >
       <InstallBanner />
-      <header className="flex items-center justify-between gap-2 pb-4 pt-5">
+      <header className="flex items-center justify-between gap-2 pb-5 pt-5">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
             aria-label={t("Settings")}
-            className="neu-sm neu-press size-11 shrink-0 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+            className="glass-sm glass-press size-11 shrink-0 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-192.png" alt="" className="size-full rounded-full" />
@@ -290,15 +380,15 @@ export function Dashboard() {
                 type="button"
                 onClick={() => setInsightsOpen(true)}
                 aria-label={t("{n}-day streak. Open insights.", { n: streak })}
-                className="inline-flex h-11 items-center gap-1 rounded-full px-3 font-round text-[13px] font-bold text-ink neu-sm outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
-                <span aria-hidden>🔥</span>
+                className="inline-flex h-11 items-center gap-1 rounded-full px-3 font-round text-[13px] font-bold text-ink glass-sm outline-none focus-visible:ring-2 focus-visible:ring-protein-soft">
+                <FlameIcon aria-hidden className="size-4" />
                 <span className="tnum">{streak}</span>
                 <span className="sr-only">{t("-day streak")}</span>
               </button>
             )}
             <p
               className={
-                "neu-inset inline-flex h-9 items-center rounded-full px-3 font-round text-[13px] font-bold tnum " +
+                "glass-inset inline-flex h-9 items-center rounded-full px-3 font-round text-[13px] font-bold tnum " +
                 (quota.remaining === 0 ? "text-flame" : "text-ink")
               }
               aria-label={t("{n} of {max} AI parses left today", { n: quota.remaining, max: quota.limit })}
@@ -309,75 +399,16 @@ export function Dashboard() {
         )}
       </header>
 
-      <div className="space-y-7">
-        <HeroCard protein={totals.protein} goal={goal} calories={totals.calories} macros={macros} empty={entries.length === 0} />
-
-        <NudgeCard
-          nudge={nudge}
-          onDismiss={() => nudge && setDismissedNudge(nudge.title + nudge.kind)}
-          onAdd={(n) => {
-            if (!n.suggestion) return;
-            const created = addEntries([n.suggestion.entry], today);
-            show(summary(created));
-          }}
-        />
-
-        <AnimatePresence>
-          {pending && <AnalyzingCard key="analyzing" previewUrl={pending.previewUrl} label={pending.label} />}
-        </AnimatePresence>
-
-        <motion.section
-          aria-labelledby="usual-h"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...springs.smooth, delay: 0.1 }}
-        >
-          <div className="flex items-center justify-between px-1">
-            <h2 id="usual-h" className="font-round text-[22px] font-bold track-title">{t("Usual meals")}</h2>
-            <div className="flex items-center">
-            <button
-              type="button"
-              onClick={() => setBarcodeOpen(true)}
-              className="inline-flex h-11 items-center gap-1 rounded-full px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
-            >
-              <BarcodeIcon className="size-5" /> {t("Scan")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setManageOpen(true)}
-              className="inline-flex h-11 items-center rounded-full px-2 font-round text-[14px] font-bold text-protein outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
-            >
-              {t("Manage")}
-            </button>
+      <div className={columns === 1 ? "space-y-9" : "flex items-start gap-10"}>
+        {layout.map((group, i) =>
+          columns === 1 ? (
+            group
+          ) : (
+            <div key={i} className={"min-w-0 flex-1 space-y-9 " + (columns === 3 && i === 0 ? "flex-[0.9]" : "")}>
+              {group}
             </div>
-          </div>
-          <UsualMealChips
-            meals={orderedMeals}
-            suggestedId={suggested?.id}
-            onLog={(meal) => {
-              const created = logUsualMeal(meal.id, today);
-              show(t("{meal} · +{g}g protein", { meal: meal.name, g: Math.round(created.reduce((s, e) => s + e.protein, 0)) }));
-            }}
-          />
-        </motion.section>
-
-        {ready && <LogAgain meals={yesterday} onLog={logAgain} />}
-
-        {ready && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...springs.smooth, delay: 0.2 }}
-          >
-            <MealTimeline
-              entries={entries}
-              onOpen={(id) => setOpenIds([id])}
-              onDelete={(id) => removeEntry(today, id)}
-            />
-          </motion.div>
+          ),
         )}
-
-        {ready && <WeekCard days={week.days} target={goal} streak={streak} today={today} onOpen={() => setInsightsOpen(true)} />}
       </div>
 
       <SnapScreen photoUrl={snap?.url ?? null} phase={snap?.phase ?? "parsing"} items={snap?.items ?? []} confidence={snap?.confidence} onContinue={() => revealRef.current?.()} />

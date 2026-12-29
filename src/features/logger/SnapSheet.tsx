@@ -51,7 +51,7 @@ export function SnapSheet({
             enterKeyHint="done"
             autoCapitalize="none"
             autoComplete="off"
-            className="neu-inset h-12 w-full rounded-full px-5 text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-protein-soft"
+            className="glass-inset h-12 w-full rounded-full px-5 text-ink outline-none placeholder:text-mute focus-visible:ring-2 focus-visible:ring-protein-soft"
           />
           {error && <p role="alert" className="text-sm text-flame">{error}</p>}
           <GlassButton variant="primary" size="lg" className="w-full" onClick={submit} disabled={!text.trim()}>

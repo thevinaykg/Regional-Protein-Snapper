@@ -82,13 +82,14 @@ export function InstallBanner() {
         <motion.aside
           key="a2hs"
           role="region"
+          className="-mx-5 -mb-10 px-5 pb-10"
           aria-label={t("Install ProteinSnap")}
           initial={{ height: 0, opacity: 0, overflow: "hidden" }}
           animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
           exit={{ height: 0, opacity: 0, overflow: "hidden" }}
           transition={springs.smooth}
         >
-          <div className="neu mb-5 mt-3 flex items-center gap-3 rounded-3xl p-2.5 pl-3">
+          <div className="glass mb-5 mt-3 flex items-center gap-3 rounded-3xl p-2.5 pl-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-192.png" alt="" className="relative size-10 shrink-0 rounded-xl shadow-[3px_3px_7px_var(--neu-lo),-3px_-3px_7px_var(--neu-hi)]" />
             <div className="relative min-w-0 flex-1">
@@ -112,7 +113,7 @@ export function InstallBanner() {
               type="button"
               onClick={dismiss}
               aria-label={t("Dismiss")}
-              className="neu-sm neu-press relative grid size-11 shrink-0 place-items-center rounded-full text-mute outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+              className="glass-sm glass-press relative grid size-11 shrink-0 place-items-center rounded-full text-mute outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
             >
               <CloseIcon className="size-5" />
             </button>

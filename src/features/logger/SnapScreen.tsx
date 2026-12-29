@@ -56,22 +56,22 @@ export function SnapScreen({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={springs.smooth}
-          className="fixed inset-0 z-[45] overflow-hidden bg-base"
+          className="fixed inset-0 z-[45] overflow-hidden scene-fill"
         >
           <div className="relative mx-auto h-full w-full max-w-md overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photoUrl} alt={t("Your plate")} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(43_38_32/0.4),transparent_26%,transparent_58%,rgb(43_38_32/0.4))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_24_18/0.45),transparent_26%,transparent_58%,rgb(10_24_18/0.45))]" />
 
             {parsing && (
               <div
                 aria-hidden
-                className="absolute inset-x-6 top-32 h-16 animate-scan bg-[linear-gradient(180deg,transparent,rgb(28_154_115/0.45),transparent)] [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_80%,transparent)]"
+                className="absolute inset-x-6 top-32 h-16 animate-scan bg-[linear-gradient(180deg,transparent,rgb(255_255_255/0.6),transparent)] [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_80%,transparent)]"
               />
             )}
 
             <div className="absolute inset-x-4 top-[max(1rem,env(safe-area-inset-top))]">
-              <div className="flex items-center gap-3 rounded-3xl bg-base px-4 py-3 shadow-[0_10px_26px_rgb(43_38_32/0.4)]">
+              <div className="flex items-center gap-3 glass-lg rounded-3xl px-4 py-3">
                 <SparkIcon className="size-6 shrink-0 text-protein" />
                 <div className="min-w-0 flex-1">
                   <p className="font-round text-[15px] font-bold">{parsing ? t("AI parsing meal…") : t("Meal parsed")}</p>
@@ -79,7 +79,7 @@ export function SnapScreen({
                     {BARS.map((b, i) => (
                       <span
                         key={i}
-                        className={"w-[3px] origin-center rounded-full bg-gradient-to-t from-protein to-protein-soft " + (parsing ? "animate-wave-bars" : "")}
+                        className={"w-[3px] origin-center rounded-full bg-gradient-to-t from-ink to-protein-soft " + (parsing ? "animate-wave-bars" : "")}
                         style={{ height: b.h, animationDelay: `${b.delay}s`, transform: parsing ? undefined : "scaleY(0.5)", opacity: parsing ? 1 : 0.55 }}
                       />
                     ))}
@@ -95,7 +95,7 @@ export function SnapScreen({
               <button
                 type="button"
                 onClick={onContinue}
-                className="neu-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+                className="glass-accent absolute inset-x-6 bottom-[max(1.5rem,var(--safe-bottom))] h-14 rounded-full font-round text-[17px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
               >
                 {t("Review portions")}
               </button>
@@ -108,7 +108,7 @@ export function SnapScreen({
                   initial={{ opacity: 0, scale: 0.7, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ ...springs.bouncy, delay: 0.08 * i }}
-                  className={`absolute max-w-[60%] rounded-2xl bg-base px-3 py-2 shadow-[0_8px_20px_rgb(43_38_32/0.4)] ${SLOTS[i]}`}
+                  className={`absolute max-w-[60%] glass rounded-2xl px-3 py-2 ${SLOTS[i]}`}
                 >
                   <p className="truncate text-[14px] font-semibold leading-tight">{t(it.name)}</p>
                   <p className="font-round text-[13px] font-bold text-protein tnum">{it.protein.toFixed(1)}g {t("protein")}</p>

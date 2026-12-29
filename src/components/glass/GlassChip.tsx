@@ -17,17 +17,17 @@ export function GlassChip({ children, onPress, className, ...rest }: GlassChipPr
     <motion.button
       ref={scope}
       type="button"
-      whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 1.04 }}
       transition={springs.snappy}
       onClick={async () => {
         if ("vibrate" in navigator) navigator.vibrate?.(8);
         onPress?.();
         if (!scope.current) return;
-        await animate(scope.current, { scale: 1.04 }, springs.snappy);
+        await animate(scope.current, { scale: 1.06 }, springs.snappy);
         if (scope.current) animate(scope.current, { scale: 1 }, springs.bouncy);
       }}
       className={cn(
-        "neu-sm neu-press shrink-0 snap-start text-ink",
+        "glass-sm glass-press shrink-0 snap-start text-ink",
         "min-h-12 min-w-[44px] outline-none focus-visible:ring-2 focus-visible:ring-protein-soft",
         className,
       )}

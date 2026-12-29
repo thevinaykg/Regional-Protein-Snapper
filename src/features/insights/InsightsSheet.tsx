@@ -35,14 +35,14 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
               title={`${c.day}: ${Math.round(c.protein)}g`}
               className={
                 "aspect-square rounded-[10px] " +
-                (c.entries === 0 ? "neu-inset " : "") +
+                (c.entries === 0 ? "glass-inset " : "") +
                 (c.day === today ? "ring-2 ring-ink/70 " : "")
               }
               style={
                 c.entries === 0
                   ? undefined
                   : {
-                      background: `rgb(28 154 115 / ${c.hit ? 1 : 0.18 + Math.min(1, c.ratio) * 0.5})`,
+                      background: `rgb(var(--ink-rgb) / ${c.hit ? 0.88 : 0.1 + Math.min(1, c.ratio) * 0.45})`,
                     }
               }
             />
@@ -54,7 +54,7 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
       <div className="mt-2.5 flex items-center justify-end gap-1.5 text-[12px] font-medium text-mute">
         {t("Less")}
         {[0.2, 0.4, 0.6, 1].map((o) => (
-          <span key={o} className="size-3.5 rounded-[5px]" style={{ background: `rgb(28 154 115 / ${o})` }} />
+          <span key={o} className="size-3.5 rounded-[5px]" style={{ background: `rgb(var(--ink-rgb) / ${o})` }} />
         ))}
         {t("Target hit")}
       </div>
@@ -64,7 +64,7 @@ function Heatmap({ days, today }: { days: DayStat[]; today: string }) {
 
 function Stat({ label, value, unit, sub }: { label: string; value: number | null; unit: string; sub?: string }) {
   return (
-    <div className="neu-inset rounded-[22px] px-4 py-3">
+    <div className="glass-inset rounded-[22px] px-4 py-3">
       <p className="text-[13px] font-semibold text-mute">{label}</p>
       <p className="mt-0.5 font-round text-[26px] font-bold leading-tight track-title tnum">
         {value === null ? "–" : <AnimatedNumber value={Math.round(value)} />}
@@ -130,7 +130,7 @@ export function InsightsSheet({
         <section aria-labelledby="trend-h">
           <h3 id="trend-h" className="mb-2.5 font-round text-[18px] font-bold track-title">{t("Weekly trends")}</h3>
           {week.loggedDays === 0 ? (
-            <p className="neu-inset rounded-[22px] px-4 py-5 text-center text-[15px] text-mute">
+            <p className="glass-inset rounded-[22px] px-4 py-5 text-center text-[15px] text-mute">
               {t("Log a few meals and your weekly averages show up here.")}
             </p>
           ) : (

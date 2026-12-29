@@ -43,7 +43,7 @@ function GoalForm({ weightKg, goal, current, onApply }: Omit<GoalSheetProps, "op
 
         <label className="block">
           <span className="text-[13px] font-semibold text-mute">{t("Body weight")}</span>
-          <div className="neu-inset mt-1.5 flex h-14 items-center rounded-full px-5">
+          <div className="glass-inset mt-1.5 flex h-14 items-center rounded-full px-5">
             <input
               id={`${uid}-w`}
               value={weight}
@@ -68,7 +68,7 @@ function GoalForm({ weightKg, goal, current, onApply }: Omit<GoalSheetProps, "op
                 whileTap={{ scale: 0.97 }}
                 transition={springs.snappy}
                 onClick={() => setKind(g.kind)}
-                className="neu-sm neu-press rounded-[22px] px-3.5 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
+                className="glass-sm glass-press rounded-[22px] px-3.5 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-protein-soft"
               >
                 <span className={"block font-round text-[16px] font-bold " + (on ? "text-protein" : "")}>{t(g.label)}</span>
                 <span className="block text-[12px] font-medium text-mute">{t(g.hint)}</span>
@@ -77,7 +77,7 @@ function GoalForm({ weightKg, goal, current, onApply }: Omit<GoalSheetProps, "op
           })}
         </div>
 
-        <div className="neu-inset rounded-[28px] px-5 py-5 text-center">
+        <div className="glass-inset rounded-[28px] px-5 py-5 text-center">
           <p className="text-[13px] font-semibold text-mute">{t("Your target")}</p>
           <p className="font-round text-[56px] font-extrabold leading-none track-display text-protein tnum">
             {grams === null ? "–" : <AnimatedNumber value={grams} />}

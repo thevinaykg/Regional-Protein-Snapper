@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /* ───────────── Design tokens ─────────────
-   Neumorphism: one warm paper-grey material. Shapes are pushed out of it (raised) or pressed
-   into it (inset) with a pair of shadows, light from the top-left. Colour is kept for meaning:
-   green means protein and progress, orange-red means a warning. */
+   Liquid Glass in one colour. Everything is neutral glass over a neutral scene; the single accent
+   (a signal orange, --color-flame) appears only for the one thing that needs the user: protein
+   still to go, the AI limit, an error, a delete. When nothing needs attention, nothing is orange. */
 @theme {
-  --color-base: #e6e0d6;
-  --color-ink: #2b2620; /* text: 11:1 on base */
-  --color-mute: #5d554b; /* secondary text: 5.9:1 on base */
-  --color-protein: #0f7a5a; /* green used for text and numerals: 4.8:1 on base */
-  --color-protein-soft: #1c9a73; /* fills and the progress arc */
-  --color-flame: #b43a17; /* warnings: 4.9:1 on base */
+  --color-base: #eef0f3;
+  --color-ink: #11151b; /* text: 16:1 on the glass */
+  --color-mute: #4b5563; /* secondary text: 7:1 */
+  --color-protein: #11151b; /* protein figures are plain ink: no colour of their own */
+  --color-protein-soft: #2b3440; /* focus rings and quiet fills */
+  --color-flame: #c2410c; /* the one accent, as text: 5.3:1 on the glass */
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -25,6 +25,8 @@
   --animate-wave-bars: wavebars 1.1s ease-in-out infinite alternate;
   --animate-scan: scan 2.4s ease-in-out infinite alternate;
   --animate-breathe: breathe 3.4s ease-in-out infinite;
+  --animate-wave: wave 5s linear infinite;
+  --animate-wave-slow: wave 8s linear infinite reverse;
 
   @keyframes shimmer {
     from { transform: translateX(-100%); }
@@ -32,6 +34,7 @@
   }
   @keyframes wavebars { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
   @keyframes scan { from { transform: translateY(0); } to { transform: translateY(calc(100dvh - 18rem)); } }
+  @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
 }
 
@@ -57,35 +60,63 @@
   --kb-inset: 0px;
   --safe-bottom: env(safe-area-inset-bottom);
 
-  /* Neumorphic light and shadow. Components use the utilities below, never these directly. */
-  --neu-hi: #fffcf6; /* light edge, top-left */
-  --neu-lo: #bdb4a6; /* shadow edge, bottom-right */
-  --neu-face-a: #ebe5dc;
-  --neu-face-b: #e1dbd0;
-  --neu-well: #e2dcd2;
-  --neu-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --scrim: rgb(70 60 46 / 0.34);
-  --sheet-shadow: 0 -14px 40px rgb(70 56 40 / 0.26);
+  /* Glass recipe. Components use the utilities below, never these directly. */
+  --g-fill: rgb(255 255 255 / 0.34); /* clear pane */
+  --g-fill-strong: rgb(255 255 255 / 0.5); /* sheets, hero */
+  --g-fill-soft: rgb(255 255 255 / 0.22); /* small controls */
+  --accent: #ff5b1f; /* the one accent, as a fill */
+  --ink-rgb: 17 21 27;
+  --liq-a: rgb(24 30 40 / 0.9); /* the liquid in the hero glass */
+  --liq-b: rgb(52 62 78 / 0.78);
+  --g-sheen: rgb(255 255 255 / 0.55); /* lens highlight at the top-left of a pane */
+  --g-well: rgb(16 23 31 / 0.07); /* pressed-in wells and tracks */
+  --g-edge: rgb(255 255 255 / 0.95); /* specular rim */
+  --g-edge-dim: rgb(255 255 255 / 0.5);
+  --g-line: rgb(16 23 31 / 0.07); /* hairline under a rim */
+  --g-shadow: 24 30 40; /* r g b of the floating shadow */
+  --g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scrim: rgb(20 24 32 / 0.3);
+  --sheet-shadow: 0 -18px 60px rgb(30 40 60 / 0.25);
+  --scene-a: #ffffff; /* bright wash, top right */
+  --scene-b: #c3cad5; /* cool grey, bottom left */
+  --scene-c: #dde1e8;
+  --scene-d: #aeb8c6;
+  /* kept so older markup keeps compiling */
+  --neu-hi: rgb(255 255 255 / 0.8);
+  --neu-lo: rgb(24 52 40 / 0.25);
 }
 
-/* Dark: the same material in low light. Light still comes from the top-left, so the "hi" edge is
-   only a little lighter than the surface and the "lo" edge nearly black. Text contrast on base:
-   ink 13:1, mute 6.4:1, protein 8.6:1, flame 6.9:1. */
+/* Dark: the same lens over a night scene. Panes are lighter than what is behind them, so the
+   fill is a small white veil. Text contrast on a pane: ink 15:1, mute 7:1, protein 9:1, flame 7:1. */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-base: #25221e;
-  --color-ink: #eee8de;
-  --color-mute: #a8a093;
-  --color-protein: #4fd6a4;
-  --color-protein-soft: #2fb98a;
-  --color-flame: #ff9272;
-  --neu-hi: #35322c;
-  --neu-lo: #121110;
-  --neu-face-a: #2b2824;
-  --neu-face-b: #221f1b;
-  --neu-well: #201d1a;
-  --scrim: rgb(8 7 5 / 0.55);
-  --sheet-shadow: 0 -14px 40px rgb(0 0 0 / 0.5);
+  --color-base: #0a0c10;
+  --color-ink: #f2f4f7;
+  --color-mute: #aab2bf;
+  --color-protein: #f2f4f7;
+  --color-protein-soft: #c4cbd6;
+  --color-flame: #ff8f5e;
+  --g-fill: rgb(255 255 255 / 0.08);
+  --g-fill-strong: rgb(255 255 255 / 0.13);
+  --g-fill-soft: rgb(255 255 255 / 0.06);
+  --g-sheen: rgb(255 255 255 / 0.16);
+  --g-well: rgb(0 0 0 / 0.3);
+  --g-edge: rgb(255 255 255 / 0.4);
+  --g-edge-dim: rgb(255 255 255 / 0.12);
+  --g-line: rgb(0 0 0 / 0.35);
+  --g-shadow: 0 0 0;
+  --scrim: rgb(2 3 6 / 0.6);
+  --sheet-shadow: 0 -18px 60px rgb(0 0 0 / 0.55);
+  --scene-a-o: 0.8;
+  --scene-a: #39404b; /* graphite lights */
+  --scene-b: #232830;
+  --scene-c: #2e343d;
+  --scene-d: #1b1f26;
+  --ink-rgb: 242 244 247;
+  --liq-a: rgb(255 255 255 / 0.62);
+  --liq-b: rgb(205 214 228 / 0.3);
+  --neu-hi: rgb(255 255 255 / 0.12);
+  --neu-lo: rgb(0 0 0 / 0.5);
 }
 
 html {
@@ -121,12 +152,12 @@ select {
 }
 
 ::selection {
-  background: rgb(28 154 115 / 0.28);
+  background: rgb(var(--ink-rgb) / 0.18);
 }
 
 /* Smooth cross-fade when the theme changes, but never on first paint. */
 html.theme-fade, html.theme-fade * {
-  transition: background-color 0.35s var(--neu-ease), color 0.35s var(--neu-ease), box-shadow 0.35s var(--neu-ease) !important;
+  transition: background-color 0.35s var(--g-ease), color 0.35s var(--g-ease), box-shadow 0.35s var(--g-ease) !important;
 }
 
 /* Type helpers: rounded face, tracking tightens as size grows (never one fixed value). */
@@ -137,62 +168,143 @@ html.theme-fade, html.theme-fade * {
 @utility track-small { letter-spacing: 0.01em; }
 @utility tnum { font-variant-numeric: tabular-nums; }
 
-/* ───────────── Neumorphic surfaces ─────────────
-   raised: pushed out of the page. inset: pressed into it (wells, tracks, inputs).
-   Size sets the shadow distance, so bigger surfaces sit higher. */
-@utility neu {
-  background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
-  box-shadow: 8px 8px 18px var(--neu-lo), -8px -8px 18px var(--neu-hi);
-  transition: box-shadow 0.3s var(--neu-ease);
+/* ───────────── Glass surfaces ─────────────
+   glass-lg: hero and sheets. glass: cards. glass-sm: rows and small controls. glass-inset: a
+   shallow well (inputs, tracks) that reads as cut into the pane. The size sets the blur and the
+   float height, so bigger panes sit nearer the viewer. */
+@utility glass-lg {
+  background: linear-gradient(135deg, var(--g-sheen), var(--g-fill-strong) 38%, var(--g-fill) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(190%) brightness(1.04);
+  border: 1px solid var(--g-edge-dim);
+  box-shadow: 0 24px 54px -14px rgb(var(--g-shadow) / 0.34), 0 3px 8px rgb(var(--g-shadow) / 0.08),
+    inset 1.5px 1.5px 0 var(--g-edge), inset -1px -1px 0 var(--g-edge-dim), inset 0 0 26px rgb(255 255 255 / 0.18);
+  transition: box-shadow 0.35s var(--g-ease), background-color 0.35s var(--g-ease);
 }
-@utility neu-sm {
-  background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
-  box-shadow: 5px 5px 11px var(--neu-lo), -5px -5px 11px var(--neu-hi);
-  transition: box-shadow 0.3s var(--neu-ease);
+@utility glass {
+  background: linear-gradient(135deg, var(--g-sheen), var(--g-fill) 42%, var(--g-fill-soft) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(14px) saturate(190%) brightness(1.04);
+  border: 1px solid var(--g-edge-dim);
+  box-shadow: 0 16px 36px -12px rgb(var(--g-shadow) / 0.3), 0 2px 6px rgb(var(--g-shadow) / 0.07),
+    inset 1.5px 1.5px 0 var(--g-edge), inset -1px -1px 0 var(--g-edge-dim), inset 0 0 20px rgb(255 255 255 / 0.16);
+  transition: box-shadow 0.35s var(--g-ease), background-color 0.35s var(--g-ease);
 }
-@utility neu-lg {
-  background: linear-gradient(145deg, var(--neu-face-a), var(--neu-face-b));
-  box-shadow: 11px 11px 24px var(--neu-lo), -11px -11px 24px var(--neu-hi);
-  transition: box-shadow 0.3s var(--neu-ease);
+@utility glass-sm {
+  background: linear-gradient(135deg, var(--g-sheen), var(--g-fill) 45%, var(--g-fill-soft) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.05);
+  backdrop-filter: blur(12px) saturate(190%) brightness(1.05);
+  border: 1px solid var(--g-edge-dim);
+  box-shadow: 0 10px 22px -10px rgb(var(--g-shadow) / 0.3), 0 1px 3px rgb(var(--g-shadow) / 0.07),
+    inset 1.5px 1.5px 0 var(--g-edge), inset -1px -1px 0 var(--g-edge-dim), inset 0 0 14px rgb(255 255 255 / 0.14);
+  transition: box-shadow 0.3s var(--g-ease), background-color 0.3s var(--g-ease);
 }
-@utility neu-inset {
-  background: var(--neu-well);
-  box-shadow: inset 5px 5px 10px var(--neu-lo), inset -5px -5px 10px var(--neu-hi);
-  transition: box-shadow 0.3s var(--neu-ease);
+/* Wells never blur: they usually sit inside another pane, and nested blur is costly. */
+@utility glass-inset {
+  background: var(--g-well);
+  border: 1px solid var(--g-edge-dim);
+  box-shadow: inset 0 2px 7px rgb(var(--g-shadow) / 0.16), inset 0 -1px 0 var(--g-edge-dim);
+  transition: box-shadow 0.3s var(--g-ease), background-color 0.3s var(--g-ease);
 }
-/* Pressed state for anything raised: sinks into the page while held or selected. */
-@utility neu-press {
+/* Pressed: like Liquid Glass the pane lights up under the finger (it also swells, via the spring
+   on the component) instead of dimming. Selected controls stay lit. */
+@utility glass-press {
   &:active,
   &[aria-pressed="true"] {
-    box-shadow: inset 4px 4px 9px var(--neu-lo), inset -4px -4px 9px var(--neu-hi);
-    background: var(--neu-well);
+    background: linear-gradient(135deg, var(--g-edge), var(--g-fill-strong) 55%, var(--g-fill) 100%);
+    box-shadow: 0 14px 30px -8px rgb(var(--g-shadow) / 0.34), inset 1.5px 1.5px 0 var(--g-edge),
+      inset -1px -1px 0 var(--g-edge-dim), inset 0 0 22px rgb(255 255 255 / 0.4);
     transition-duration: 0.12s;
   }
 }
-/* The one coloured raised surface: primary actions and the selected thumb. */
-@utility neu-accent {
+/* The one coloured pane: primary actions. Solid enough for white text, still lit from above. */
+@utility glass-accent {
   color: #fff;
-  background: linear-gradient(145deg, #23a67c, #137354);
-  box-shadow: 6px 6px 14px var(--neu-lo), -6px -6px 14px var(--neu-hi), inset 0 1px 0 rgb(255 255 255 / 0.28);
-  transition: box-shadow 0.3s var(--neu-ease);
+  background: linear-gradient(160deg, rgb(58 67 80 / 0.94), rgb(14 18 24 / 0.96));
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow: 0 14px 28px -10px rgb(10 14 20 / 0.5), inset 1.5px 1.5px 0 rgb(255 255 255 / 0.5),
+    inset -1px -1px 0 rgb(255 255 255 / 0.14), inset 0 -3px 8px rgb(0 0 0 / 0.3);
+  transition: box-shadow 0.3s var(--g-ease), filter 0.2s var(--g-ease);
   &:active {
-    box-shadow: inset 4px 4px 9px rgb(0 40 28 / 0.55), inset -3px -3px 7px rgb(60 200 150 / 0.4);
+    filter: brightness(1.18);
+    box-shadow: 0 18px 34px -10px rgb(10 14 20 / 0.55), inset 1.5px 1.5px 0 rgb(255 255 255 / 0.6),
+      inset 0 0 18px rgb(255 255 255 / 0.18);
     transition-duration: 0.12s;
   }
 }
 /* Loading placeholder: a well with a soft highlight sweeping across. */
-@utility neu-shimmer {
+@utility glass-shimmer {
   position: relative;
   overflow: hidden;
-  background: var(--neu-well);
-  box-shadow: inset 3px 3px 7px var(--neu-lo), inset -3px -3px 7px var(--neu-hi);
+  background: var(--g-well);
+  border: 1px solid var(--g-edge-dim);
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 20%, rgb(255 252 246 / 0.85) 50%, transparent 80%);
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
     animation: var(--animate-shimmer);
   }
+}
+
+/* Deprecated names from the neumorphic pass. Same surfaces, so code written against them still works. */
+@utility neu-lg { @apply glass-lg; }
+@utility neu { @apply glass; }
+@utility neu-sm { @apply glass-sm; }
+@utility neu-inset { @apply glass-inset; }
+@utility neu-press { @apply glass-press; }
+@utility neu-accent { @apply glass-accent; }
+@utility neu-shimmer { @apply glass-shimmer; }
+
+/* ───────────── The scene behind the glass (peach, sky, rose and periwinkle: no green) ───────────── */
+.scene-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.scene-a {
+  width: 120vmax; height: 120vmax; top: -62vmax; right: -48vmax;
+  background: radial-gradient(closest-side, var(--scene-a), transparent);
+  opacity: var(--scene-a-o, 0.72);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+.scene-b {
+  width: 130vmax; height: 130vmax; bottom: -70vmax; left: -58vmax;
+  background: radial-gradient(closest-side, var(--scene-b), transparent);
+  opacity: 0.85;
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+.scene-c {
+  width: 70vmax; height: 70vmax; top: 34vh; left: -40vmax;
+  background: radial-gradient(closest-side, var(--scene-c), transparent);
+  opacity: 0.55;
+  animation: drift-c 52s ease-in-out infinite alternate;
+}
+.scene-d {
+  width: 80vmax; height: 80vmax; bottom: -16vmax; right: -50vmax;
+  background: radial-gradient(closest-side, var(--scene-d), transparent);
+  opacity: 0.6;
+  animation: drift-a 60s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-6vmax, 5vmax, 0); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(7vmax, -4vmax, 0); } }
+@keyframes drift-c { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(5vmax, 6vmax, 0); } }
+@media (prefers-reduced-motion: reduce) { .scene-blob { animation: none !important; } }
+
+/* A full-screen layer that carries its own copy of the scene (for overlays that must hide the page
+   behind them, such as login or the photo view). */
+@utility scene-fill {
+  background-color: var(--color-base);
+  background-image:
+    radial-gradient(closest-side at 85% 8%, color-mix(in srgb, var(--scene-a) 80%, transparent), transparent),
+    radial-gradient(closest-side at 8% 96%, color-mix(in srgb, var(--scene-b) 75%, transparent), transparent),
+    radial-gradient(closest-side at 0% 48%, color-mix(in srgb, var(--scene-c) 45%, transparent), transparent),
+    radial-gradient(closest-side at 100% 88%, color-mix(in srgb, var(--scene-d) 45%, transparent), transparent);
+  background-size: 130vmax 130vmax, 140vmax 140vmax, 80vmax 80vmax, 90vmax 90vmax;
+  background-position: 100% 0, 0 100%, 0 40%, 100% 100%;
+  background-repeat: no-repeat;
 }
 
 @utility no-scrollbar {
@@ -209,10 +321,18 @@ html.theme-fade, html.theme-fade * {
     animation-iteration-count: 1 !important;
   }
 }
-/* Soft shadows are low contrast by nature: give every surface a real edge when asked. */
+/* Translucency is low contrast by nature: when asked, panes become opaque with a real edge. */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .glass, .glass-sm, .glass-lg, .glass-accent {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--color-base);
+  }
+  .glass-accent { background: #1b2129; }
+}
 @media (prefers-contrast: more) {
-  .neu, .neu-sm, .neu-lg, .neu-inset, .neu-accent {
-    outline: 1.5px solid rgb(43 38 32 / 0.55);
+  .glass, .glass-sm, .glass-lg, .glass-inset, .glass-accent {
+    outline: 1.5px solid var(--color-ink);
     outline-offset: -1.5px;
   }
 }
