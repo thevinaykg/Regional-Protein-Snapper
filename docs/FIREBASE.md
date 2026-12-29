@@ -4,7 +4,7 @@ Off by default. The app works fully on-device; sync turns on when four public en
 
 ## One-time setup (about 10 minutes, free Spark plan)
 1. [console.firebase.google.com](https://console.firebase.google.com) > **Add project** (name it e.g. `proteinsnap`; Analytics not needed).
-2. **Build > Authentication > Get started > Sign-in method > Google > Enable**, pick a support email, Save.
+2. **Build > Authentication > Get started > Sign-in method**: enable **Google** (pick a support email, Save) and **Email/Password** (the first toggle only; "Email link" is not used).
 3. **Authentication > Settings > Authorized domains > Add domain**: `protein-snapper.vercel.app` (and any custom domain). `localhost` is there already. Vercel preview URLs are not authorized, so sign-in only works on the domains you add.
 4. **Build > Firestore Database > Create database** > Production mode > pick a region near your users (e.g. `asia-south1` Mumbai).
 5. Firestore > **Rules** tab > paste the contents of `firestore.rules` from this repo > **Publish**.
@@ -17,6 +17,9 @@ Off by default. The app works fully on-device; sync turns on when four public en
 8. Redeploy. Settings (tap the logo) then shows **Continue with Google**.
 
 These values are public by design; the Firestore rules are what protect the data.
+
+## Login screen
+When the four env vars are set and nobody is signed in, the app opens a login screen once: Sign in / Create account with email and password (Firebase has no separate usernames, so the email is the username), Continue with Google, a password reset link, and **Continue without an account**, which is remembered (`loginSkipped` in `proteinsnap:prefs`). Settings > Sign in or create account reopens it. Email addresses are not verified yet.
 
 ## Data model
 - `users/{uid}/days/{YYYY-MM-DD}` = `{ entries: FoodEntry[], updatedAt }`

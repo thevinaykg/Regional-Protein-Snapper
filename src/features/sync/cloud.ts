@@ -18,8 +18,10 @@ interface CloudState {
   phase: CloudPhase;
   user: CloudUser | null;
   lastSync: number | null;
-  /** Sign-in failed or was cancelled. */
+  /** Sign-in failed (Firebase error code). Cleared on the next attempt. */
   authError: string | null;
+  /** The login screen was opened on purpose (from Settings), even if the user skipped it before. */
+  loginOpen: boolean;
 }
 
 export const useCloud = create<CloudState>(() => ({
@@ -27,6 +29,7 @@ export const useCloud = create<CloudState>(() => ({
   user: null,
   lastSync: null,
   authError: null,
+  loginOpen: false,
 }));
 
 const set = useCloud.setState;
@@ -57,6 +60,40 @@ export async function signInWithGoogle(): Promise<void> {
     } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
       set({ authError: code || "unknown" });
     }
+  }
+}
+
+export const openLogin = () => set({ loginOpen: true, authError: null });
+export const closeLogin = () => set({ loginOpen: false, authError: null });
+
+type EmailMode = "signIn" | "signUp";
+
+/** Email and password. Firebase has no usernames, so the email is the username. */
+export async function signInWithEmail(mode: EmailMode, email: string, password: string): Promise<boolean> {
+  set({ authError: null });
+  try {
+    const { auth } = await getFirebase();
+    const fa = await import("firebase/auth");
+    if (mode === "signUp") await fa.createUserWithEmailAndPassword(auth, email.trim(), password);
+    else await fa.signInWithEmailAndPassword(auth, email.trim(), password);
+    return true;
+  } catch (err) {
+    set({ authError: (err as { code?: string }).code ?? "unknown" });
+    return false;
+  }
+}
+
+/** Sends Firebase's reset email. Resolves true even for unknown addresses (Firebase doesn't reveal them). */
+export async function sendPasswordReset(email: string): Promise<boolean> {
+  set({ authError: null });
+  try {
+    const { auth } = await getFirebase();
+    const { sendPasswordResetEmail } = await import("firebase/auth");
+    await sendPasswordResetEmail(auth, email.trim());
+    return true;
+  } catch (err) {
+    set({ authError: (err as { code?: string }).code ?? "unknown" });
+    return false;
   }
 }
 
@@ -206,7 +243,7 @@ export function startCloud(): () => void {
     uid = user.uid;
     pushedDays = {};
     pushedSettings = 0;
-    set({ user });
+    set({ user, loginOpen: false, authError: null });
     await run(true);
     unsubStore();
     unsubStore = useProteinStore.subscribe((state, prev) => {

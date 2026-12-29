@@ -7,10 +7,12 @@ export type ThemePref = "system" | "light" | "dark";
 export interface Prefs {
   lang: Lang;
   theme: ThemePref;
+  /** Chose "Continue without an account" on the login screen. */
+  loginSkipped: boolean;
 }
 
 export const PREFS_KEY = "proteinsnap:prefs";
-const DEFAULTS: Prefs = { lang: "en", theme: "system" };
+const DEFAULTS: Prefs = { lang: "en", theme: "system", loginSkipped: false };
 
 let cache: Prefs | null = null;
 const listeners = new Set<() => void>();
@@ -21,6 +23,7 @@ function read(): Prefs {
     return {
       lang: raw.lang === "hi" ? "hi" : "en",
       theme: raw.theme === "light" || raw.theme === "dark" ? raw.theme : "system",
+      loginSkipped: raw.loginSkipped === true,
     };
   } catch {
     return DEFAULTS;

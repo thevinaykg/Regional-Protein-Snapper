@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { GlassBottomSheet, GlassButton, springs } from "@/components/glass";
 import { cloudEnabled } from "@/features/sync/firebase";
-import { signInWithGoogle, signOutOfCloud, useCloud } from "@/features/sync/cloud";
+import { openLogin, signOutOfCloud, useCloud } from "@/features/sync/cloud";
 import { useT } from "@/lib/i18n";
 import { setPrefs, usePrefs, type Lang, type ThemePref } from "@/lib/prefs";
 
@@ -56,9 +56,9 @@ function Segmented<T extends string>({
   );
 }
 
-function AccountSection() {
+function AccountSection({ onClose }: { onClose: () => void }) {
   const t = useT();
-  const { phase, user, lastSync, authError } = useCloud();
+  const { phase, user, lastSync } = useCloud();
   const [busy, setBusy] = useState(false);
   const status =
     phase === "syncing"
@@ -96,13 +96,15 @@ function AccountSection() {
             variant="primary"
             size="lg"
             className="w-full"
-            disabled={busy || phase === "loading"}
-            onClick={async () => { setBusy(true); try { await signInWithGoogle(); } finally { setBusy(false); } }}
+            disabled={phase === "loading"}
+            onClick={() => {
+              onClose();
+              openLogin();
+            }}
           >
-            {t("Continue with Google")}
+            {t("Sign in or create account")}
           </GlassButton>
           <p className="text-[13px] text-mute">{t("Back up your log and pick it up on any phone.")}</p>
-          {authError && <p role="alert" className="text-[13px] text-flame">{t("Couldn't sign in. Try again.")}</p>}
         </>
       )}
     </section>
@@ -115,7 +117,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   return (
     <GlassBottomSheet open={open} onClose={onClose} title={t("Settings")}>
       <div className="space-y-6 pb-2">
-        {cloudEnabled && <AccountSection />}
+        {cloudEnabled && <AccountSection onClose={onClose} />}
 
         <section aria-labelledby="lang-h" className="space-y-2.5">
           <h3 id="lang-h" className="font-round text-[18px] font-bold track-title">{t("Language")}</h3>
