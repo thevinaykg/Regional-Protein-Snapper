@@ -7,6 +7,7 @@ import type { DayKey, EntrySource, FoodEntry, UsualMeal } from "./types";
 import { scaleEntry } from "./portion";
 import { SEED_USUAL_MEALS } from "./foods";
 import type { GoalKind } from "@/features/insights/goal";
+import type { Scan, Sex } from "@/features/body/body";
 
 export const DEFAULT_PROTEIN_TARGET = 110;
 
@@ -22,6 +23,10 @@ export type NewEntry = Omit<FoodEntry, "id" | "loggedAt" | "source"> & {
 export interface Profile {
   weightKg?: number;
   heightCm?: number;
+  age?: number;
+  sex?: Sex;
+  /** Values typed in from a body-composition scan. */
+  scan?: Scan;
   goal?: GoalKind;
 }
 
