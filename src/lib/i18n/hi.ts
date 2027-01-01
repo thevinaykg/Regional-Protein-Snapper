@@ -232,6 +232,22 @@ export const HI: Record<string, string> = {
   "Making…": "बना रहे हैं…",
   "Share week": "हफ़्ता शेयर करें",
 
+  // BMI
+  "BMI": "बीएमआई",
+  "BMI saved": "बीएमआई सेव हो गया",
+  "Body mass index from your height and weight.": "आपकी लंबाई और वज़न से बॉडी मास इंडेक्स।",
+  "Height": "लंबाई",
+  "cm": "सेमी",
+  "Your BMI": "आपका बीएमआई",
+  "Enter your height and weight": "अपनी लंबाई और वज़न डालें",
+  "Underweight": "कम वज़न",
+  "Healthy": "सही वज़न",
+  "Overweight": "ज़्यादा वज़न",
+  "Obese": "मोटापा",
+  "Healthy range for your height: {a}–{b} kg": "आपकी लंबाई के लिए सही वज़न: {a}–{b} किलो",
+  "Save": "सेव करें",
+  "BMI is a rough guide and ignores muscle. Not medical advice.": "बीएमआई एक मोटा अंदाज़ा है और मांसपेशियों को नहीं गिनता। यह चिकित्सीय सलाह नहीं है।",
+
   // Goal calculator
   "Daily protein goal": "रोज़ का प्रोटीन लक्ष्य",
   "Based on your body weight and what you are training for.": "आपके वज़न और लक्ष्य के हिसाब से।",

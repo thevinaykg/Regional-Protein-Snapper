@@ -21,6 +21,7 @@ export type NewEntry = Omit<FoodEntry, "id" | "loggedAt" | "source"> & {
 
 export interface Profile {
   weightKg?: number;
+  heightCm?: number;
   goal?: GoalKind;
 }
 
