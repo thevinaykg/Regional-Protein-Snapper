@@ -85,7 +85,6 @@ export function InsightsSheet({
   best,
   today,
   onGoal,
-  onBmi,
 }: {
   open: boolean;
   onClose: () => void;
@@ -96,7 +95,6 @@ export function InsightsSheet({
   best: number;
   today: string;
   onGoal: () => void;
-  onBmi: () => void;
 }) {
   const [sharing, setSharing] = useState(false);
   const t = useT();
@@ -165,13 +163,10 @@ export function InsightsSheet({
           <GlassButton size="md" className="flex-1" onClick={onGoal}>
             <SlidersIcon className="size-5" /> {t("Goal")} {target}g
           </GlassButton>
-          <GlassButton size="md" className="flex-1" onClick={onBmi}>
-            {t("BMI")}
+          <GlassButton variant="primary" size="md" className="flex-1" disabled={sharing} onClick={share}>
+            <ShareIcon className="size-5" /> {sharing ? t("Making…") : t("Share week")}
           </GlassButton>
         </div>
-        <GlassButton variant="primary" size="md" className="w-full" disabled={sharing} onClick={share}>
-          <ShareIcon className="size-5" /> {sharing ? t("Making…") : t("Share week")}
-        </GlassButton>
         {note && <p role="status" className="-mt-3 text-center text-[13px] font-medium text-mute">{note}</p>}
       </div>
     </GlassBottomSheet>

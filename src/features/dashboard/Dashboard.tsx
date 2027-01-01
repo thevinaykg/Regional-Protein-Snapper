@@ -21,7 +21,9 @@ import { bestStreak, recentDays, weekSummary } from "@/features/insights/stats";
 import { WeekCard } from "@/features/insights/WeekCard";
 import { InsightsSheet } from "@/features/insights/InsightsSheet";
 import { GoalSheet } from "@/features/insights/GoalSheet";
-import { BmiSheet } from "@/features/insights/BmiSheet";
+import { BodySheet } from "@/features/body/BodySheet";
+import { BodyCard } from "@/features/body/BodyCard";
+import { computeBody } from "@/features/body/body";
 import { lastNDayKeys } from "@/lib/date";
 import { BarcodeIcon, FlameIcon } from "@/components/FeatureIcons";
 import { useColumns } from "@/lib/useColumns";
@@ -88,7 +90,7 @@ export function Dashboard() {
 
   const [insightsOpen, setInsightsOpen] = useState(false);
   const [goalOpen, setGoalOpen] = useState(false);
-  const [bmiOpen, setBmiOpen] = useState(false);
+  const [bodyOpen, setBodyOpen] = useState(false);
   const [manageOpen, setManageOpen] = useState(false);
   const [barcodeOpen, setBarcodeOpen] = useState(false);
   const [dismissedNudge, setDismissedNudge] = useState("");
@@ -344,12 +346,14 @@ export function Dashboard() {
     <WeekCard key="week" days={week.days} target={goal} streak={streak} today={today} onOpen={() => setInsightsOpen(true)} />
   ) : null;
 
+  const bodyGroup = ready ? <BodyCard key="body" metrics={computeBody(profile)} onOpen={() => setBodyOpen(true)} /> : null;
+
   const layout =
     columns === 1
-      ? [[heroGroup, quickGroup, logGroup, weekGroup]]
+      ? [[heroGroup, quickGroup, logGroup, weekGroup, bodyGroup]]
       : columns === 2
-        ? [[heroGroup, quickGroup], [logGroup, weekGroup]]
-        : [[heroGroup], [logGroup], [quickGroup, weekGroup]];
+        ? [[heroGroup, quickGroup], [logGroup, weekGroup, bodyGroup]]
+        : [[heroGroup], [logGroup], [quickGroup, weekGroup, bodyGroup]];
 
   return (
     <main
@@ -482,20 +486,15 @@ export function Dashboard() {
           setInsightsOpen(false);
           window.setTimeout(() => setGoalOpen(true), 250);
         }}
-        onBmi={() => {
-          setInsightsOpen(false);
-          window.setTimeout(() => setBmiOpen(true), 250);
-        }}
       />
-      <BmiSheet
-        open={bmiOpen}
-        onClose={() => setBmiOpen(false)}
-        weightKg={profile.weightKg}
-        heightCm={profile.heightCm}
-        onSave={({ weightKg, heightCm }) => {
-          setProfile({ weightKg, heightCm });
-          setBmiOpen(false);
-          show(t("BMI saved"));
+      <BodySheet
+        open={bodyOpen}
+        onClose={() => setBodyOpen(false)}
+        profile={profile}
+        onSave={(v) => {
+          setProfile(v);
+          setBodyOpen(false);
+          show(t("Body details saved"));
         }}
       />
       <GoalSheet
