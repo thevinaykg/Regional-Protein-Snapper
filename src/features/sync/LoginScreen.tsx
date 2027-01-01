@@ -42,7 +42,7 @@ function Field({
   return (
     <div>
       <label htmlFor={id} className="text-[13px] font-semibold text-mute">{label}</label>
-      <div className="neu-inset mt-1.5 flex h-14 items-center rounded-full pl-5 pr-2 focus-within:ring-2 focus-within:ring-protein-soft">
+      <div className="glass-inset mt-1.5 flex h-14 items-center rounded-full pl-5 pr-2 focus-within:ring-2 focus-within:ring-protein-soft">
         <input
           id={id}
           type={type}
@@ -112,7 +112,7 @@ function Panel() {
         transition={springs.smooth}
         className="mb-7 flex flex-col items-center text-center"
       >
-        <span className="neu-lg grid size-20 place-items-center rounded-full p-2">
+        <span className="glass-lg grid size-20 place-items-center rounded-full p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icons/icon-192.png" alt="" className="size-full rounded-full" />
         </span>
@@ -126,7 +126,7 @@ function Panel() {
         transition={{ ...springs.smooth, delay: 0.08 }}
         className="space-y-5"
       >
-        <div role="group" aria-label={t("Account")} className="neu-inset flex gap-1 rounded-full p-1">
+        <div role="group" aria-label={t("Account")} className="glass-inset flex gap-1 rounded-full p-1">
           {(["signIn", "signUp"] as const).map((m) => {
             const on = mode === m;
             return (
@@ -146,7 +146,7 @@ function Panel() {
                 }
               >
                 {on && (
-                  <motion.span layoutId={`${uid}-mode`} transition={springs.bouncy} aria-hidden className="neu-accent absolute inset-0 rounded-full" />
+                  <motion.span layoutId={`${uid}-mode`} transition={springs.bouncy} aria-hidden className="glass-accent absolute inset-0 rounded-full" />
                 )}
                 <span className="relative">{m === "signIn" ? t("Sign in") : t("Create account")}</span>
               </motion.button>
@@ -206,9 +206,9 @@ function Panel() {
         </form>
 
         <div className="flex items-center gap-3 text-[13px] font-semibold text-mute" aria-hidden>
-          <span className="neu-inset h-1 flex-1 rounded-full" />
+          <span className="glass-inset h-1 flex-1 rounded-full" />
           {t("or")}
-          <span className="neu-inset h-1 flex-1 rounded-full" />
+          <span className="glass-inset h-1 flex-1 rounded-full" />
         </div>
 
         <GlassButton
@@ -265,7 +265,7 @@ export function LoginScreen({ open }: { open: boolean }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={springs.sheet}
-          className="fixed inset-0 z-[60] overflow-y-auto bg-base text-ink"
+          className="fixed inset-0 z-[60] overflow-y-auto scene-fill text-ink"
         >
           <Panel />
         </motion.div>
